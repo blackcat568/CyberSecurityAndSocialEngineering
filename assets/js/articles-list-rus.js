@@ -2,7 +2,7 @@ const articlesGroups = [
   {
     group: "Главная страница",
     articles: [
-      { title: "Главная страница (рус.)", url: "index-rus.html" }
+      { title: "Главная страница", url: "index-rus.html" }
     ]
   },
   {

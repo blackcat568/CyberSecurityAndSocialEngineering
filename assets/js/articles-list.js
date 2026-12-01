@@ -1,5 +1,11 @@
 const articlesGroups = [
   {
+    group: "Main page",
+    articles: [
+      { title: "Main page (eng.)", url: "index.html" }
+    ]
+  },
+  {
     group: "General Characteristics of Targeted Attacks",
     articles: [
       { title: "Analysis of the Detected Targeted Complex Attack", url: "targeted-attack-analysis.html" },

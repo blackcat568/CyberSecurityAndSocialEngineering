@@ -1,5 +1,11 @@
 const articlesGroups = [
   {
+    group: "Главная страница",
+    articles: [
+      { title: "Главная страница (рус.)", url: "index-rus.html" }
+    ]
+  },
+  {
     group: "Общие характеристики таргетированных атак",
     articles: [
       { title: "Целевые кибератаки на пользователей — как защитить свою Linux-систему", url: "protecting-against-targeted-attacks-rus.html" },

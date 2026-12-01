@@ -1,0 +1,79 @@
+# ============================================================
+# IndexNow — автоматическая отправка URL новых/изменённых
+# HTML-статей в IndexNow (Bing, Yandex и др.)
+#
+# Запускается при пуше в main, если изменились HTML-файлы.
+# Не конфликтует с deploy.yml: у него своя группа concurrency.
+# ============================================================
+
+name: Submit URLs to IndexNow
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - '**/*.html'          # только если изменились HTML-файлы
+  workflow_dispatch:          # возможность запустить вручную из вкладки Actions
+
+# Своя группа concurrency — не пересекается с deploy.yml
+concurrency:
+  group: "indexnow"
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Клонируем репозиторий.
+      #    fetch-depth: 2 нужен, чтобы видеть предыдущий коммит
+      #    и вычислить, какие файлы изменились.
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      # 2. Собираем список URL изменённых HTML-файлов.
+      #    Сравниваем текущий коммит с предыдущим (github.event.before..github.sha).
+      #    Преобразуем имена файлов в полные URL сайта.
+      - name: Collect changed URLs
+        id: collect
+        run: |
+          BASE="https://blackcat568.github.io/CyberSecurityAndSocialEngineering"
+          : > urls.txt
+          # Список HTML-файлов, изменённых в этом пуше
+          git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" \
+            | grep '\.html$' \
+            | while read -r f; do
+                # Пропускаем удалённые файлы (их URL отправлять бессмысленно)
+                if [ -f "$f" ]; then
+                  echo "${BASE}/${f}" >> urls.txt
+                fi
+              done
+          # Убираем дубликаты и сортируем
+          sort -u -o urls.txt urls.txt
+          COUNT=$(wc -l < urls.txt)
+          echo "count=${COUNT}" >> $GITHUB_OUTPUT
+          echo "Найдено URL для отправки: ${COUNT}"
+          cat urls.txt
+
+      # 3. Отправляем URL в IndexNow (POST с JSON-телом).
+      #    Если изменённых HTML нет — шаг пропускается.
+      - name: Submit to IndexNow
+        if: steps.collect.outputs.count > 0
+        run: |
+          KEY="668a434877694baeacc7d90bf1f5a8d6"
+          HOST="blackcat568.github.io"
+          KEY_LOCATION="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/${KEY}.txt"
+          # Формируем JSON: host, key, keyLocation, urlList
+          payload=$(jq -Rn \
+            --arg host "$HOST" \
+            --arg key "$KEY" \
+            --arg keyloc "$KEY_LOCATION" \
+            '{host:$host, key:$key, keyLocation:$keyloc, urlList:[inputs]}' urls.txt)
+          # Отправляем
+          echo "Отправка в IndexNow:"
+          curl -sS -X POST 'https://api.indexnow.org/indexnow' \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            --data "$payload" \
+            -w "\nHTTP status: %{http_code}\n"

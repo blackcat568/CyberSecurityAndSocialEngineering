@@ -23,8 +23,6 @@ const articlesGroups = [
       { title: "Доверие — главное оружие манипулятора", url: "trust-the-manipulators-main-weapon-rus.html" },
       { title: "Факторы уязвимости перед манипулятором: как не стать объектом чужой игры", url: "psychological-defense-against-manipulation-rus.html" },
       { title: "Стратегия Ложного Друга: анатомия скрытого удара", url: "manipulative-false-friend-strategy-rus.html" },
-      { title: "Отчуждение символа от мифа с целью внедрения символа в манипулятивный псевдомиф", url: "alienation-of-symbol-from-myth-rus.html" },
-      { title: "Отчуждение символа от мифа: случай Джобса в лжемифе о спонтанном прозрении", url: "alienation-of-symbol-case-jobs-rus.html" },
       { title: "Манипуляция через апелляцию к уникальности и «внутреннему голосу»", url: "manipulation-through-inner-voice-rus.html" },
       { title: "Антисимволическая стратегия: философия сопротивления манипулятивному моделированию инфополя", url: "antisymbolic-strategy-rus.html" },
       { title: "Тоталитарная демагогия в обёртке духовного очищения «заблудшей овцы от скверны»", url: "totalitarian-demagogy-and-purification-of-the-strayed-sheep-from-defilement-rus.html" },
@@ -57,7 +55,6 @@ const articlesGroups = [
     group: "Дон Кихоты XXI века — исследование критики ИИ, прогресса и научного мировоззрения",
     articles: [
       { title: "Борьба с искусственным интеллектом и Дон Кихоты XXI века", url: "fighting-ai-and-the-don-quixotes-of-the-21st-century-rus.html" },
-      { title: "Борьба с искусственным интеллектом и Дон Кихоты XXI века 2", url: "fighting-ai-and-the-don-quixotes-of-the-21st-century-2-rus.html" },
       { title: "Мошеннические манипуляции романтизированным образом древнего Китая и современный Китай: торжество науки и техники", url: "fraudulent-manipulations-romanticized-ancient-china-rus.html" }
     ]
   },

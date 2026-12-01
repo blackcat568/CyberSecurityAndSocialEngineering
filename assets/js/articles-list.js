@@ -23,8 +23,6 @@ const articlesGroups = [
       { title: "Trust — The Main Weapon of a Manipulator", url: "trust-the-manipulators-main-weapon.html" },
       { title: "Vulnerability Factors Before a Manipulator: How Not to Become the Object of Someone Else's Game", url: "psychological-defense-against-manipulation.html" },
       { title: "The False-Friend Strategy: anatomy of a hidden strike", url: "manipulative-false-friend-strategy.html" },
-      { title: "Alienation of the Symbol from the Myth for the Purpose of Introducing the Symbol into a Manipulative Pseudomyth", url: "alienation-of-symbol-from-myth.html" },
-      { title: "Alienation of the Symbol from the Myth: The Case of Jobs in the False Myth of Spontaneous Enlightenment", url: "alienation-of-symbol-case-jobs.html" },
       { title: "Manipulation Through the Appeal to Uniqueness and the «Inner Voice»", url: "manipulation-through-inner-voice.html" },
       { title: "Antisymbolic Strategy: Philosophy of Resistance to Manipulative Modeling of the Infofield", url: "antisymbolic-strategy.html" },
       { title: "Totalitarian Demagogy in the Guise of Spiritual Purification of the «Strayed Sheep from Defilement»", url: "totalitarian-demagogy-and-purification-of-the-strayed-sheep-from-defilement.html" },
@@ -57,7 +55,6 @@ const articlesGroups = [
     group: "Modern-Day Don Quixotes: A Study of AI Criticism, Progress, and the Scientific Worldview",
     articles: [
       { title: "Fighting AI and the Don Quixotes of the 21st Century", url: "fighting-ai-and-the-don-quixotes-of-the-21st-century.html" },
-      { title: "Fighting AI and the Don Quixotes of the 21st Century 2", url: "fighting-ai-and-the-don-quixotes-of-the-21st-century-2.html" },
       { title: "Fraudulent Manipulations of the Romanticized Image of Ancient China and Modern China: The Triumph of Science and Technology", url: "fraudulent-manipulations-romanticized-ancient-china.html" }
     ]
   },

@@ -167,6 +167,7 @@
             <a href="#section3">3. Лайфхаки при работе с GitHub и GitHub Pages</a>
             <ul>
                 <li><a href="#section3-1">3.1. Проблемы с индексацией страниц в Google Search Console из-за нерациональной архитектуры страницы</a></li>
+                <li><a href="#section3-2">3.2. Использование алиасов и оффлайн HTML- и CSS-валидатора</a></li>
             </ul>
         </li>
     </ul>
@@ -1119,9 +1120,150 @@ fastboot reboot</code></pre>
   <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
 </p>
 
-
-
 </section> <!-- /Конец подсекции 3.1 -->
+
+<hr>
+
+<!-- Подсекция 3.2 -->
+<section id="aliases-and-offline-validator" aria-label="3.2. Использование алиасов и оффлайн HTML- и CSS-валидатора">
+<h3 id="section3-2">3.2. Использование алиасов и оффлайн HTML- и CSS-валидатора</h3>
+
+<p>Данные алиасы используются для быстрого перехода в папку, проверки корректности HTML-страниц и CSS-файлов, а также для команд push из рабочей копии и обновления бэкапа зеркальной копии репозитория (и резервной рабочей копии).</p>
+
+<p>Логика именования команд алиаса:</p>
+
+<ul>
+<li><strong>git</strong> — название утилиты;</li>
+<li><strong>cs</strong> — сокращённое имя ветки репозитория, с которой идёт работа: CyberSecurity…;</li>
+<li><strong>push</strong> — применяемая команда или логическая совокупность команд.</li>
+</ul>
+
+<p><strong>Внимание:</strong> данный пример использует уникальные пути и имена авторского сайта и репозитория. При использовании смените их на собственные имена и пути.</p>
+
+<p>Алиасы:</p>
+
+<div class="historical-fact">
+<pre><code class="language-bash">
+# 2026-10-21: перейти в рабочую папку репозитория
+alias gitcsfolder='cd "/home/user/Desktop/команды и настройки/GitHubRepArticles/CyberSecurityAndSocialEngineering-working"'
+
+# 2026-10-21: статус + добавить всё + коммит + пуш
+alias gitcspush='git status &amp;&amp; git add . &amp;&amp; git commit -m "Update article" &amp;&amp; git push'
+
+# 2026-10-24: бэкап GitHub-репозиториев на жёсткий диск
+alias gitcsbackup='/home/user/userscripts/systemservice/update-git-repos.sh'
+</code></pre>
+</div>
+
+<p>Отдельно стоит чуть более подробно рассказать об оффлайн-валидаторе. Правильно настроенный оффлайн-валидатор, vnu.jar (Nu Html Checker) как в данном примере, проверяет сразу все HTML- и CSS-файлы рабочей копии. Вам не нужно делать push, ждать deploy и потом кидать в онлайн-валидатор одиночные ссылки. Можно проверить корректность HTML- и CSS-файлов до push и не отправлять на сайт файлы с ошибками.</p>
+
+<div class="historical-fact">
+<pre><code class="language-bash">
+# ------------------------------------------------------------
+# 2026-11-02: gitcscheck — офлайн-проверка всех HTML-файлов сайта
+#
+# Проверяет все .html в текущей папке (рекурсивно) валидатором
+# vnu.jar (Nu Html Checker). Показывает только ошибки, без
+# предупреждений. Запускать из корня репозитория сайта.
+#
+# ⚠️ ПРЕДВАРИТЕЛЬНО УСТАНОВИТЬ vnu.jar (Nu Html Checker):
+#    Скачать: https://github.com/validator/validator/releases
+#    Положить в домашнюю папку: ~/vnu.jar
+#    (нужна Java: sudo apt install default-jre)
+#
+# Использование:
+#    cd /path/to/repo &amp;&amp; gitcscheck
+# ------------------------------------------------------------
+alias gitcscheck='java -jar ~/vnu.jar --skip-non-html --also-check-css --errors-only .'
+</code></pre>
+</div>
+
+<p>Код простого скрипта для обновления бэкапа зеркальной копии репозитория (и резервной рабочей копии):</p>
+
+<div class="historical-fact">
+<pre><code class="language-bash">
+#!/bin/bash
+
+# Простой скрипт обновления Git-репозиториев
+# Делает ТО ЖЕ, что и вы руками в терминале
+
+REPO1="/home/user/Desktop/команды и настройки/GitHubRepArticles/CyberSecurityAndSocialEngineering-backup"
+REPO2="/home/user/Desktop/команды и настройки/GitHubRepArticles/CyberSecurityAndSocialEngineering-working-reserve-auto"
+LOG_FILE="$HOME/.local/share/git-update.log"
+
+# Функция для логирования
+log_message() {
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" >> "$LOG_FILE"
+}
+
+# Проверка интернета с несколькими попытками (из старого скрипта)
+check_internet() {
+    log_message "Проверка доступа к интернету..."
+    
+    # Ждём, пока сеть поднимется
+    sleep 5
+    
+    # Пытаемся проверить несколько раз с задержкой
+    for i in {1..5}; do
+        log_message "Попытка $i из 5..."
+        
+        # Проверяем через ping
+        if ping -c 1 -W 2 github.com > /dev/null 2>&1; then
+            log_message "Интернет доступен (ping github.com)"
+            return 0
+        fi
+        
+        # Проверяем через DNS
+        if nslookup github.com > /dev/null 2>&1; then
+            log_message "Интернет доступен (DNS разрешение)"
+            return 0
+        fi
+        
+        # Проверяем через curl
+        if curl -s --connect-timeout 2 https://github.com > /dev/null 2>&1; then
+            log_message "Интернет доступен (curl)"
+            return 0
+        fi
+        
+        # Ждём 2 секунды перед следующей попыткой
+        sleep 2
+    done
+    
+    log_message "ПРЕДУПРЕЖДЕНИЕ: Нет доступа к интернету после 5 попыток"
+    return 1
+}
+
+# Проверка интернета
+if ! check_internet; then
+    log_message "Пропускаем обновление из-за отсутствия интернета"
+    exit 1
+fi
+
+# 1. Обновление зеркальной копии
+log_message "=== Обновление зеркальной копии ==="
+cd "$REPO1" || { log_message "ОШИБКА: не могу перейти в $REPO1"; exit 1; }
+git fetch --all --prune 2>&amp;1 | tee -a "$LOG_FILE"
+log_message "Зеркальная копия обновлена"
+
+# 2. Обновление рабочей копии
+log_message "=== Обновление рабочей копии ==="
+cd "$REPO2" || { log_message "ОШИБКА: не могу перейти в $REPO2"; exit 1; }
+git pull --rebase 2>&amp;1 | tee -a "$LOG_FILE"
+log_message "Рабочая копия обновлена"
+
+log_message "=== Готово ==="
+</code></pre>
+</div>
+
+<p>Подобный алиас, запускающий скрипт, позволяет производить обновление зеркальной копии репозитория без перехода в её подпапку — прямо из папки рабочей копии, с которой можно продолжить работу без какой-либо путаницы между разными папками.</p>
+
+<p>То же самое происходит с резервной рабочей копией. Перед внесением новых правок в основную рабочую копию вы можете запустить скрипт для обновления зеркальной копии и резервной рабочей копии.</p>
+
+<p style="text-align: center; margin-top: 2rem;">
+  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+</p>
+
+</section> <!-- /Конец подсекции 3.2 -->
 
 </section> <!-- /Конец главы 3 -->
 

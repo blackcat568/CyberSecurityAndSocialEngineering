@@ -10,14 +10,14 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "TechArticle",
     "name": "Технические задачи",
     "url": "https://blackcat568.github.io/CyberSecurityAndSocialEngineering/technical-tasks-rus.html",
     "license": "https://creativecommons.org/publicdomain/zero/1.0/",
     "isAccessibleForFree": true,
     "description": "Практические кейсы по настройке софта и железа: разбор сложных конфигурационных задач, нестандартных ситуаций и решений, выходящих за рамки обзорных материалов сайта.",
     "datePublished": "2026-11-16",
-    "dateModified": "<!-- DATE_START -->2026-12-04<!-- DATE_END -->",
+    "dateModified": "<!-- DATE_START -->2026-12-05<!-- DATE_END -->",
     "author": {
       "@type": "Person",
       "name": "blackcat568",
@@ -169,6 +169,7 @@
                 <li><a href="#section3-1">3.1. Проблемы с индексацией страниц в Google Search Console из-за нерациональной архитектуры страницы</a></li>
                 <li><a href="#section3-2">3.2. Использование алиасов и оффлайн HTML- и CSS-валидатора</a></li>
                 <li><a href="#section3-3">3.3. Использование скриптов вставки</a></li>
+                <li><a href="#section3-4">3.4. Рациональная структура текста статьи</a></li>
             </ul>
         </li>
     </ul>
@@ -317,6 +318,7 @@ HGAGWPMF recovery</code></pre>
   <section id="backup-creation" aria-label="Создание резервной копии">
 
 <h4 id="section1-1-5">1.1.5. Создание резервной копии</h4>
+
 <p>Перед попытками установки была создана полная поблочная копия внутреннего накопителя на компьютере.</p>
 <p>Файл:</p>
 <pre><code>~/Desktop/TB8504X_Backup/mmcblk0.img</code></pre>
@@ -1486,7 +1488,9 @@ grep -rc '&lt;div style="color:#444;font-size:0.95rem;"&gt;' --include="*.html" 
 
 <p><strong>Внимание!</strong> В скриптах указан блок <code>CONFIG</code> <br>(между строками <br><code># ==================== CONFIG ====================</code><br> и<br> <code># ================================================</code>)<br> с индивидуальными примерами автора. При применении скриптов настройте этот блок под вашу индивидуальную задачу.</p>
 
-<h4>Скрипт «вставить после»</h4>
+
+
+<p><strong>Скрипт «вставить после»</strong></p>
 
 <div class="historical-fact">
 <pre><code class="language-python">
@@ -1607,7 +1611,7 @@ if __name__ == "__main__":
 
 <p>Скрипт ищет уникальную строку-якорь (<code>ANCHOR_LINE</code>) и вставляет после неё заданный блок строк (<code>INSERT_LINES</code>) — с пустыми строками до и после блока. Если маркер (<code>MARKER</code>) уже присутствует после якоря, файл пропускается: скрипт идемпотентен. Если якорь не найден, файл попадает в отчёт «без якоря» и <strong>не изменяется</strong>.</p>
 
-<h4>Скрипт «вставить до»</h4>
+<p><strong>Скрипт «вставить до»</strong></p>
 
 <div class="historical-fact">
 <pre><code class="language-python">
@@ -1703,7 +1707,7 @@ if __name__ == "__main__":
 
 <p>Скрипт ищет уникальную строку-якорь (<code>UNIQUE_LINE</code>) и вставляет перед ней заданный текст (<code>INSERT_TEXT</code>). «Прямо перед» проверяется по предыдущей непустой строке: если там уже есть вставляемый текст, файл пропускается. Вставка оформляется с пустой строкой и отступом якоря. Если якорь не найден — файл попадает в отчёт «без якоря» и <strong>не изменяется</strong>.</p>
 
-<h4>Скрипт «вставить вместо»</h4>
+<p><strong>Скрипт «вставить вместо»</strong></p>
 
 <div class="historical-fact">
 <pre><code class="language-python">
@@ -1879,6 +1883,350 @@ if __name__ == "__main__":
 </p>
 
 </section> <!-- /Конец подсекции 3.3 -->
+
+<hr>
+
+<!-- Подсекция 3.4 -->
+<section id="rational-text-structure" aria-label="3.4. Рациональная структура текста статьи">
+<h3 id="section3-4">3.4. Рациональная структура текста статьи</h3>
+
+<p>Ранее, в подглаве <a href="#google-indexing-architecture">3.1. Проблемы с индексацией страниц в Google Search Console из-за нерациональной архитектуры страницы</a>, мы говорили о рациональной архитектуре страницы — в частности, о выносе стилей и скриптов в отдельные файлы. Теперь поговорим о рациональной структуре разметки текста.</p>
+
+<p>Проблема, с которой столкнулся автор, была такова: текст длинной статьи не был разбит на секции. Из-за этого, например, когда статья давалась ИИ для анализа, ИИ видел только несколько первых глав, а дальше «ничего не видел» — и писал, что последующих глав просто не существует.</p>
+
+<p>Причина — отсутствие секций: текст стоял сплошной стеной, что не позволяло ИИ его анализировать, а также создавало массу других проблем.</p>
+
+<p>Было решено обернуть каждую главу в тег <code>&lt;section&gt;</code> с <code>aria-label</code> и уникальным якорем. Пример:</p>
+
+<div class="historical-fact">
+<pre><code class="language-html">
+&lt;!-- ГЛАВА 3 (H2) --&gt;
+&lt;section id="github-gitpages-lifehacks" aria-label="3. Лайфхаки при работе с GitHub и GitHub Pages"&gt;
+
+ Текст статьи
+
+&lt;/section&gt; &lt;!-- /Конец главы 3 --&gt;
+</code></pre>
+</div>
+
+<p>Если в секции есть другие главы, они так же оборачивались тегом <code>&lt;section&gt;</code> внутри тега материнской главы — и так далее. В итоге теги стали формировать структуру вложений с уникальными, соответствующими содержанию секции и подсекции якорями.</p>
+
+<p>Также оглавление было обёрнуто в тег <code>&lt;nav&gt;</code>, что облегчило его распознавание всеми видами поисковых систем.</p>
+
+<p>Важно понимать, что нужно создать нне только визуальную древовидную структуру, удобную для чтения человеком, но и семантическую структуру вложенных секций, которую распознают ИИ и поисковики</p>
+
+<p>В данный момент подавляющая часть информации будет обрабатываться при помощи ИИ. Поэтому в статье нужно создавать понятную для ИИ структуру.</p>
+
+<p>Особенно это актуально для GitHub — одной из главных площадок, где ИИ собирает данные</p>
+
+<p>Схема структуры и тегов статьи (наглядно: <code>&lt;section&gt;</code> с уникальным якорем → вложенные <code>&lt;section&gt;</code> → ещё по две в каждой)</p>
+
+<div class="historical-fact">
+<pre><code class="language-html">
+&lt;article&gt;
+│
+├── &lt;h1&gt;Технические задачи&lt;/h1&gt;
+│
+├── &lt;section id="lineageos-attempt" aria-label="Глава 1"&gt;          ← ГЛАВА 1 (H2, уникальный якорь)
+│   │
+│   ├── &lt;h2 id="section1"&gt;1. Глава 1&lt;/h2&gt;
+│   │
+│   ├── &lt;section id="preparation" aria-label="1.1. Подготовка"&gt;      ← подсекция 1.1 (H3)
+│   │   │
+│   │   ├── &lt;h3 id="section1-1"&gt;1.1. Подготовка&lt;/h3&gt;
+│   │   │
+│   │   ├── &lt;section id="project-goal" aria-label="1.1.1. Цель"&gt;      ← подподсекция 1.1.1 (H4)
+│   │   │   ├── &lt;h4 id="section1-1-1"&gt;1.1.1. Цель&lt;/h4&gt;
+│   │   │   └── ...
+│   │   │   &lt;/section&gt;
+│   │   │
+│   │   └── &lt;section id="device-info" aria-label="1.1.2. Устройство"&gt;  ← подподсекция 1.1.2 (H4)
+│   │       ├── &lt;h4 id="section1-1-2"&gt;1.1.2. Устройство&lt;/h4&gt;
+│   │       └── ...
+│   │       &lt;/section&gt;
+│   │
+│   └── &lt;/section&gt; &lt;!-- /Конец подсекции 1.1 --&gt;
+│   │
+│   ├── &lt;section id="failed-flash" aria-label="1.2. Неудачная попытка"&gt;   ← подсекция 1.2 (H3)
+│   │   │
+│   │   ├── &lt;h3 id="section1-2"&gt;1.2. Неудачная попытка&lt;/h3&gt;
+│   │   │
+│   │   ├── &lt;section id="first-attempts" aria-label="1.2.1. Первые попытки"&gt;  ← подподсекция 1.2.1 (H4)
+│   │   │   ├── &lt;h4 id="section1-2-1"&gt;1.2.1. Первые попытки&lt;/h4&gt;
+│   │   │   └── ...
+│   │   │   &lt;/section&gt;
+│   │   │
+│   │   └── &lt;section id="updater-check" aria-label="1.2.2. Проверка updater"&gt;  ← подподсекция 1.2.2 (H4)
+│   │       ├── &lt;h4 id="section1-2-2"&gt;1.2.2. Проверка updater&lt;/h4&gt;
+│   │       └── ...
+│   │       &lt;/section&gt;
+│   │
+│   └── &lt;/section&gt; &lt;!-- /Конец подсекции 1.2 --&gt;
+│
+└── &lt;/section&gt; &lt;!-- /Конец главы 1 --&gt;
+</code></pre>
+</div>
+
+<p>Такая структура даёт три преимущества:</p>
+
+<ul>
+<li><strong>Понятность для ИИ.</strong> Каждая секция — отдельный блок с уникальным якорем, который ИИ может обрабатывать независимо.</li>
+<li><strong>Понятность для поисковиков.</strong> Вложенные <code>&lt;section&gt;</code> с <code>aria-label</code> помогают поисковым системам понимать иерархию материала.</li>
+<li><strong>Понятность для человека.</strong> Оглавление в <code>&lt;nav&gt;</code> и ссылки «↑ Вернуться к содержанию» делают навигацию удобной.</li>
+</ul>
+
+<p>Итог: разбивайте длинный текст на секции с уникальными якорями, оборачивайте оглавление в <code>&lt;nav&gt;</code>, и создавайте структуру, понятную и человеку, и ИИ, и поисковикам.</p>
+
+<p><strong>Полная схема статьи</strong> (глава 3 — без TL;DR, так как её формирование ещё не завершено):</p>
+
+<div class="historical-fact">
+<pre><code class="language-html">
+&lt;article&gt;
+│
+├── &lt;h1&gt;Технические задачи&lt;/h1&gt;
+│
+├── &lt;p class="author-note" style="..."&gt;
+│     &lt;strong&gt;Важно:&lt;/strong&gt; Эта статья отражает личную позицию...
+│
+├── &lt;!-- ИНТЕРАКТИВНОЕ ОГЛАВЛЕНИЕ (начало) --&gt;
+│   &lt;nav id="table-of-contents" aria-labelledby="section0"&gt;
+│   ├── &lt;h2 id="section0"&gt;Содержание&lt;/h2&gt;
+│   └── &lt;ul&gt;
+│       ├── &lt;li&gt; → &lt;a href="#section1"&gt;1. Попытка установки LineageOS…&lt;/a&gt;
+│       │   └── &lt;ul&gt;
+│       │       ├── &lt;li&gt; → &lt;a href="#section1-1"&gt;1.1. Подготовка&lt;/a&gt;
+│       │       │   └── &lt;ul&gt;
+│       │       │       ├── &lt;li&gt; → &lt;a href="#section1-1-1"&gt;1.1.1. Цель проекта&lt;/a&gt;&lt;/li&gt;
+│       │       │       ├── &lt;li&gt; → &lt;a href="#section1-1-2"&gt;1.1.2. Информация об устройстве&lt;/a&gt;&lt;/li&gt;
+│       │       │       ├── &lt;li&gt; → &lt;a href="#section1-1-3"&gt;1.1.3. Выбор прошивки&lt;/a&gt;&lt;/li&gt;
+│       │       │       ├── &lt;li&gt; → &lt;a href="#section1-1-4"&gt;1.1.4. Подготовка TWRP&lt;/a&gt;&lt;/li&gt;
+│       │       │       ├── &lt;li&gt; → &lt;a href="#section1-1-5"&gt;1.1.5. Создание резервной копии&lt;/a&gt;&lt;/li&gt;
+│       │       │       └── &lt;li&gt; → &lt;a href="#section1-1-6"&gt;1.1.6. Разметка внутренней памяти&lt;/a&gt;&lt;/li&gt;
+│       │       │   &lt;/ul&gt;
+│       │       ├── &lt;li&gt; → &lt;a href="#section1-2"&gt;1.2. Неудачная попытка перепрошивки&lt;/a&gt;
+│       │       │   └── &lt;ul&gt;
+│       │       │       ├── &lt;li&gt; → &lt;a href="#section1-2-1"&gt;1.2.1. Первые попытки установки…&lt;/a&gt;&lt;/li&gt;
+│       │       │       ├── &lt;li&gt; → &lt;a href="#section1-2-2"&gt;1.2.2. Проверка процесса updater&lt;/a&gt;&lt;/li&gt;
+│       │       │       └── &lt;li&gt; → &lt;a href="#section1-2-3"&gt;1.2.3. Попытка завершить зависший процесс&lt;/a&gt;&lt;/li&gt;
+│       │       │   &lt;/ul&gt;
+│       │       └── &lt;li&gt; → &lt;a href="#section1-3"&gt;1.3. Удачная перепрошивка…&lt;/a&gt;
+│       │           └── &lt;ul&gt;
+│       │               ├── &lt;li&gt; → &lt;a href="#section1-3-1"&gt;1.3.1. Описание проблемы (симптомы)&lt;/a&gt;&lt;/li&gt;
+│       │               ├── &lt;li&gt; → &lt;a href="#section1-3-2"&gt;1.3.2. Принятое решение&lt;/a&gt;&lt;/li&gt;
+│       │               ├── &lt;li&gt; → &lt;a href="#section1-3-3"&gt;1.3.3. Пошаговый алгоритм…&lt;/a&gt;&lt;/li&gt;
+│       │               └── &lt;li&gt; → &lt;a href="#section1-3-4"&gt;1.3.4. Выводы и рекомендации…&lt;/a&gt;&lt;/li&gt;
+│       │           &lt;/ul&gt;
+│       ├── &lt;li&gt; → &lt;a href="#section2"&gt;2. Апгрейд системного блока…&lt;/a&gt;&lt;/li&gt;
+│       └── &lt;li&gt; → &lt;a href="#section3"&gt;3. Лайфхаки при работе с GitHub и GitHub Pages&lt;/a&gt;
+│           └── &lt;ul&gt;
+│               ├── &lt;li&gt; → &lt;a href="#section3-1"&gt;3.1. Проблемы с индексацией…&lt;/a&gt;&lt;/li&gt;
+│               ├── &lt;li&gt; → &lt;a href="#section3-2"&gt;3.2. Использование алиасов…&lt;/a&gt;&lt;/li&gt;
+│               ├── &lt;li&gt; → &lt;a href="#section3-3"&gt;3.3. Использование скриптов вставки&lt;/a&gt;&lt;/li&gt;
+│               └── &lt;li&gt; → &lt;a href="#section3-4"&gt;3.4. Рациональная структура текста статьи&lt;/a&gt;&lt;/li&gt;
+│           &lt;/ul&gt;
+│   &lt;/ul&gt;
+│   &lt;!-- ИНТЕРАКТИВНОЕ ОГЛАВЛЕНИЕ (конец) --&gt;
+│
+├── &lt;hr class="divider--major"&gt;
+│
+├── &lt;section id="lineageos-attempt" aria-label="Попытка установки LineageOS 18.1…"&gt;   ← ГЛАВА 1 (H2)
+│   │
+│   ├── &lt;h2 id="section1"&gt;1. Попытка установки LineageOS 18.1…&lt;/h2&gt;
+│   ├── &lt;p&gt;Текст главы H2&lt;/p&gt;
+│   ├── &lt;hr&gt;
+│   │
+│   ├── &lt;section id="preparation" aria-label="Подготовка"&gt;   ← ГЛАВА 1.1 (H3)
+│   │   │
+│   │   ├── &lt;h3 id="section1-1"&gt;1.1. Подготовка&lt;/h3&gt;
+│   │   ├── &lt;p&gt;Текст подглавы H3&lt;/p&gt;
+│   │   │
+│   │   ├── &lt;section id="project-goal" aria-label="Цель проекта"&gt;   ← 1.1.1 (H4)
+│   │   │   ├── &lt;h4 id="section1-1-1"&gt;1.1.1. Цель проекта&lt;/h4&gt;
+│   │   │   ├── &lt;p&gt;Текст подглавы H4&lt;/p&gt;
+│   │   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Вернуться к содержанию&lt;/a&gt;&lt;/p&gt;
+│   │   │   &lt;/section&gt;
+│   │   ├── &lt;hr&gt;
+│   │   │
+│   │   ├── &lt;section id="device-info" aria-label="Информация об устройстве"&gt;   ← 1.1.2 (H4)
+│   │   │   ├── &lt;h4 id="section1-1-2"&gt;1.1.2. Информация об устройстве&lt;/h4&gt;
+│   │   │   ├── &lt;p&gt;Текст подглавы H4&lt;/p&gt;
+│   │   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Вернуться к содержанию&lt;/a&gt;&lt;/p&gt;
+│   │   │   &lt;/section&gt;
+│   │   ├── &lt;hr&gt;
+│   │   │
+│   │   ├── &lt;section id="firmware-choice" aria-label="Выбор прошивки"&gt;   ← 1.1.3 (H4)
+│   │   │   ├── &lt;h4 id="section1-1-3"&gt;1.1.3. Выбор прошивки&lt;/h4&gt;
+│   │   │   ├── &lt;p&gt;Текст подглавы H4&lt;/p&gt;
+│   │   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Вернуться к содержанию&lt;/a&gt;&lt;/p&gt;
+│   │   │   &lt;/section&gt;
+│   │   ├── &lt;hr&gt;
+│   │   │
+│   │   ├── &lt;section id="twrp-preparation" aria-label="Подготовка TWRP"&gt;   ← 1.1.4 (H4)
+│   │   │   ├── &lt;h4 id="section1-1-4"&gt;1.1.4. Подготовка TWRP&lt;/h4&gt;
+│   │   │   ├── &lt;p&gt;Текст подглавы H4&lt;/p&gt;
+│   │   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Вернуться к содержанию&lt;/a&gt;&lt;/p&gt;
+│   │   │   &lt;/section&gt;
+│   │   ├── &lt;hr&gt;
+│   │   │
+│   │   ├── &lt;section id="backup-creation" aria-label="Создание резервной копии"&gt;   ← 1.1.5 (H4)
+│   │   │   ├── &lt;h4 id="section1-1-5"&gt;1.1.5. Создание резервной копии&lt;/h4&gt;
+│   │   │   ├── &lt;p&gt;Текст подглавы H4&lt;/p&gt;
+│   │   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Вернуться к содержанию&lt;/a&gt;&lt;/p&gt;
+│   │   │   &lt;/section&gt;
+│   │   ├── &lt;hr&gt;
+│   │   │
+│   │   └── &lt;section id="memory-layout" aria-label="Разметка внутренней памяти"&gt;   ← 1.1.6 (H4)
+│   │       ├── &lt;h4 id="section1-1-6"&gt;1.1.6. Разметка внутренней памяти&lt;/h4&gt;
+│   │       ├── &lt;p&gt;Текст подглавы H4&lt;/p&gt;
+│   │       └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Вернуться к содержанию&lt;/a&gt;&lt;/p&gt;
+│   │       &lt;/section&gt;
+│   │
+│   &lt;/section&gt; &lt;!-- /Конец главы H3 --&gt;
+│   ├── &lt;hr class="divider--major"&gt;
+│   │
+│   ├── &lt;section id="failed-flash" aria-label="Неудачная попытка перепрошивки"&gt;   ← ГЛАВА 1.2 (H3)
+│   │   │
+│   │   ├── &lt;h3 id="section1-2"&gt;1.2. Неудачная попытка перепрошивки&lt;/h3&gt;
+│   │   ├── &lt;section id="first-attempts" aria-label="Первые попытки…"&gt;   ← 1.2.1 (H4)
+│   │   │   ├── &lt;h4 id="section1-2-1"&gt;1.2.1. Первые попытки установки…&lt;/h4&gt;
+│   │   │   ├── &lt;p&gt;Текст подглавы H4&lt;/p&gt;
+│   │   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Вернуться к содержанию&lt;/a&gt;&lt;/p&gt;
+│   │   │   &lt;/section&gt;
+│   │   ├── &lt;hr&gt;
+│   │   ├── &lt;section id="updater-check" aria-label="Проверка процесса updater"&gt;   ← 1.2.2 (H4)
+│   │   │   ├── &lt;h4 id="section1-2-2"&gt;1.2.2. Проверка процесса updater&lt;/h4&gt;
+│   │   │   ├── &lt;p&gt;Текст подглавы H4&lt;/p&gt;
+│   │   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Вернуться к содержанию&lt;/a&gt;&lt;/p&gt;
+│   │   │   &lt;/section&gt;
+│   │   ├── &lt;hr&gt;
+│   │   └── &lt;section id="kill-attempt" aria-label="Попытка завершить зависший процесс"&gt;   ← 1.2.3 (H4)
+│   │       ├── &lt;h4 id="section1-2-3"&gt;1.2.3. Попытка завершить зависший процесс&lt;/h4&gt;
+│   │       ├── &lt;p&gt;Текст подглавы H4&lt;/p&gt;
+│   │       └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Вернуться к содержанию&lt;/a&gt;&lt;/p&gt;
+│   │       &lt;/section&gt;
+│   │
+│   &lt;/section&gt; &lt;!-- /Конец главы H3 --&gt;
+│   ├── &lt;hr class="divider--major"&gt;
+│   │
+│   ├── &lt;section id="successful-flash" aria-label="Удачная перепрошивка…"&gt;   ← ГЛАВА 1.3 (H3)
+│   │   │
+│   │   ├── &lt;h3 id="section1-3"&gt;1.3. Удачная перепрошивка…&lt;/h3&gt;
+│   │   ├── &lt;p&gt;Текст подглавы H3&lt;/p&gt;
+│   │   ├── &lt;section id="problem-description" aria-label="Описание проблемы (симптомы)"&gt;   ← 1.3.1 (H4)
+│   │   │   ├── &lt;h4 id="section1-3-1"&gt;1.3.1. Описание проблемы (симптомы)&lt;/h4&gt;
+│   │   │   ├── &lt;p&gt;Текст подглавы H4&lt;/p&gt;
+│   │   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Вернуться к содержанию&lt;/a&gt;&lt;/p&gt;
+│   │   │   &lt;/section&gt;
+│   │   ├── &lt;hr&gt;
+│   │   ├── &lt;section id="solution" aria-label="Принятое решение"&gt;   ← 1.3.2 (H4)
+│   │   │   ├── &lt;h4 id="section1-3-2"&gt;1.3.2. Принятое решение&lt;/h4&gt;
+│   │   │   ├── &lt;p&gt;Текст подглавы H4&lt;/p&gt;
+│   │   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Вернуться к содержанию&lt;/a&gt;&lt;/p&gt;
+│   │   │   &lt;/section&gt;
+│   │   ├── &lt;hr&gt;
+│   │   ├── &lt;section id="step-by-step" aria-label="Пошаговый алгоритм…"&gt;   ← 1.3.3 (H4)
+│   │   │   ├── &lt;h4 id="section1-3-3"&gt;1.3.3. Пошаговый алгоритм выполнения работ&lt;/h4&gt;
+│   │   │   ├── &lt;p&gt;Текст подглавы H4&lt;/p&gt;
+│   │   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Вернуться к содержанию&lt;/a&gt;&lt;/p&gt;
+│   │   │   &lt;/section&gt;
+│   │   ├── &lt;hr&gt;
+│   │   └── &lt;section id="conclusions" aria-label="Выводы и рекомендации…"&gt;   ← 1.3.4 (H4)
+│   │       ├── &lt;h4 id="section1-3-4"&gt;1.3.4. Выводы и рекомендации на будущее&lt;/h4&gt;
+│   │       ├── &lt;p&gt;Текст подглавы H4&lt;/p&gt;
+│   │       └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Вернуться к содержанию&lt;/a&gt;&lt;/p&gt;
+│   │       &lt;/section&gt;
+│   │
+│   &lt;/section&gt; &lt;!-- /Конец главы H3 --&gt;
+│   ├── &lt;hr&gt;
+│   │
+│   ├── &lt;details style="..."&gt;
+│   │   ├── &lt;summary&gt;📋 TL;DR — Общий итог&lt;/summary&gt;
+│   │   └── &lt;ul&gt;
+│   │       └── &lt;li&gt;&lt;strong&gt;Итог:&lt;/strong&gt; Установка LineageOS 18.1 через TWRP не удалась…&lt;/li&gt;
+│   │   &lt;/ul&gt;
+│   │   &lt;/details&gt;
+│   │
+│   &lt;/section&gt; &lt;!-- /Конец основной главы H2 --&gt;
+│
+├── &lt;hr class="divider--major"&gt;
+│
+├── &lt;section id="upgrade-of-the-system-unit" aria-label="Апгрейд системного блока…"&gt;   ← ГЛАВА 2 (H2)
+│   │
+│   ├── &lt;h2 id="section2"&gt;2. Апгрейд системного блока…&lt;/h2&gt;
+│   ├── &lt;p&gt;Текст главы H2&lt;/p&gt;
+│   ├── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Вернуться к содержанию&lt;/a&gt;&lt;/p&gt;
+│   └── &lt;details style="..."&gt;
+│       ├── &lt;summary&gt;📋 TL;DR — Общий итог&lt;/summary&gt;
+│       └── &lt;ul&gt;
+│           ├── &lt;li&gt;&lt;strong&gt;Итог:&lt;/strong&gt; Апгрейд платформы BIOSTAR N68S3B…&lt;/li&gt;
+│           ├── &lt;li&gt;&lt;strong&gt;Охлаждение и монтаж:&lt;/strong&gt; Установлен башенный кулер…&lt;/li&gt;
+│           └── &lt;li&gt;&lt;strong&gt;Результат:&lt;/strong&gt; По данным BIOS и стресс-тестов…&lt;/li&gt;
+│       &lt;/ul&gt;
+│       &lt;/details&gt;
+│
+│   &lt;/section&gt; &lt;!-- /Конец основной главы H2 --&gt;
+│
+├── &lt;hr class="divider--major"&gt;
+│
+├── &lt;section id="github-gitpages-lifehacks" aria-label="3. Лайфхаки при работе с GitHub и GitHub Pages"&gt;   ← ГЛАВА 3 (H2)
+│   │
+│   ├── &lt;h2 id="section3"&gt;3. Лайфхаки при работе с GitHub и GitHub Pages&lt;/h2&gt;
+│   │
+│   ├── &lt;section id="google-indexing-architecture" aria-label="3.1. Проблемы с индексацией…"&gt;   ← 3.1 (H3)
+│   │   ├── &lt;h3 id="section3-1"&gt;3.1. Проблемы с индексацией страниц в Google Search Console…&lt;/h3&gt;
+│   │   ├── &lt;p&gt;Текст подглавы H3&lt;/p&gt;
+│   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Вернуться к содержанию&lt;/a&gt;&lt;/p&gt;
+│   │   &lt;/section&gt; &lt;!-- /Конец подсекции 3.1 --&gt;
+│   ├── &lt;hr&gt;
+│   │
+│   ├── &lt;section id="aliases-and-offline-validator" aria-label="3.2. Использование алиасов…"&gt;   ← 3.2 (H3)
+│   │   ├── &lt;h3 id="section3-2"&gt;3.2. Использование алиасов и оффлайн HTML- и CSS-валидатора&lt;/h3&gt;
+│   │   ├── &lt;p&gt;Текст подглавы H4&lt;/p&gt;
+│   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Вернуться к содержанию&lt;/a&gt;&lt;/p&gt;
+│   │   &lt;/section&gt; &lt;!-- /Конец подсекции 3.2 --&gt;
+│   ├── &lt;hr&gt;
+│   │
+│   ├── &lt;section id="insertion-scripts" aria-label="3.3. Использование скриптов вставки"&gt;   ← 3.3 (H3)
+│   │   ├── &lt;h3 id="section3-3"&gt;3.3. Использование скриптов вставки&lt;/h3&gt;
+│   │   ├── &lt;p&gt;Текст подглавы H4&lt;/p&gt;
+│   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Вернуться к содержанию&lt;/a&gt;&lt;/p&gt;
+│   │   &lt;/section&gt; &lt;!-- /Конец подсекции 3.3 --&gt;
+│   ├── &lt;hr&gt;
+│   │
+│   └── &lt;section id="rational-text-structure" aria-label="3.4. Рациональная структура текста статьи"&gt;   ← 3.4 (H3)
+│       ├── &lt;h3 id="section3-4"&gt;3.4. Рациональная структура текста статьи&lt;/h3&gt;
+│       ├── &lt;p&gt;Текст подглавы H3&lt;/p&gt;
+│       └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Вернуться к содержанию&lt;/a&gt;&lt;/p&gt;
+│       &lt;/section&gt; &lt;!-- /Конец подсекции 3.4 --&gt;
+│
+│   &lt;/section&gt; &lt;!-- /Конец главы 3 --&gt;
+│
+├── &lt;!-- Начало блока перекрестных ссылок --&gt;
+│   &lt;hr&gt;
+│   &lt;aside aria-label="Связанные материалы"&gt;
+│   ├── &lt;p&gt;Связанные страницы:&lt;/p&gt;
+│   └── &lt;ul&gt;
+│       ├── &lt;li&gt;
+│       │   ├── &lt;a href="information-and-behavioral-hygiene-for-working-with-a-pc-rus.html"&gt;Информационная и поведенческая гигиена работы с ПК&lt;/a&gt;
+│       │   └── — Базовое практическое руководство…
+│       │   &lt;/li&gt;
+│       └── &lt;li&gt;
+│           ├── &lt;a href="android-system-hardening-chronicles-targeted-attack-rus.html"&gt;Хроники хардеринга системы андроид…&lt;/a&gt;
+│           └── — Анализ целевой атаки на Android-устройства…
+│           &lt;/li&gt;
+│   &lt;/ul&gt;
+│   &lt;/aside&gt;
+│   &lt;!-- Конец блока --&gt;
+│
+&lt;/article&gt;
+</code></pre>
+</div>
+
+<p style="text-align: center; margin-top: 2rem;">
+  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+</p>
+
+</section> <!-- /Конец подсекции 3.4 -->
 
 </section> <!-- /Конец главы 3 -->
 

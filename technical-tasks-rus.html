@@ -1107,6 +1107,180 @@ fastboot reboot</code></pre>
 
 <p>В итоге на странице вместо сотен строк стилей и скриптов появилось около 10–20 строк с непосредственно подключёнными файлами скриптов и стилей (не считая HTML-подписей над подключёнными единичными стилями и скриптами и их логическими группами).</p>
 
+<p><strong>Пример рациональной организации HTML-страницы</strong> — структура статьи «Технические задачи» (теги экранированы для отображения в поле кода):</p>
+
+<div class="historical-fact">
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Технические задачи&lt;/title&gt;
+
+  &lt;link rel="icon" type="image/png" href="favicon.png"&gt;
+
+  &lt;!-- JSON-LD структурированные данные --&gt;
+  &lt;script type="application/ld+json"&gt;
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Технические задачи",
+    "url": "https://blackcat568.github.io/CyberSecurityAndSocialEngineering/technical-tasks-rus.html",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "isAccessibleForFree": true,
+    "description": "Практические кейсы по настройке софта и железа: разбор сложных конфигурационных задач, нестандартных ситуаций и решений, выходящих за рамки обзорных материалов сайта.",
+    "datePublished": "2026-11-16",
+    "dateModified": "&lt;!-- DATE_START --&gt;2026-12-04&lt;!-- DATE_END --&gt;",
+    "author": {
+      "@type": "Person",
+      "name": "blackcat568",
+      "url": "https://github.com/blackcat568"
+    }
+  }
+  &lt;/script&gt;
+
+&lt;!-- Мета-теги для этой страницы --&gt;
+  &lt;meta name="description" content="Практические кейсы по настройке софта и железа: разбор сложных конфигурационных задач, нестандартных ситуаций и решений, выходящих за рамки обзорных материалов сайта."&gt;
+  &lt;meta name="keywords" content="технические задачи, настройка софта, настройка железа, конфигурация, troubleshooting, системное администрирование, практические кейсы, разбор задач"&gt;
+  &lt;meta name="author" content="blackcat568"&gt;
+  &lt;meta name="license" content="CC0 1.0 Universal (Public Domain Dedication)"&gt;
+  &lt;meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"&gt;
+  &lt;meta property="og:title" content="Технические задачи"&gt;
+  &lt;meta property="og:description" content="Практические кейсы по настройке софта и железа: разбор сложных конфигурационных задач, нестандартных ситуаций и решений, выходящих за рамки обзорных материалов сайта."&gt;
+  &lt;meta property="og:type" content="article"&gt;
+  &lt;meta property="og:image" content="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/wrench-and-gear.jpg"&gt;
+  &lt;meta property="og:url" content="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/technical-tasks.html"&gt;
+
+  &lt;!-- ✅ CANONICAL ССЫЛКА (ставим сюда) --&gt;
+  &lt;link rel="canonical" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/technical-tasks.html"&gt;
+
+  &lt;!-- ✅ Hreflang (связь между языковыми версиями) --&gt;
+  &lt;link rel="alternate" hreflang="en" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/technical-tasks.html"&gt;
+  &lt;link rel="alternate" hreflang="ru" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/technical-tasks-rus.html"&gt;
+  &lt;link rel="alternate" hreflang="x-default" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/technical-tasks.html"&gt;
+
+  &lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+  
+  
+  &lt;!-- НАЧАЛО ПОДКЛЮЧЕНИЯ БИБЛИОТЕК ПОДСВЕТКИ КОДА --&gt;
+
+    &lt;!-- 1. Подключаем CSS-тему оформления (тёмная тема) --&gt;
+    &lt;link rel="stylesheet" href="assets/css/atom-one-dark.min.css"&gt;
+
+    &lt;!-- 2. Подключаем саму библиотеку Highlight.js --&gt;
+    &lt;script src="assets/js/highlight.min.js" defer&gt;&lt;/script&gt;
+    
+    &lt;!-- 3. Регистрация языков и инициализация --&gt;
+    &lt;script src="assets/js/highlight-init.js" defer&gt;&lt;/script&gt;
+    
+  &lt;!-- КОНЕЦ ПОДКЛЮЧЕНИЯ БИБЛИОТЕК ПОДСВЕТКИ КОДА --&gt;
+  
+
+&lt;!-- подключение основных стилей страницы --&gt;
+&lt;link rel="stylesheet" href="assets/css/style-main.css"&gt;
+
+&lt;!-- вставка стилей выпадающей панели --&gt;
+&lt;link rel="stylesheet" href="assets/css/panel.css"&gt;
+
+&lt;!-- стили оглавления --&gt;
+&lt;link rel="stylesheet" href="assets/css/table-of-contents.css"&gt;
+
+
+&lt;!-- Строка 1: Подключение стилей для компонентов Pagefind (кнопка, модальное окно, поле ввода) --&gt;
+&lt;link href="/CyberSecurityAndSocialEngineering/pagefind/pagefind-component-ui.css" rel="stylesheet"&gt;
+
+&lt;!-- Строка 2: Подключение скрипта, который "оживляет" компоненты Pagefind --&gt;
+&lt;script src="/CyberSecurityAndSocialEngineering/pagefind/pagefind-component-ui.js" type="module"&gt;&lt;/script&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;!-- Кнопка слева, не перекрывает контент --&gt;
+&lt;button id="panel-toggle"&gt;📚 Статьи&lt;/button&gt;
+
+&lt;!-- Панель выезжает слева --&gt;
+&lt;div id="article-panel"&gt;&lt;/div&gt;
+
+
+&lt;!-- подключение скриптов панели статей --&gt;
+&lt;script src="assets/js/articles-list-rus.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/render-panel.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/panel-init.js"&gt;&lt;/script&gt;
+
+&lt;header&gt;
+  &lt;!-- Главная навигация сайта --&gt;
+  &lt;nav aria-label="Main navigation" style="max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px;margin-bottom:8px;"&gt;
+    &lt;a href="/CyberSecurityAndSocialEngineering/index-rus.html" rel="prev" style="font-weight:700;color:#0366d6;text-decoration:none;font-size:1rem;"&gt;
+      ← Вернуться на главную
+    &lt;/a&gt;
+    &lt;div style="color:#444;font-size:0.95rem;"&gt;
+      CyberSecurity &amp;amp; Social Engineering — главная страница
+    &lt;/div&gt;
+    
+    &lt;!-- Кнопка поиска, прижатая вправо --&gt;
+    &lt;pagefind-modal-trigger compact style="margin-left:auto;"&gt;&lt;/pagefind-modal-trigger&gt;
+  &lt;/nav&gt;
+  
+  &lt;!-- Языковая навигация --&gt;
+  &lt;nav aria-label="Language alternation" style="max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px;"&gt;
+    &lt;a href="/CyberSecurityAndSocialEngineering/technical-tasks.html" hreflang="en" rel="alternate" style="font-weight:700;color:#0366d6;text-decoration:none;font-size:1rem;"&gt;
+      ← English version
+    &lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main data-pagefind-body&gt;
+	
+&lt;article&gt;
+
+&lt;p&gt;Текст статьи&lt;/p&gt;
+
+&lt;!-- Начало блока перекрестных ссылок для статьи "Технические задачи" --&gt;
+&lt;hr&gt;
+&lt;aside aria-label="Связанные материалы"&gt;
+&lt;p&gt;Связанные страницы:&lt;/p&gt;
+&lt;ul&gt;
+
+    &lt;li&gt;
+        &lt;a href="information-and-behavioral-hygiene-for-working-with-a-pc-rus.html"&gt;Информационная и поведенческая гигиена работы с ПК&lt;/a&gt; — Базовое практическое руководство по цифровой, поведенческой и информационной гигиене для пользователей персональных компьютеров.
+    &lt;/li&gt;
+    &lt;li&gt;
+	    &lt;a href="android-system-hardening-chronicles-targeted-attack-rus.html"&gt;Хроники хардеринга системы андроид: поиск конфигурации, устойчивой к целевой атаке&lt;/a&gt; — Анализ целевой атаки на Android-устройства (смартфон, планшет). Получение хакером полного удалённого доступа к микрофону, камере и трафику. Частичная защита планшета через NetGuard. Дополнение к «Хроникам хардеринга системы».
+    &lt;/li&gt;
+
+&lt;/ul&gt;
+
+&lt;/aside&gt;
+
+&lt;!-- Конец блока --&gt;
+
+&lt;/article&gt;
+
+  &lt;footer&gt;
+    &lt;!-- Смысловой манифест и дисклеймер безопасности --&gt;
+    &lt;section aria-label="О целях контента и безопасности"&gt;
+      &lt;p style="margin-bottom: 1rem;"&gt;Материалы сайта посвящены анализу проблем кибернетической, социальной и психологической безопасности, противодействию тоталитарным режимам, деструктивным сектам и псевдонаучным культам, а также противодействию механизмам индивидуальных манипуляций. Отдельное внимание уделяется вопросам психологии, философии и устойчивого развития личности, способной осознанно и эффективно противостоять данным угрозам.&lt;/p&gt;
+      &lt;p style="margin-bottom: 1rem;"&gt;Контент распространяется свободно и предназначен исключительно для обучения, защитных исследований и осмысленного практического использования. Автор придерживается принципов научной добросовестности и критического мышления.&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Метаданные и лицензия CC0 --&gt;
+    &lt;p&gt;Автор: &lt;strong&gt;blackcat568&lt;/strong&gt;. Дата составления: &lt;time datetime="2026-11-16"&gt;16.11.2026&lt;/time&gt;.&lt;/p&gt;
+    &lt;p&gt;Лицензия: &lt;a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener external" target="_blank"&gt;CC0 1.0 Universal (Public Domain)&lt;/a&gt;&lt;/p&gt;
+  &lt;/footer&gt;
+
+&lt;/main&gt;
+
+&lt;!-- Модальное окно поиска. Связывается с кнопкой автоматически, если у обоих не указан атрибут instance --&gt;
+&lt;pagefind-config bundle-path="/CyberSecurityAndSocialEngineering/pagefind/"&gt;&lt;/pagefind-config&gt;
+&lt;pagefind-modal&gt;&lt;/pagefind-modal&gt;
+
+&lt;!-- Увеличение изображений по клику (одна картинка за раз, Esc/клик вне — закрыть) --&gt;
+&lt;script src="assets/js/zoom.js" defer&gt;&lt;/script&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre>
+</div>
+
 <p>После этого автор повторил индексацию всех страниц сайта в ручном режиме в Google Search Console (все попытки добавить в Google Search Console <code>sitemap.xml</code> для сайта на GitHub и GitHub Pages остались безуспешными).</p>
 
 <p>Внезапно в течение двух обходов (приблизительно две недели) Google Search Console проиндексировала все 67 страниц авторского сайта.</p>

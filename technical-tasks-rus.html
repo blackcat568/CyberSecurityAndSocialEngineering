@@ -17,7 +17,7 @@
     "isAccessibleForFree": true,
     "description": "Практические кейсы по настройке софта и железа: разбор сложных конфигурационных задач, нестандартных ситуаций и решений, выходящих за рамки обзорных материалов сайта.",
     "datePublished": "2026-11-16",
-    "dateModified": "<!-- DATE_START -->2026-12-03<!-- DATE_END -->",
+    "dateModified": "<!-- DATE_START -->2026-12-04<!-- DATE_END -->",
     "author": {
       "@type": "Person",
       "name": "blackcat568",
@@ -168,6 +168,7 @@
             <ul>
                 <li><a href="#section3-1">3.1. Проблемы с индексацией страниц в Google Search Console из-за нерациональной архитектуры страницы</a></li>
                 <li><a href="#section3-2">3.2. Использование алиасов и оффлайн HTML- и CSS-валидатора</a></li>
+                <li><a href="#section3-3">3.3. Использование скриптов вставки</a></li>
             </ul>
         </li>
     </ul>
@@ -1264,6 +1265,426 @@ log_message "=== Готово ==="
 </p>
 
 </section> <!-- /Конец подсекции 3.2 -->
+
+<hr>
+
+<!-- Подсекция 3.3 -->
+<section id="insertion-scripts" aria-label="3.3. Использование скриптов вставки">
+<h3 id="section3-3">3.3. Использование скриптов вставки</h3>
+
+<p>Во время подключения файлов скриптов и стилей взамен удалённых непосредственных вставок стилей и скриптов возникла необходимость произвести три типа операций, требующих точности:</p>
+
+<ul>
+<li>вставить ссылку на файл <strong>до</strong> определённой уникальной строки-якоря;</li>
+<li>вставить <strong>после</strong> уникальной строки-якоря;</li>
+<li>вставить <strong>вместо</strong> точно заданного блока (например, старого кода скрипта или стиля), который в файле встречается один раз.</li>
+</ul>
+
+<p>Первые два скрипта ищут <strong>уникальную строку</strong> (якорь) и вставляют нужный текст до или после неё. Третий скрипт ищет <strong>точный многострочный блок</strong> и заменяет его на новый. Во всех случаях важно, чтобы якорь (строка) или блок встречались в файле <strong>только один раз</strong>.</p>
+
+<p>Перед применением скриптов необходимо проверить страницы на наличие применяемого якоря (строки) или блока и убедиться, что они уникальны: данная строка, совокупность строк или тег на HTML-странице встречается только один раз.</p>
+
+<p>Перед применением скриптов следует сделать резервную копию рабочей копии репозитория.</p>
+
+<p>Важное свойство: скрипты <strong>не трогают</strong> файлы, где якорь или блок не найден. Такие файлы попадают в отчёт: «без якоря» (для первых двух) или «без блока / требуют ручной проверки» (для третьего). Это защищает от случайных правок там, где структура не совпала.</p>
+
+<p>Далее приводятся коды скриптов с комментариями.</p>
+
+<p><strong>Внимание!</strong> В скриптах указан блок <code>CONFIG</code> (между строками <code># ==================== CONFIG ====================</code> и <code># ================================================</code>) с индивидуальными примерами автора. При применении скриптов настройте этот блок под вашу индивидуальную задачу.</p>
+
+<h4>Скрипт «вставить после»</h4>
+
+<div class="historical-fact">
+<pre><code class="language-python">
+#!/usr/bin/env python3
+"""
+Вставляет после уникальной строки (якоря) блок:
+    (пустая строка)
+    <!-- вставка стилей выпадающей панели -->
+    <link rel="stylesheet" href="assets/css/panel.css">
+
+Идемпотентен: если блок уже стоит после якоря — файл пропускается.
+
+Использование:
+    python3 insert-after.py
+
+Настройки — в блоке CONFIG ниже.
+"""
+
+import os
+import sys
+
+# ==================== CONFIG ====================
+ANCHOR_LINE = '&lt;link rel="stylesheet" href="assets/css/style-main.css"&gt;'
+
+# Что вставляем ПОСЛЕ якоря (по порядку, каждая строка отдельно):
+INSERT_LINES = [
+    "",  # пустая строка перед комментарием
+    "&lt;!-- вставка стилей выпадающей панели --&gt;",
+    '&lt;link rel="stylesheet" href="assets/css/panel.css"&gt;',
+    "",  # пустая строка после блока ← добавили
+]
+
+# Маркер для проверки идемпотентности (строка, по которой узнаём,
+# что блок уже вставлен). Обычно это комментарий из INSERT_LINES.
+MARKER = "&lt;!-- вставка стилей выпадающей панели --&gt;"
+# ================================================
+
+ROOT = "."
+SKIP_DIRS = {".git", "node_modules", "assets", "pictures", ".github"}
+
+
+def process_file(path: str) -> str:
+    """Возвращает статус: 'inserted', 'skipped', 'no-anchor'."""
+    with open(path, "r", encoding="utf-8") as f:
+        lines = f.readlines()
+
+    # Ищем якорь (первое вхождение)
+    idx = None
+    for i, line in enumerate(lines):
+        if ANCHOR_LINE in line:
+            idx = i
+            break
+
+    if idx is None:
+        return "no-anchor"
+
+    # Проверяем, есть ли уже блок после якоря.
+    # Смотрим несколько строк вперёд (пропуская пустые) на MARKER.
+    j = idx + 1
+    found_marker = False
+    while j &lt; len(lines) and j &lt;= idx + 5:  # смотрим не дальше 5 строк
+        if MARKER in lines[j]:
+            found_marker = True
+            break
+        if lines[j].strip() != "":
+            # первая непустая строка после якоря — если это не MARKER,
+            # значит блока нет (или он в другом месте)
+            break
+        j += 1
+
+    if found_marker:
+        return "skipped"
+
+    # Вставляем блок ПОСЛЕ якоря.
+    # Отступ берём от якорной строки (чтобы вставка была выровнена).
+    indent = lines[idx][:len(lines[idx]) - len(lines[idx].lstrip())]
+
+    insert_pos = idx + 1
+    for i, raw in enumerate(INSERT_LINES):
+        if raw == "":
+            new_line = "\n"
+        else:
+            new_line = indent + raw.strip() + "\n"
+        lines.insert(insert_pos + i, new_line)
+
+    with open(path, "w", encoding="utf-8") as f:
+        f.writelines(lines)
+    return "inserted"
+
+
+def main():
+    counters = {"inserted": 0, "skipped": 0, "no-anchor": 0}
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+
+        for name in filenames:
+            if not name.lower().endswith((".html", ".htm")):
+                continue
+            path = os.path.join(dirpath, name)
+            try:
+                status = process_file(path)
+            except Exception as e:
+                print(f"[ERROR] {path}: {e}")
+                continue
+            counters[status] += 1
+            print(f"[{status.upper():9}] {path}")
+
+    print("\nИтого:")
+    print(f"  вставлено:       {counters['inserted']}")
+    print(f"  пропущено (уже): {counters['skipped']}")
+    print(f"  без якоря:       {counters['no-anchor']}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+</code></pre>
+</div>
+
+<p>Скрипт ищет уникальную строку-якорь (<code>ANCHOR_LINE</code>) и вставляет после неё заданный блок строк (<code>INSERT_LINES</code>) — с пустыми строками до и после блока. Если маркер (<code>MARKER</code>) уже присутствует после якоря, файл пропускается: скрипт идемпотентен. Если якорь не найден, файл попадает в отчёт «без якоря» и <strong>не изменяется</strong>.</p>
+
+<h4>Скрипт «вставить до»</h4>
+
+<div class="historical-fact">
+<pre><code class="language-python">
+#!/usr/bin/env python3
+"""
+Вставляет заданный текст перед уникальной строкой во всех .html файлах.
+Идемпотентен: если текст уже стоит перед строкой — файл пропускается.
+
+Использование:
+    python3 insert-before.py
+
+Настройки — в блоке CONFIG ниже.
+"""
+
+import os
+import sys
+
+# ==================== CONFIG ====================
+UNIQUE_LINE = '&lt;/head&gt;'
+INSERT_TEXT  = '''&lt;!-- Строка 1: Подключение стилей для компонентов Pagefind (кнопка, модальное окно, поле ввода) --&gt;
+&lt;link href="/CyberSecurityAndSocialEngineering/pagefind/pagefind-component-ui.css" rel="stylesheet"&gt;
+
+&lt;!-- Строка 2: Подключение скрипта, который "оживляет" компоненты Pagefind --&gt;
+&lt;script src="/CyberSecurityAndSocialEngineering/pagefind/pagefind-component-ui.js" type="module"&gt;&lt;/script&gt;'''
+# ================================================
+
+# Корень, откуда искать .html (текущая папка по умолчанию)
+ROOT = "."
+
+# Папки, которые не трогаем
+SKIP_DIRS = {".git", "node_modules", "assets", "pictures", ".github"}
+
+def process_file(path: str) -> str:
+    """Возвращает статус: 'inserted', 'skipped', 'no-anchor'."""
+    with open(path, "r", encoding="utf-8") as f:
+        lines = f.readlines()
+
+    # Ищем уникальную строку (первое вхождение)
+    idx = None
+    for i, line in enumerate(lines):
+        if UNIQUE_LINE in line:
+            idx = i
+            break
+
+    if idx is None:
+        return "no-anchor"
+
+    # Проверяем, есть ли INSERT_TEXT прямо перед уникальной строкой.
+    # «Прямо перед» = на предыдущей непустой строке (пропускаем пустые).
+    j = idx - 1
+    while j >= 0 and lines[j].strip() == "":
+        j -= 1
+
+    if j >= 0 and INSERT_TEXT.strip() in lines[j]:
+        return "skipped"
+
+    # Вставляем: пустая строка + комментарий (с отступом якоря)
+    indent = lines[idx][:len(lines[idx]) - len(lines[idx].lstrip())]
+    lines.insert(idx, "\n")
+    lines.insert(idx + 1, indent + INSERT_TEXT.strip() + "\n")
+
+    with open(path, "w", encoding="utf-8") as f:
+        f.writelines(lines)
+    return "inserted"
+
+def main():
+    counters = {"inserted": 0, "skipped": 0, "no-anchor": 0}
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        # Пропускаем служебные папки
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+
+        for name in filenames:
+            if not name.lower().endswith((".html", ".htm")):
+                continue
+            path = os.path.join(dirpath, name)
+            try:
+                status = process_file(path)
+            except Exception as e:
+                print(f"[ERROR] {path}: {e}")
+                continue
+            counters[status] += 1
+            print(f"[{status.upper():9}] {path}")
+
+    print("\nИтого:")
+    print(f"  вставлено:       {counters['inserted']}")
+    print(f"  пропущено (уже): {counters['skipped']}")
+    print(f"  без якоря:       {counters['no-anchor']}")
+
+if __name__ == "__main__":
+    sys.exit(main())
+</code></pre>
+</div>
+
+<p>Скрипт ищет уникальную строку-якорь (<code>UNIQUE_LINE</code>) и вставляет перед ней заданный текст (<code>INSERT_TEXT</code>). «Прямо перед» проверяется по предыдущей непустой строке: если там уже есть вставляемый текст, файл пропускается. Вставка оформляется с пустой строкой и отступом якоря. Если якорь не найден — файл попадает в отчёт «без якоря» и <strong>не изменяется</strong>.</p>
+
+<h4>Скрипт «вставить вместо»</h4>
+
+<div class="historical-fact">
+<pre><code class="language-python">
+#!/usr/bin/env python3
+"""
+Заменяет ТОЧНО заданный многострочный блок на короткий вариант.
+
+- Ищет блок по точному совпадению (с учётом переносов строк).
+- Пробелы/табы в начале строк ИГНОРИРУЮТСЯ при сравнении
+  (блок может быть с отступом или без).
+- Если блок не найден — файл НЕ трогается, выводится в отчёт
+  «требует ручной проверки».
+- Идемпотентен: если короткий вариант уже стоит — пропускается.
+
+Использование (из корня репозитория):
+    python3 tools/insert-replace.py
+"""
+
+import os
+import re
+import sys
+
+# ==================== CONFIG ====================
+OLD_BLOCK = '''&lt;div style="color:#444;font-size:0.95rem;"&gt;
+      CyberSecurity &amp;amp; Social Engineering — main page
+    &lt;/div&gt;'''
+
+NEW_BLOCK = '''&lt;div style="color:#444;font-size:0.95rem;"&gt;
+      CyberSecurity &amp;amp; Social Engineering — main page
+    &lt;/div&gt;
+    
+    &lt;!-- Search button, aligned right --&gt;
+    &lt;pagefind-modal-trigger compact style="margin-left:auto;"&gt;&lt;/pagefind-modal-trigger&gt;'''
+
+MARKER = '&lt;!-- Search button, aligned right --&gt;'
+# ================================================
+
+ROOT = "."
+SKIP_DIRS = {".git", "node_modules", "assets", "pictures", ".github"}
+
+
+def normalize_block(block: str) -> str:
+    """
+    Нормализует блок для сравнения:
+    - убирает ведущие пробелы/табы в каждой строке,
+    - убирает пустые строки в начале/конце,
+    - нормализует переносы строк (CRLF → LF).
+    """
+    lines = block.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    stripped = [ln.lstrip(" \t") for ln in lines]
+    # убрать пустые строки в начале и конце
+    while stripped and stripped[0] == "":
+        stripped.pop(0)
+    while stripped and stripped[-1] == "":
+        stripped.pop()
+    return "\n".join(stripped)
+
+
+def process_file(path: str) -> str:
+    """
+    Возвращает статус:
+      'replaced'  — блок найден и заменён
+      'skipped'   — короткий вариант уже стоит
+      'no-block'  — блок НЕ найден, требует ручной проверки
+      'error'     — ошибка чтения/записи
+    """
+    with open(path, "r", encoding="utf-8") as f:
+        text = f.read()
+
+    # Идемпотентность
+    if MARKER in text:
+        return "skipped"
+
+    # Нормализуем текст файла и старый блок для поиска
+    text_norm = text.replace("\r\n", "\n").replace("\r", "\n")
+    old_norm = normalize_block(OLD_BLOCK)
+
+    # Ищем блок построчно, игнорируя ведущие пробелы.
+    # Собираем «окно» строк файла такой же длины, как блок,
+    # и сравниваем нормализованные строки.
+    file_lines = text_norm.split("\n")
+    block_lines = old_norm.split("\n")
+    n = len(block_lines)
+
+    if n == 0:
+        return "error"
+
+    match_start = None
+    for i in range(len(file_lines) - n + 1):
+        window = [ln.lstrip(" \t") for ln in file_lines[i:i + n]]
+        # убрать пустые в начале/конце окна (на случай, если в файле
+        # вокруг блока есть пустые строки, а в OLD_BLOCK их нет)
+        while window and window[0] == "":
+            window.pop(0)
+        while window and window[-1] == "":
+            window.pop()
+        if window == block_lines:
+            match_start = i
+            break
+
+    if match_start is None:
+        return "no-block"
+
+    # Определяем реальные границы блока в исходном тексте:
+    # от начала строки match_start до конца строки match_start + n - 1.
+    # Чтобы сохранить отступ/переносы, работаем с исходным text_norm.
+    # Вычисляем позиции начала и конца в символах.
+    lines_with_end = text_norm.split("\n")
+    start_char = sum(len(ln) + 1 for ln in lines_with_end[:match_start])
+    # конец блока — конец строки match_start + n - 1 (включая её длину)
+    end_char = start_char + sum(len(ln) + 1 for ln in lines_with_end[match_start:match_start + n])
+    # убираем лишний \n в конце (он относится к следующей строке)
+    end_char -= 1
+
+    # Заменяем
+    new_text = text_norm[:start_char] + NEW_BLOCK + text_norm[end_char:]
+
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(new_text)
+    return "replaced"
+
+
+def main():
+    counters = {"replaced": 0, "skipped": 0, "no-block": 0, "error": 0}
+    manual = []  # файлы, требующие ручной проверки
+
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+
+        for name in filenames:
+            if not name.lower().endswith((".html", ".htm")):
+                continue
+            path = os.path.join(dirpath, name)
+            try:
+                status = process_file(path)
+            except Exception as e:
+                print(f"[ERROR]     {path}: {e}")
+                counters["error"] += 1
+                continue
+
+            counters[status] += 1
+            print(f"[{status.upper():9}] {path}")
+            if status == "no-block":
+                manual.append(path)
+
+    print("\nИтого:")
+    print(f"  заменено:         {counters['replaced']}")
+    print(f"  пропущено (уже):  {counters['skipped']}")
+    print(f"  без блока:        {counters['no-block']}")
+    print(f"  ошибок:           {counters['error']}")
+
+    if manual:
+        print("\n=== ТРЕБУЮТ РУЧНОЙ ПРОВЕРКИ (блок не найден) ===")
+        for p in manual:
+            print(f"  - {p}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+</code></pre>
+</div>
+
+<p>Скрипт ищет <strong>точно заданный многострочный блок</strong> (<code>OLD_BLOCK</code>) и заменяет его на новый (<code>NEW_BLOCK</code>). Пробелы и табы в начале строк игнорируются при сравнении, поэтому блок находится независимо от отступа, — но <strong>внутренние</strong> пробелы и содержимое строк должны совпадать. Если маркер (<code>MARKER</code>) уже присутствует в файле, файл пропускается. Если блок не найден — файл <strong>не трогается</strong> и попадает в отчёт «требуют ручной проверки».</p>
+
+<p>Все скрипты протестированы на создании сайта, ни один не дал сбоя. Но применение такого точного инструмента требует внимания: как уже сказано выше, проверяйте уникальность якоря (строки) или блока, будьте внимательны при добавлении помимо непосредственно строк вставки также пустых строк. Перед применением скрипта консультируйтесь с ИИ-ассистентом.</p>
+
+<p>Скрипты применяются из папки рабочей копии репозитория, то есть из корня, хотя сами лежат по адресу <code>your-repository-root/tools</code>.</p>
+
+<p>При push скрипты будут скопированы в репозиторий, но это не причинит работе сайта никакого вреда: GitHub Pages не исполняет Python-скрипты, а сами скрипты не подключены к HTML-страницам.</p>
+
+<p style="text-align: center; margin-top: 2rem;">
+  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+</p>
+
+</section> <!-- /Конец подсекции 3.3 -->
 
 </section> <!-- /Конец главы 3 -->
 

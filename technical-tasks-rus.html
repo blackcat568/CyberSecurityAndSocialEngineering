@@ -170,6 +170,7 @@
                 <li><a href="#section3-2">3.2. Использование алиасов и оффлайн HTML- и CSS-валидатора</a></li>
                 <li><a href="#section3-3">3.3. Использование скриптов вставки</a></li>
                 <li><a href="#section3-4">3.4. Рациональная структура текста статьи</a></li>
+                <li><a href="#section3-5">3.5. Вставка актуальной даты в поле dateModified с помощью локальной автоматики</a></li>
             </ul>
         </li>
     </ul>
@@ -2227,6 +2228,110 @@ if __name__ == "__main__":
 </p>
 
 </section> <!-- /Конец подсекции 3.4 -->
+
+<hr>
+
+<!-- Подсекция 3.5 -->
+<section id="date-automation" aria-label="3.5. Вставка актуальной даты в поле dateModified с помощью локальной автоматики">
+<h3 id="section3-5">3.5. Вставка актуальной даты в поле dateModified с помощью локальной автоматики</h3>
+
+<p>Обновлять дату последней правки статьи вручную неудобно — особенно когда на сайте множество страниц, например около 30 страниц на русском и столько же на английском, а в день приходится править по несколько статей. Поэтому в рабочей копии репозитория, чтобы избежать конфликтов коммитов с репозиторием, находящимся на сайте, была создана локальная автоматика. Она при выполнении команды <code>git commit -m "Update article"</code> — вставляет актуальную дату в специально отмеченный участок изменённой страницы, производит сохранение страницы.</p>
+
+<p>Скрипт вставляет актуальную дату между специальными уникальными якорями, пример:</p>
+
+<div class="historical-fact">
+<pre><code class="language-html">"dateModified": "&lt;!-- DATE_START --&gt;2026-11-28&lt;!-- DATE_END --&gt;",</code></pre>
+</div>
+
+<p><strong>Свойства скрипта:</strong></p>
+
+<ul>
+<li><strong>Автоматизация рутины.</strong> Дата последней правки проставляется без участия человека — достаточно выполнить <code>git push</code> (или алиас <code>gitcspush</code>).</li>
+<li><strong>Идемпотентность.</strong> Скрипт извлекает текущую дату из файла и сравнивает её с сегодняшней. Если дата уже актуальна, файл пропускается — лишних изменений и «пустых» диффов не возникает.</li>
+<li><strong>Точечное воздействие.</strong> Обрабатываются только HTML-файлы, уже добавленные в индекс (<code>git diff --cached</code>), и только те, где присутствуют оба якоря <code>DATE_START</code> / <code>DATE_END</code>. Остальные файлы не затрагиваются.</li>
+<li><strong>Безопасность формата.</strong> Регулярное выражение <code>sed</code> заменяет строго содержимое между якорями, не трогая окружающую JSON-LD-разметку и не ломая синтаксис.</li>
+<li><strong>Сохранение в индексе.</strong> После замены файл повторно добавляется в индекс (<code>git add</code>), поэтому обновлённая дата гарантированно попадает в тот же коммит, что и правки статьи.</li>
+<li><strong>Локальность.</strong> Скрипт живёт в <code>.git/hooks/pre-commit</code> рабочей копии и не версионируется — он не конфликтует с удалённым репозиторием и не навязывается другим участникам.</li>
+<li><strong>Прозрачность.</strong> Каждое действие сопровождается сообщением в консоль («дата уже актуальна» / «дата успешно обновлена»), что упрощает отладку и контроль.</li>
+</ul>
+
+<p>Скрипт находится по адресу:</p>
+
+<div class="historical-fact">
+<pre><code class="language-plaintext">/home/user/Desktop/команды и настройки/GitHubRepArticles/CyberSecurityAndSocialEngineering-working/.git/hooks/pre-commit</code></pre>
+</div>
+
+<p>Так выглядит скрипт вставки актуальной даты:</p>
+
+<div class="historical-fact">
+<pre><code class="language-bash">#!/bin/bash
+
+# Получаем сегодняшнюю дату на ПК один раз перед циклом
+current_date=$(date +%Y-%m-%d)
+
+# Находим все изменённые HTML-файлы, готовые к коммиту
+git diff --cached --name-only | grep '\.html$' | while read -r file; do
+  if [ -f "$file" ]; then
+    # Проверяем, есть ли вообще маркеры в файле
+    if grep -q "&lt;!-- DATE_START --&gt;" "$file" &amp;&amp; grep -q "&lt;!-- DATE_END --&gt;" "$file"; then
+
+      # Извлекаем дату, которая СЕЙЧАС записана между комментариями
+      existing_date=$(sed -n 's/.*&lt;!-- DATE_START --&gt;\([0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\}\)&lt;!-- DATE_END --&gt;.*/\1/p' "$file" | head -n 1)
+
+      # Умная проверка: если дата в файле совпадает с сегодняшней — пропускаем файл
+      if [ "$existing_date" == "$current_date" ]; then
+        echo "Локальная автоматика: в файле $file дата уже актуальна ($current_date). Пропускаю."
+        continue
+      fi
+
+      # Если даты не совпадают — производим замену
+      sed -i "s/&lt;!-- DATE_START --&gt;.*&lt;!-- DATE_END --&gt;/&lt;!-- DATE_START --&gt;$current_date&lt;!-- DATE_END --&gt;/g" "$file"
+
+      # Добавляем файл обратно в индекс коммита
+      git add "$file"
+      echo "Локальная автоматика: дата в файле $file успешно обновлена на $current_date"
+    fi
+  fi
+done</code></pre>
+</div>
+
+<p>Пример работы скрипта после применения в корне рабочей копии алиаса <code>gitcspush</code> (<code>git status &amp;&amp; git add . &amp;&amp; git commit -m "Update article" &amp;&amp; git push</code>), содержащего команду <code>git commit -m "Update article"</code> (о специфических алиасах для GitHub см. <a href="#aliases-and-offline-validator">подсекцию 3.2</a>):</p>
+
+<div class="historical-fact">
+<pre><code class="language-plaintext">┌──(user㉿kali)-[~/Desktop/команды и настройки/GitHubRepArticles/CyberSecurityAndSocialEngineering-working]
+└─$ gitcspush
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add &lt;file&gt;..." to update what will be committed)
+  (use "git restore &lt;file&gt;..." to discard changes in working directory)
+        modified:   technical-tasks-rus.html
+        modified:   technical-tasks.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Локальная автоматика: дата в файле technical-tasks-rus.html успешно обновлена на 2026-12-05
+Локальная автоматика: дата в файле technical-tasks.html успешно обновлена на 2026-12-05
+[main 0fe4b8f] Update article
+ 2 files changed, 355 insertions(+), 8 deletions(-)
+Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 4.08 KiB | 1.36 MiB/s, done.
+Total 4 (delta 3), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (3/3), completed with 3 local objects.
+To https://github.com/blackcat568/CyberSecurityAndSocialEngineering.git
+   0740931..0fe4b8f  main -&gt; main</code></pre>
+</div>
+
+<p>Таким образом, дата обновляется автоматически и не требует трудоёмкого ручного обновления.</p>
+
+<p style="text-align: center; margin-top: 2rem;">
+  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+</p>
+
+</section> <!-- /Конец подсекции 3.5 -->
 
 </section> <!-- /Конец главы 3 -->
 

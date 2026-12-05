@@ -1914,6 +1914,19 @@ if __name__ == "__main__":
 
 <p>Также оглавление было обёрнуто в тег <code>&lt;nav&gt;</code>, что облегчило его распознавание всеми видами поисковых систем.</p>
 
+<p>В конце глав перед закрывающим тегом <code>&lt;/section&gt;</code> добавлены блоки TL;DR, обёрнутые в теги <code>&lt;details&gt;</code> и <code>&lt;summary&gt;</code>, что облегчает понимание статьи как для человека, так и для ИИ-систем (в том числе для индексации и генерации ответов).</p>
+
+<p>Пример:</p>
+
+<div class="historical-fact">
+<pre><code class="language-html">&lt;details style="margin: 1.5rem 0; padding: 0.5rem; background: #f5f5f0; border-radius: 4px;"&gt;
+&lt;summary style="cursor: pointer; font-weight: bold; padding: 0.5rem;"&gt;📋 TL;DR — Общий итог&lt;/summary&gt;
+&lt;ul&gt;
+	&lt;li&gt;&lt;strong&gt;Итог:&lt;/strong&gt; Установка LineageOS 18.1 через TWRP не удалась из-за зависания установщика в состоянии D (непрерываемое ожидание I/O). Проблема решена методом прямой прошивки boot.img и system.img через fastboot. Система работает стабильно, без GApps, с F-Droid и Aurora Store. Метод &lt;code&gt;fastboot flash&lt;/code&gt; признан наиболее надёжным для Lenovo TB-8504.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/details&gt;</code></pre>
+</div>
+
 <p>Важно понимать, что нужно создать нне только визуальную древовидную структуру, удобную для чтения человеком, но и семантическую структуру вложенных секций, которую распознают ИИ и поисковики</p>
 
 <p>В данный момент подавляющая часть информации будет обрабатываться при помощи ИИ. Поэтому в статье нужно создавать понятную для ИИ структуру.</p>

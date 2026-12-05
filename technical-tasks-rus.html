@@ -17,7 +17,7 @@
     "isAccessibleForFree": true,
     "description": "Практические кейсы по настройке софта и железа: разбор сложных конфигурационных задач, нестандартных ситуаций и решений, выходящих за рамки обзорных материалов сайта.",
     "datePublished": "2026-11-16",
-    "dateModified": "<!-- DATE_START -->2026-12-05<!-- DATE_END -->",
+    "dateModified": "<!-- DATE_START -->2026-12-06<!-- DATE_END -->",
     "author": {
       "@type": "Person",
       "name": "blackcat568",
@@ -78,6 +78,7 @@
 
 <!-- Строка 2: Подключение скрипта, который "оживляет" компоненты Pagefind -->
 <script src="/CyberSecurityAndSocialEngineering/pagefind/pagefind-component-ui.js" type="module"></script>
+
 </head>
 
 <body>
@@ -171,6 +172,8 @@
                 <li><a href="#section3-3">3.3. Использование скриптов вставки</a></li>
                 <li><a href="#section3-4">3.4. Рациональная структура текста статьи</a></li>
                 <li><a href="#section3-5">3.5. Вставка актуальной даты в поле dateModified с помощью локальной автоматики</a></li>
+                <li><a href="#section3-6">3.6. Подключение локального поисковика Pagefind</a></li>
+                <li><a href="#section3-7">3.7. Автоматическое оповещение IndexNow о публикации статей и внесённых в них изменениях</a></li>
             </ul>
         </li>
     </ul>
@@ -2345,6 +2348,289 @@ To https://github.com/blackcat568/CyberSecurityAndSocialEngineering.git
 </p>
 
 </section> <!-- /Конец подсекции 3.5 -->
+
+<hr>
+
+<!-- Подсекция 3.6 -->
+<section id="pagefind-local-search" aria-label="3.6. Подключение локального поисковика Pagefind">
+<h3 id="section3-6">3.6. Подключение локального поисковика Pagefind</h3>
+
+<p>С момента создания сайта 1 ноября 2025 года к 1 ноября 2026 года на сайте накопилось столько материала, что автору самому стало трудно в нём ориентироваться. Поэтому было решено добавить к сайту локальный поисковик <strong>Pagefind</strong>.</p>
+
+<p>Для этого на одной из страниц сайта, выбранной для теста, перед закрывающим тегом <code>&lt;/head&gt;</code> было добавлено две строки подключения Pagefind:</p>
+
+<div class="historical-fact">
+<pre><code class="language-html">
+&lt;!-- Строка 1: Подключение стилей для компонентов Pagefind (кнопка, модальное окно, поле ввода) --&gt;
+&lt;link href="/CyberSecurityAndSocialEngineering/pagefind/pagefind-component-ui.css" rel="stylesheet"&gt;
+
+&lt;!-- Строка 2: Подключение скрипта, который "оживляет" компоненты Pagefind --&gt;
+&lt;script src="/CyberSecurityAndSocialEngineering/pagefind/pagefind-component-ui.js" type="module"&gt;&lt;/script&gt;
+</code></pre>
+</div>
+
+<p>Далее открывающий тег <code>&lt;main&gt;</code> был заменён на <code>&lt;main data-pagefind-body&gt;</code>, чтобы поисковик создавал свою базу данных и производил поиск на основе материала статьи, обёрнутого тегом <code>&lt;main&gt;</code>, тто есть самого содержания сайта, минуя поиск между техническими настройками сайта (метатеги, JSON-LD, служебные скрипты), которые могут запутать пользователя.</p>
+
+<p>После этого в конце страницы перед закрывающим тегом <code>&lt;/body&gt;</code> было добавлено две строки:</p>
+
+<div class="historical-fact">
+<pre><code class="language-html">
+&lt;!-- Модальное окно поиска. Связывается с кнопкой автоматически, если у обоих не указан атрибут instance --&gt;
+&lt;pagefind-config bundle-path="/CyberSecurityAndSocialEngineering/pagefind/"&gt;&lt;/pagefind-config&gt;
+&lt;pagefind-modal&gt;&lt;/pagefind-modal&gt;
+</code></pre>
+</div>
+
+<p>Был применён алиас <code>gitcspush</code> для внесения изменений страницы в репозиторий сайта.</p>
+
+<p>Далее в корне репозитория были созданы папки и workflow <code>.github/workflows/deploy.yml</code>. В файле workflow <code>deploy.yml</code> был сохранён следующий скрипт:</p>
+
+<div class="historical-fact">
+<pre><code class="language-yaml">
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Generate Pagefind index
+        run: npx -y pagefind@latest --site .
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+</code></pre>
+</div>
+
+<p><strong>Как работает скрипт.</strong> Workflow <code>deploy.yml</code> запускается при пуше в ветку <code>main</code> (или вручную из вкладки Actions через <code>workflow_dispatch</code>) и выполняет пять шагов:</p>
+
+<ul>
+<li><code>Checkout</code> — клонирует репозиторий;</li>
+<li><code>Setup Pages</code> — настраивает окружение GitHub Pages;</li>
+<li><code>Generate Pagefind index</code> — запускает <code>npx pagefind --site .</code>, который сканирует HTML-файлы и создаёт поисковый индекс в папке <code>pagefind/</code>;</li>
+<li><code>Upload artifact</code> — загружает содержимое репозитория (включая свежесозданный индекс) как артефакт для деплоя;</li>
+<li><code>Deploy to GitHub Pages</code> — публикует артефакт на GitHub Pages через <code>actions/deploy-pages</code>.</li>
+</ul>
+
+<p>Группа <code>concurrency: "pages"</code> не даёт двум запускам деплоя пересекаться.</p>
+
+<p>Далее возникла проблема с созданием папок и файла: GitHub не принял коммит по созданию данных папок и файла из рабочей копии типа <code>.github/workflows/deploy.yml</code>. Папку и файл пришлось создавать непосредственно на сайте и затем синхронизировать репозиторий «обратным путём» — выполнить <code>git pull</code>, чтобы подтянуть изменения с сайта в рабочую копию.</p>
+
+<p>Также потребовалось переключить источник деплоя: в настройках <strong>репозитория</strong> (не в общих настройках аккаунта) — в разделе <strong>Settings</strong> на вкладке <strong>Pages</strong> — сменить <strong>Source</strong> с <strong>Deploy from a branch</strong> на <strong>GitHub Actions</strong>. Это необходимо потому, что при источнике «Deploy from a branch» GitHub Pages использует собственный встроенный процесс сборки (Jekyll) и игнорирует пользовательские workflow-файлы из <code>.github/workflows/</code>. Только после переключения на <strong>GitHub Actions</strong> GitHub начинает запускать ваши workflow (включая <code>deploy.yml</code>) как часть процесса публикации сайта.</p>
+
+<div class="figure-row">
+  <figure style="text-align: center;">
+    <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/deploy-from-GitHub-Actions.png"
+         alt="Настройки GitHub Pages: Source переключён с Deploy from a branch на GitHub Actions"
+         width="300"
+         loading="lazy"
+         data-zoom
+         style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+    <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+      <strong>Смена источника деплоя на GitHub Actions.</strong><br>
+      В настройках репозитория (Settings → Pages → Source) выбран вариант <code>GitHub Actions</code> вместо <code>Deploy from a branch</code>. После этого деплой выполняется пользовательским workflow <code>deploy.yml</code>, а не встроенным процессом GitHub.
+    </figcaption>
+  </figure>
+</div>
+
+<p>После проверки корректной работы поиска строки подключения Pagefind были продублированы на всех страницах сайта — с помощью скриптов вставки, описанных в подглаве <a href="#insertion-scripts">3.3. Использование скриптов вставки</a>.</p>
+
+<p>Как видно из скриншота, поиск работает корректно:</p>
+
+<div class="figure-row">
+  <figure style="text-align: center;">
+    <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/pagefind-search-example.png"
+         alt="Окно поиска Pagefind с результатами по запросу"
+         width="550"
+         loading="lazy"
+         data-zoom
+         style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+    <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+      <strong>Окно поиска Pagefind.</strong><br>
+      Модальное окно поиска, открываемое кнопкой; результаты по запросу с подсветкой совпадений.
+    </figcaption>
+  </figure>
+</div>
+
+<p>↑ Вернуться к содержанию</p>
+
+</section> <!-- /Конец подсекции 3.6 -->
+
+<hr>
+
+<!-- Подсекция 3.7 -->
+<section id="indexnow-automation" aria-label="3.7. Автоматическое оповещение IndexNow о публикации статей и внесённых в них изменениях">
+<h3 id="section3-7">3.7. Автоматическое оповещение IndexNow о публикации статей и внесённых в них изменениях</h3>
+
+<p>Для удобства работы с поисковыми системами, поддерживающими протокол <strong>IndexNow</strong>, было решено создать автоматику, находящуюся на сайте, которая во время деплоя также оповещала бы IndexNow — и через него все поддерживающие данный протокол поисковики.</p>
+
+<p><strong>Что такое IndexNow и зачем он нужен.</strong> IndexNow — это открытый протокол, позволяющий сайту мгновенно уведомлять поисковые системы об изменении контента: добавлении, обновлении или удалении URL [citation:1]. Без IndexNow поисковики могут обнаруживать изменения дни или недели, поскольку не каждый URL обходится краулером часто [citation:1]. С IndexNow поисковики сразу узнают, какие URL изменились, и могут быстрее включить их в расписание обхода. Протокол поддерживают Microsoft Bing, Yandex, Seznam.cz, Naver, Yep, Internet Archive и Amazonbot; Google в списке участников нет — для него по-прежнему нужны sitemap и Search Console [citation:2][citation:14].</p>
+
+<p>Вначале был зарегистрирован ключ для IndexNow. После этого в корне сайта был создан файл <code>668a434877694baeacc7d90bf1f5a8d6.txt</code>, содержащий одну строку с данным ключом: <code>668a434877694baeacc7d90bf1f5a8d6</code>.</p>
+
+<p>После этого был применён содержащий команду <code>git push</code> алиас <code>gitcspush</code> для передачи файла из рабочей копии на сайт.</p>
+
+<p>На сайте в корне репозитория была вручную создана папка <code>.github/workflows</code>, в которой был создан файл <code>indexnow.yml</code> со следующим содержимым:</p>
+
+<div class="historical-fact">
+<pre><code class="language-yaml">
+# ============================================================
+# IndexNow — автоматическая отправка URL новых/изменённых
+# HTML-статей в IndexNow (Bing, Yandex и др.)
+#
+# Запускается при пуше в main, если изменились HTML-файлы.
+# Не конфликтует с deploy.yml: у него своя группа concurrency.
+# ============================================================
+
+name: Submit URLs to IndexNow
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - '**/*.html'          # только если изменились HTML-файлы
+  workflow_dispatch:          # возможность запустить вручную из вкладки Actions
+
+# Своя группа concurrency — не пересекается с deploy.yml
+concurrency:
+  group: "indexnow"
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Клонируем репозиторий.
+      #    fetch-depth: 2 нужен, чтобы видеть предыдущий коммит
+      #    и вычислить, какие файлы изменились.
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      # 2. Собираем список URL изменённых HTML-файлов.
+      #    Сравниваем текущий коммит с предыдущим (github.event.before..github.sha).
+      #    Преобразуем имена файлов в полные URL сайта.
+      - name: Collect changed URLs
+        id: collect
+        run: |
+          BASE="https://blackcat568.github.io/CyberSecurityAndSocialEngineering"
+          : > urls.txt
+          # Список HTML-файлов, изменённых в этом пуше
+          git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" \
+            | grep '\.html$' \
+            | while read -r f; do
+                # Пропускаем удалённые файлы (их URL отправлять бессмысленно)
+                if [ -f "$f" ]; then
+                  echo "${BASE}/${f}" >> urls.txt
+                fi
+              done
+          # Убираем дубликаты и сортируем
+          sort -u -o urls.txt urls.txt
+          COUNT=$(wc -l &lt; urls.txt)
+          echo "count=${COUNT}" &gt;&gt; $GITHUB_OUTPUT
+          echo "Найдено URL для отправки: ${COUNT}"
+          cat urls.txt
+
+      # 3. Отправляем URL в IndexNow (POST с JSON-телом).
+      #    Если изменённых HTML нет — шаг пропускается.
+      - name: Submit to IndexNow
+        if: steps.collect.outputs.count > 0
+        run: |
+          KEY="668a434877694baeacc7d90bf1f5a8d6"
+          HOST="blackcat568.github.io"
+          KEY_LOCATION="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/${KEY}.txt"
+          # Формируем JSON: host, key, keyLocation, urlList
+          payload=$(jq -Rn \
+            --arg host "$HOST" \
+            --arg key "$KEY" \
+            --arg keyloc "$KEY_LOCATION" \
+            '{host:$host, key:$key, keyLocation:$keyloc, urlList:[inputs]}' urls.txt)
+          # Отправляем
+          echo "Отправка в IndexNow:"
+          curl -sS -X POST 'https://api.indexnow.org/indexnow' \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            --data "$payload" \
+            -w "\nHTTP status: %{http_code}\n"
+</code></pre>
+</div>
+
+<p><strong>Как работает скрипт.</strong> GitHub Actions запускает workflow при пуше в ветку <code>main</code>, но только если в пуше были изменены HTML-файлы (фильтр <code>paths: '**/*.html'</code>). Workflow выполняет три шага: (1) клонирует репозиторий с <code>fetch-depth: 2</code>, чтобы видеть предыдущий коммит; (2) через <code>git diff</code> собирает список HTML-файлов, изменённых в этом пуше, преобразует их имена в полные URL и сохраняет в <code>urls.txt</code>; (3) если список не пуст, отправляет POST-запрос к <code>https://api.indexnow.org/indexnow</code> с JSON-телом, содержащим host, key, keyLocation и список URL. Ответ API выводится в лог как <code>HTTP status</code>.</p>
+
+<p><strong>Преимущества скрипта.</strong> Автоматизация убирает ручную отправку URL: не нужно после каждого пуша заходить в панели Bing/Yandex и вручную уведомлять поисковики. Скрипт отправляет только те URL, которые действительно изменились в данном пуше (фильтр по <code>git diff</code>), и пропускает удалённые файлы. Отправка идёт через единый эндпоинт IndexNow, который сам распространяет уведомление среди всех участвующих поисковиков (на момент 05.12.2026: Microsoft Bing, Yandex, Naver, Seznam.cz, Yep, Internet Archive, Amazonbot). Workflow имеет собственную группу <code>concurrency</code> и не конфликтует с <code>deploy.yml</code>.</p>
+
+<div class="figure-row">
+  <figure style="text-align: center;">
+    <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/Index-Now-script-1.png"
+         alt="Запуск workflow Submit URLs to IndexNow: job submit выполнен успешно (зелёная галочка), триггер push, коммит af9d965, статус Success, длительность 22s"
+         width="300"
+         loading="lazy"
+         data-zoom
+         style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+    <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+      <strong>Запуск workflow «Submit URLs to IndexNow».</strong><br>
+      Job <code>submit</code> выполнен успешно (зелёный индикатор с галочкой). Триггер — push (коммит af9d965), статус Success, длительность 22s.
+    </figcaption>
+  </figure>
+
+  <figure style="text-align: center;">
+    <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/Index-Now-script-2.png"
+         alt="Шаги workflow: Collect changed URLs и Submit to IndexNow; ответ IndexNow — HTTP status 200"
+         width="300"
+         loading="lazy"
+         data-zoom
+         style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+    <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+      <strong>Шаги «Collect changed URLs» и «Submit to IndexNow».</strong><br>
+      Ответ IndexNow — HTTP status 200 (запрос принят, ключ проверен, URL передан).
+    </figcaption>
+  </figure>
+</div>
+
+<p>Файл <code>indexnow.yml</code> был создан непосредственно в веб-интерфейсе GitHub, поэтому в локальной рабочей копии его не было. Чтобы подтянуть его локально, была выполнена команда <code>git pull</code> — синхронизация с удалённым репозиторием, которая забирает изменения с сайта в рабочую копию, не откатывая её к предыдущим коммитам. Это потребовалось потому, что GitHub не принял коммит по созданию данных папок и файла из рабочей копии типа <code>.github/workflows/indexnow.yml</code>: папку и файл пришлось создавать непосредственно на сайте и затем синхронизировать репозиторий «обратным путём».</p>
+
+<p>Файл <code>indexnow.yml</code> был создан аналогично <code>deploy.yml</code> из предыдущей главы.</p>
+
+<p>Также, как уже указывалось ранее, только после переключения на <strong>GitHub Actions</strong> GitHub начинает запускать ваши workflow (включая <code>deploy.yml</code>) как часть процесса публикации сайта. Подробнее об этом — в подглаве <a href="#pagefind-local-search">3.6. Подключение локального поисковика Pagefind</a>.</p>
+
+<p>После этого автоматика корректно заработала. Как видно из скриншотов, скрипт отработал корректно: ответ IndexNow — <code>HTTP status: 200</code>. Код <code>200</code> означает, что запрос принят, ключ проверен и URL передан в поисковые системы, поддерживающие IndexNow. (Код <code>202</code> тоже был бы успехом — он означает «принято, ключ ещё проверяется», но <code>200</code> — лучший результат.)</p>
+
+<p><strong>Внимание!</strong> При таком переключении деплой сайта становится полностью зависимым от пользовательского скрипта из главы 3.6 — или другого пользовательского workflow, поддерживающего функцию деплоя (например, через <code>actions/deploy-pages</code>). Не выполняйте это переключение, если у вас нет собственного скрипта деплоя: без него сайт перестанет обновляться.</p>
+
+<p style="text-align: center; margin-top: 2rem;">
+  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+</p>
+
+</section> <!-- /Конец подсекции 3.7 -->
 
 </section> <!-- /Конец главы 3 -->
 

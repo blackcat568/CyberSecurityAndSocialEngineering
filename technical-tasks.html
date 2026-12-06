@@ -1069,6 +1069,1981 @@ fastboot reboot</code></pre>
 
 <hr class="divider--major">
 
+<!-- CHAPTER 3 (H2) -->
+<section id="github-gitpages-lifehacks" aria-label="3. GitHub and GitHub Pages life hacks">
+<h2 id="section3">3. GitHub and GitHub Pages life hacks</h2>
+
+<!-- Subsection 3.1 -->
+<section id="google-indexing-architecture" aria-label="3.1. Problems with page indexing in Google Search Console due to irrational page architecture">
+<h3 id="section3-1">3.1. Problems with page indexing in Google Search Console due to irrational page architecture</h3>
+
+<p>First of all, an important observation should be reported.</p>
+
+<p>In the initial version of the site, there were 34 unique pages in Russian and 33 analogous pages in English.</p>
+
+<p>Google Search Console, when pages were submitted manually for indexing, indexed the English pages very slowly and almost did not index the Russian ones. And six months later, after yet another round of changes to the text of some pages, it began to mass-exclude them from the index.</p>
+
+<p>All pages were checked with an HTML validator, and the entire text of the pages — including styles, scripts, and meta tags, that is, absolutely everything, if it was under 50,000 characters — was sent for direct review to DeepSeek.</p>
+
+<p>Neither the HTML validator nor DeepSeek found any errors in the page structure.</p>
+
+<p>But Google Search Console, during checks, constantly reported that pages which had been checked but not indexed contained an error.</p>
+
+<p>The reason was that all styles and scripts had been added directly into the page itself, rather than moved into separate linked files. Moreover, styles and scripts could differ from page to page, since the author had not fully decided which style and which JavaScript mechanics for the page were better, and was testing different variants.</p>
+
+<p>A year after the site was started, when a large variety of styles and scripts had accumulated across the pages, the complexity of editing each individual page in the code editor led the author to finally create style files — merging into them, with the help of AI, the best tested variants — and to move JavaScript scripts into separate files, again choosing the most stable, well-tested scripts.</p>
+
+<p>As a result, instead of hundreds of lines of styles and scripts, the page now had about 10–20 lines with directly linked script and style files (not counting HTML comments above the individually linked styles and scripts and their logical groups).</p>
+
+<p><strong>An example of rational HTML page organization</strong> — the structure of the article "Technical tasks" (tags are escaped for display in the code field):</p>
+
+<div class="historical-fact">
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Technical tasks&lt;/title&gt;
+
+  &lt;link rel="icon" type="image/png" href="favicon.png"&gt;
+
+  &lt;!-- JSON-LD structured data --&gt;
+  &lt;script type="application/ld+json"&gt;
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Technical tasks",
+    "url": "https://blackcat568.github.io/CyberSecurityAndSocialEngineering/technical-tasks.html",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "isAccessibleForFree": true,
+    "description": "Practical cases on configuring software and hardware: analyses of complex configuration tasks, non-standard situations, and solutions that fall outside the scope of the site's overview materials.",
+    "datePublished": "2026-11-16",
+    "dateModified": "&lt;!-- DATE_START --&gt;2026-12-04&lt;!-- DATE_END --&gt;",
+    "author": {
+      "@type": "Person",
+      "name": "blackcat568",
+      "url": "https://github.com/blackcat568"
+    }
+  }
+  &lt;/script&gt;
+
+&lt;!-- Meta tags for this page --&gt;
+  &lt;meta name="description" content="Practical cases on configuring software and hardware: analyses of complex configuration tasks, non-standard situations, and solutions that fall outside the scope of the site's overview materials."&gt;
+  &lt;meta name="keywords" content="technical tasks, software configuration, hardware configuration, troubleshooting, system administration, practical cases, task analysis, configuration"&gt;
+  &lt;meta name="author" content="blackcat568"&gt;
+  &lt;meta name="license" content="CC0 1.0 Universal (Public Domain Dedication)"&gt;
+  &lt;meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"&gt;
+  &lt;meta property="og:title" content="Technical tasks"&gt;
+  &lt;meta property="og:description" content="Practical cases on configuring software and hardware: analyses of complex configuration tasks, non-standard situations, and solutions that fall outside the scope of the site's overview materials."&gt;
+  &lt;meta property="og:type" content="article"&gt;
+  &lt;meta property="og:image" content="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/wrench-and-gear.jpg"&gt;
+  &lt;meta property="og:url" content="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/technical-tasks.html"&gt;
+
+  &lt;!-- ✅ CANONICAL LINK (placed here) --&gt;
+  &lt;link rel="canonical" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/technical-tasks.html"&gt;
+
+  &lt;!-- ✅ Hreflang (link between language versions) --&gt;
+  &lt;link rel="alternate" hreflang="en" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/technical-tasks.html"&gt;
+  &lt;link rel="alternate" hreflang="ru" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/technical-tasks-rus.html"&gt;
+  &lt;link rel="alternate" hreflang="x-default" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/technical-tasks.html"&gt;
+
+  &lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+  
+  
+  &lt;!-- BEGIN CODE HIGHLIGHTING LIBRARIES CONNECTION --&gt;
+
+    &lt;!-- 1. Link the CSS theme (dark theme) --&gt;
+    &lt;link rel="stylesheet" href="assets/css/atom-one-dark.min.css"&gt;
+
+    &lt;!-- 2. Link the Highlight.js library itself --&gt;
+    &lt;script src="assets/js/highlight.min.js" defer&gt;&lt;/script&gt;
+    
+    &lt;!-- 3. Language registration and initialization --&gt;
+    &lt;script src="assets/js/highlight-init.js" defer&gt;&lt;/script&gt;
+    
+  &lt;!-- END CODE HIGHLIGHTING LIBRARIES CONNECTION --&gt;
+  
+
+&lt;!-- main page styles connection --&gt;
+&lt;link rel="stylesheet" href="assets/css/style-main.css"&gt;
+
+&lt;!-- drop-down panel styles insertion --&gt;
+&lt;link rel="stylesheet" href="assets/css/panel.css"&gt;
+
+&lt;!-- table of contents styles --&gt;
+&lt;link rel="stylesheet" href="assets/css/table-of-contents.css"&gt;
+
+
+&lt;!-- Line 1: Linking styles for Pagefind components (button, modal window, input field) --&gt;
+&lt;link href="/CyberSecurityAndSocialEngineering/pagefind/pagefind-component-ui.css" rel="stylesheet"&gt;
+
+&lt;!-- Line 2: Linking the script that "brings to life" the Pagefind components --&gt;
+&lt;script src="/CyberSecurityAndSocialEngineering/pagefind/pagefind-component-ui.js" type="module"&gt;&lt;/script&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;!-- Button on the left, does not overlap content --&gt;
+&lt;button id="panel-toggle"&gt;📚 Articles&lt;/button&gt;
+
+&lt;!-- Panel slides out from the left --&gt;
+&lt;div id="article-panel"&gt;&lt;/div&gt;
+
+
+&lt;!-- article panel scripts connection --&gt;
+&lt;script src="assets/js/articles-list.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/render-panel.js"&gt;&lt;/script&gt;
+&lt;script src="assets/js/panel-init.js"&gt;&lt;/script&gt;
+
+&lt;header&gt;
+  &lt;!-- Site main navigation --&gt;
+  &lt;nav aria-label="Main navigation" style="max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px;margin-bottom:8px;"&gt;
+    &lt;a href="/CyberSecurityAndSocialEngineering/index.html" rel="prev" style="font-weight:700;color:#0366d6;text-decoration:none;font-size:1rem;"&gt;
+      ← Back to home
+    &lt;/a&gt;
+    &lt;div style="color:#444;font-size:0.95rem;"&gt;
+      CyberSecurity &amp;amp; Social Engineering — home page
+    &lt;/div&gt;
+    
+    &lt;!-- Search button, aligned right --&gt;
+    &lt;pagefind-modal-trigger compact style="margin-left:auto;"&gt;&lt;/pagefind-modal-trigger&gt;
+  &lt;/nav&gt;
+  
+  &lt;!-- Language navigation --&gt;
+  &lt;nav aria-label="Language alternation" style="max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px;"&gt;
+    &lt;a href="/CyberSecurityAndSocialEngineering/technical-tasks-rus.html" hreflang="ru" rel="alternate" style="font-weight:700;color:#0366d6;text-decoration:none;font-size:1rem;"&gt;
+      ← Русская версия
+    &lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main data-pagefind-body&gt;
+	
+&lt;article&gt;
+
+&lt;p&gt;Article text&lt;/p&gt;
+
+&lt;!-- Start of cross-reference block for the article "Technical tasks" --&gt;
+&lt;hr&gt;
+&lt;aside aria-label="Related materials"&gt;
+&lt;p&gt;Related pages:&lt;/p&gt;
+&lt;ul&gt;
+
+    &lt;li&gt;
+        &lt;a href="information-and-behavioral-hygiene-for-working-with-a-pc.html"&gt;Information and behavioral hygiene for working with a PC&lt;/a&gt; — A basic practical guide to digital, behavioral, and information hygiene for personal computer users.
+    &lt;/li&gt;
+    &lt;li&gt;
+	    &lt;a href="android-system-hardening-chronicles-targeted-attack.html"&gt;Android system hardening chronicles: finding a configuration resistant to a targeted attack&lt;/a&gt; — Analysis of a targeted attack on Android devices (smartphone, tablet). A hacker gaining full remote access to the microphone, camera, and traffic. Partial tablet protection via NetGuard. A supplement to "System Hardening Chronicles".
+    &lt;/li&gt;
+
+&lt;/ul&gt;
+
+&lt;/aside&gt;
+
+&lt;!-- End of block --&gt;
+
+&lt;/article&gt;
+
+  &lt;footer&gt;
+    &lt;!-- Semantic manifesto and security disclaimer --&gt;
+    &lt;section aria-label="About content goals and security"&gt;
+      &lt;p style="margin-bottom: 1rem;"&gt;The site's materials are devoted to analyzing problems of cybernetic, social, and psychological security, countering totalitarian regimes, destructive sects, and pseudoscientific cults, as well as countering the mechanisms of individual manipulation. Special attention is given to issues of psychology, philosophy, and the sustainable development of a personality capable of consciously and effectively resisting these threats.&lt;/p&gt;
+      &lt;p style="margin-bottom: 1rem;"&gt;The content is distributed freely and is intended exclusively for education, defensive research, and meaningful practical use. The author adheres to the principles of scientific integrity and critical thinking.&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Metadata and CC0 license --&gt;
+    &lt;p&gt;Author: &lt;strong&gt;blackcat568&lt;/strong&gt;. Date of compilation: &lt;time datetime="2026-11-16"&gt;16.11.2026&lt;/time&gt;.&lt;/p&gt;
+    &lt;p&gt;License: &lt;a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener external" target="_blank"&gt;CC0 1.0 Universal (Public Domain)&lt;/a&gt;&lt;/p&gt;
+  &lt;/footer&gt;
+
+&lt;/main&gt;
+
+&lt;!-- Search modal window. Linked to the button automatically if neither has an instance attribute --&gt;
+&lt;pagefind-config bundle-path="/CyberSecurityAndSocialEngineering/pagefind/"&gt;&lt;/pagefind-config&gt;
+&lt;pagefind-modal&gt;&lt;/pagefind-modal&gt;
+
+&lt;!-- Image zoom on click (one image at a time, Esc/click outside — close) --&gt;
+&lt;script src="assets/js/zoom.js" defer&gt;&lt;/script&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre>
+</div>
+
+<p>After that, the author repeated the indexing of all site pages manually in Google Search Console (all attempts to add <code>sitemap.xml</code> to Google Search Console for a site on GitHub and GitHub Pages remained unsuccessful).</p>
+
+<p>Suddenly, within two crawl passes (approximately two weeks), Google Search Console indexed all 67 pages of the author's site.</p>
+
+<p>Thus, the author assumes that using unified styles and scripts for all site pages, added with a single line (with an HTML comment), substantially increases a page's chances of successful indexing, compared with stretching the page by adding numerous styles and scripts directly into it, whose size grows to more than 300 lines.</p>
+
+<p>It is logical to assume that Google Search Console needs the actual page content suitable for search, not the entire volume of styles and scripts added to it.</p>
+
+<p>Therefore — move styles, scripts, and other similar elements that are not related to the important information on the page itself into separate files. This, as practice has shown, increases a page's chances of fast indexing.</p>
+
+<p style="text-align: center; margin-top: 2rem;">
+  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+</p>
+
+</section> <!-- /End of subsection 3.1 -->
+
+<hr>
+
+<!-- Subsection 3.2 -->
+<section id="aliases-and-offline-validator" aria-label="3.2. Using aliases and an offline HTML and CSS validator">
+<h3 id="section3-2">3.2. Using aliases and an offline HTML and CSS validator</h3>
+
+<p>These aliases are used for quick navigation to a folder, for checking the correctness of HTML pages and CSS files, as well as for push commands from the working copy and for updating the backup of the mirror copy of the repository (and the reserve working copy).</p>
+
+<p>The naming logic of the alias commands:</p>
+
+<ul>
+<li><strong>git</strong> — the name of the utility;</li>
+<li><strong>cs</strong> — the abbreviated name of the repository branch being worked on: CyberSecurity…;</li>
+<li><strong>push</strong> — the command or logical combination of commands being applied.</li>
+</ul>
+
+<p><strong>Note:</strong> this example uses the unique paths and names of the author's site and repository. When using it, replace them with your own names and paths.</p>
+
+<p>Aliases:</p>
+
+<div class="historical-fact">
+<pre><code class="language-bash">
+# 2026-10-21: go to the repository working folder
+alias gitcsfolder='cd "/home/user/Desktop/команды и настройки/GitHubRepArticles/CyberSecurityAndSocialEngineering-working"'
+
+# 2026-10-21: status + add everything + commit + push
+alias gitcspush='git status &amp;&amp; git add . &amp;&amp; git commit -m "Update article" &amp;&amp; git push'
+
+# 2026-10-24: back up GitHub repositories to the hard drive
+alias gitcsbackup='/home/user/userscripts/systemservice/update-git-repos.sh'
+</code></pre>
+</div>
+
+<p>It is worth describing the offline validator in a little more detail. A properly configured offline validator — vnu.jar (Nu Html Checker), as in this example — checks all HTML and CSS files of the working copy at once. You do not need to push, wait for deploy, and then submit individual links to an online validator. You can check the correctness of HTML and CSS files before push and avoid sending files with errors to the site.</p>
+
+<div class="historical-fact">
+<pre><code class="language-bash">
+# ------------------------------------------------------------
+# 2026-11-02: gitcscheck — offline check of all site HTML files
+#
+# Checks all .html in the current folder (recursively) with the
+# vnu.jar validator (Nu Html Checker). Shows only errors, without
+# warnings. Run from the root of the site repository.
+#
+# ⚠️ INSTALL vnu.jar (Nu Html Checker) BEFOREHAND:
+#    Download: https://github.com/validator/validator/releases
+#    Place in your home folder: ~/vnu.jar
+#    (requires Java: sudo apt install default-jre)
+#
+# Usage:
+#    cd /path/to/repo &amp;&amp; gitcscheck
+# ------------------------------------------------------------
+alias gitcscheck='java -jar ~/vnu.jar --skip-non-html --also-check-css --errors-only .'
+</code></pre>
+</div>
+
+<p>The code of a simple script for updating the backup of the mirror copy of the repository (and the reserve working copy):</p>
+
+<div class="historical-fact">
+<pre><code class="language-bash">
+#!/bin/bash
+
+# A simple Git repository update script
+# Does THE SAME thing you would do by hand in the terminal
+
+REPO1="/home/user/Desktop/команды и настройки/GitHubRepArticles/CyberSecurityAndSocialEngineering-backup"
+REPO2="/home/user/Desktop/команды и настройки/GitHubRepArticles/CyberSecurityAndSocialEngineering-working-reserve-auto"
+LOG_FILE="$HOME/.local/share/git-update.log"
+
+# Logging function
+log_message() {
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" >> "$LOG_FILE"
+}
+
+# Internet check with several attempts (from the old script)
+check_internet() {
+    log_message "Checking internet access..."
+    
+    # Wait for the network to come up
+    sleep 5
+    
+    # Try to check several times with a delay
+    for i in {1..5}; do
+        log_message "Attempt $i of 5..."
+        
+        # Check via ping
+        if ping -c 1 -W 2 github.com > /dev/null 2>&1; then
+            log_message "Internet available (ping github.com)"
+            return 0
+        fi
+        
+        # Check via DNS
+        if nslookup github.com > /dev/null 2>&1; then
+            log_message "Internet available (DNS resolution)"
+            return 0
+        fi
+        
+        # Check via curl
+        if curl -s --connect-timeout 2 https://github.com > /dev/null 2>&1; then
+            log_message "Internet available (curl)"
+            return 0
+        fi
+        
+        # Wait 2 seconds before the next attempt
+        sleep 2
+    done
+    
+    log_message "WARNING: No internet access after 5 attempts"
+    return 1
+}
+
+# Internet check
+if ! check_internet; then
+    log_message "Skipping update due to lack of internet"
+    exit 1
+fi
+
+# 1. Updating the mirror copy
+log_message "=== Updating the mirror copy ==="
+cd "$REPO1" || { log_message "ERROR: cannot cd to $REPO1"; exit 1; }
+git fetch --all --prune 2>&amp;1 | tee -a "$LOG_FILE"
+log_message "Mirror copy updated"
+
+# 2. Updating the working copy
+log_message "=== Updating the working copy ==="
+cd "$REPO2" || { log_message "ERROR: cannot cd to $REPO2"; exit 1; }
+git pull --rebase 2>&amp;1 | tee -a "$LOG_FILE"
+log_message "Working copy updated"
+
+log_message "=== Done ==="
+</code></pre>
+</div>
+
+<p>Such an alias, which launches the script, allows updating the mirror copy of the repository without navigating into its subfolder — directly from the working copy folder, where you can continue working without any confusion between different folders.</p>
+
+<p>The same applies to the reserve working copy. Before making new edits to the main working copy, you can run the script to update the mirror copy and the reserve working copy.</p>
+
+<p style="text-align: center; margin-top: 2rem;">
+  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+</p>
+
+</section> <!-- /End of subsection 3.2 -->
+
+<hr>
+
+<!-- Subsection 3.3 -->
+<section id="insertion-scripts" aria-label="3.3. Using insertion scripts">
+<h3 id="section3-3">3.3. Using insertion scripts</h3>
+
+<p>While linking script and style files in place of the removed inline insertions of styles and scripts, it became necessary to perform three types of operations that require precision:</p>
+
+<ul>
+<li>insert a link to a file <strong>before</strong> a specific unique anchor line;</li>
+<li>insert <strong>after</strong> a unique anchor line;</li>
+<li>insert <strong>instead of</strong> a precisely specified block (for example, old script or style code) that occurs exactly once in the file.</li>
+</ul>
+
+<p>The first two scripts look for a <strong>unique line</strong> (anchor) and insert the required text before or after it. The third script looks for an <strong>exact multi-line block</strong> and replaces it with a new one. In all cases, it is important that the anchor (line) or block occurs in the file <strong>only once</strong>.</p>
+
+<p>Before using the scripts, it is useful to make sure that the anchor (line or tag) is present on every page and occurs only once on a page. For this, you can use the <code>grep</code> command.</p>
+
+<p><strong>Example 1. Checking a tag.</strong> If the anchor is a tag (for example, <code>&lt;/body&gt;</code> or <code>&lt;/head&gt;</code>):</p>
+
+<div class="historical-fact">
+<pre><code class="language-bash">
+grep -rc '&lt;/body&gt;' --include="*.html" . | sort -t: -k2 -n
+</code></pre>
+</div>
+
+<p>The command recursively searches for the specified string (in the example — <code>&lt;/body&gt;</code>) in all <code>.html</code> files of the current folder and outputs the number of matches for each file, sorted in ascending order. If every file shows <code>1</code> — the anchor is unique on each page. If some file shows <code>0</code> — the anchor is absent (the file will not be processed by the script). If some file shows <code>2</code> or more — the anchor occurs multiple times, and the script may insert the block in the wrong place (needs manual checking).</p>
+
+<p><strong>Example 2. Checking a whole string.</strong> If the anchor is a whole string with attributes (for example, <code>&lt;div style="color:#444;font-size:0.95rem;"&gt;</code>):</p>
+
+<div class="historical-fact">
+<pre><code class="language-bash">
+grep -rc '&lt;div style="color:#444;font-size:0.95rem;"&gt;' --include="*.html" . | sort -t: -k2
+</code></pre>
+</div>
+
+<p>The command searches for the exact occurrence of the string in all <code>.html</code> files and outputs the number of matches for each file, sorted in ascending order. If every file shows <code>1</code> — the string is unique. If some file shows <code>2</code> or more — the string occurs multiple times, and the <code>insert-replace.py</code> script (or another) may replace the wrong block. Files with <code>0</code> — the string is absent, they will not be processed.</p>
+
+<p>Before using the scripts, you should make a backup of the repository working copy.</p>
+
+<p>An important property: the scripts <strong>do not touch</strong> files where the anchor or block is not found. Such files go into the report: "no anchor" (for the first two) or "no block / require manual checking" (for the third). This protects against accidental edits where the structure did not match.</p>
+
+<p>Below are the script codes with comments.</p>
+
+<p><strong>Attention!</strong> The scripts contain a <code>CONFIG</code> block <br>(between the lines <br><code># ==================== CONFIG ====================</code><br> and<br> <code># ================================================</code>)<br> with the author's individual examples. When using the scripts, configure this block for your specific task.</p>
+
+
+
+<p><strong>Script "insert after"</strong></p>
+
+<div class="historical-fact">
+<pre><code class="language-python">
+#!/usr/bin/env python3
+"""
+Inserts after a unique line (anchor) a block:
+    (empty line)
+    <!-- drop-down panel styles insertion -->
+    <link rel="stylesheet" href="assets/css/panel.css">
+
+Idempotent: if the block is already after the anchor — the file is skipped.
+
+Usage:
+    python3 insert-after.py
+
+Settings — in the CONFIG block below.
+"""
+
+import os
+import sys
+
+# ==================== CONFIG ====================
+ANCHOR_LINE = '&lt;link rel="stylesheet" href="assets/css/style-main.css"&gt;'
+
+# What we insert AFTER the anchor (in order, each line separately):
+INSERT_LINES = [
+    "",  # empty line before the comment
+    "&lt;!-- drop-down panel styles insertion --&gt;",
+    '&lt;link rel="stylesheet" href="assets/css/panel.css"&gt;',
+    "",  # empty line after the block ← added
+]
+
+# Marker for idempotency checking (the line by which we know
+# that the block is already inserted). Usually this is a comment from INSERT_LINES.
+MARKER = "&lt;!-- drop-down panel styles insertion --&gt;"
+# ================================================
+
+ROOT = "."
+SKIP_DIRS = {".git", "node_modules", "assets", "pictures", ".github"}
+
+
+def process_file(path: str) -> str:
+    """Returns status: 'inserted', 'skipped', 'no-anchor'."""
+    with open(path, "r", encoding="utf-8") as f:
+        lines = f.readlines()
+
+    # Looking for the anchor (first occurrence)
+    idx = None
+    for i, line in enumerate(lines):
+        if ANCHOR_LINE in line:
+            idx = i
+            break
+
+    if idx is None:
+        return "no-anchor"
+
+    # Check whether the block is already after the anchor.
+    # Look several lines ahead (skipping empty ones) for MARKER.
+    j = idx + 1
+    found_marker = False
+    while j &lt; len(lines) and j &lt;= idx + 5:  # look no further than 5 lines
+        if MARKER in lines[j]:
+            found_marker = True
+            break
+        if lines[j].strip() != "":
+            # first non-empty line after the anchor — if it is not MARKER,
+            # then there is no block (or it is elsewhere)
+            break
+        j += 1
+
+    if found_marker:
+        return "skipped"
+
+    # Insert the block AFTER the anchor.
+    # Take the indentation from the anchor line (so the insertion is aligned).
+    indent = lines[idx][:len(lines[idx]) - len(lines[idx].lstrip())]
+
+    insert_pos = idx + 1
+    for i, raw in enumerate(INSERT_LINES):
+        if raw == "":
+            new_line = "\n"
+        else:
+            new_line = indent + raw.strip() + "\n"
+        lines.insert(insert_pos + i, new_line)
+
+    with open(path, "w", encoding="utf-8") as f:
+        f.writelines(lines)
+    return "inserted"
+
+
+def main():
+    counters = {"inserted": 0, "skipped": 0, "no-anchor": 0}
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+
+        for name in filenames:
+            if not name.lower().endswith((".html", ".htm")):
+                continue
+            path = os.path.join(dirpath, name)
+            try:
+                status = process_file(path)
+            except Exception as e:
+                print(f"[ERROR] {path}: {e}")
+                continue
+            counters[status] += 1
+            print(f"[{status.upper():9}] {path}")
+
+    print("\nTotal:")
+    print(f"  inserted:        {counters['inserted']}")
+    print(f"  skipped (already): {counters['skipped']}")
+    print(f"  no anchor:       {counters['no-anchor']}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+</code></pre>
+</div>
+
+<p>The script looks for a unique anchor line (<code>ANCHOR_LINE</code>) and inserts after it the specified block of lines (<code>INSERT_LINES</code>) — with empty lines before and after the block. If the marker (<code>MARKER</code>) is already present after the anchor, the file is skipped: the script is idempotent. If the anchor is not found, the file goes into the "no anchor" report and is <strong>not modified</strong>.</p>
+
+<p><strong>Script "insert before"</strong></p>
+
+<div class="historical-fact">
+<pre><code class="language-python">
+#!/usr/bin/env python3
+"""
+Inserts the specified text before a unique line in all .html files.
+Idempotent: if the text is already before the line — the file is skipped.
+
+Usage:
+    python3 insert-before.py
+
+Settings — in the CONFIG block below.
+"""
+
+import os
+import sys
+
+# ==================== CONFIG ====================
+UNIQUE_LINE = '&lt;/head&gt;'
+INSERT_TEXT  = '''&lt;!-- Line 1: Linking styles for Pagefind components (button, modal window, input field) --&gt;
+&lt;link href="/CyberSecurityAndSocialEngineering/pagefind/pagefind-component-ui.css" rel="stylesheet"&gt;
+
+&lt;!-- Line 2: Linking the script that "brings to life" the Pagefind components --&gt;
+&lt;script src="/CyberSecurityAndSocialEngineering/pagefind/pagefind-component-ui.js" type="module"&gt;&lt;/script&gt;'''
+# ================================================
+
+# Root from which to search for .html (current folder by default)
+ROOT = "."
+
+# Folders we do not touch
+SKIP_DIRS = {".git", "node_modules", "assets", "pictures", ".github"}
+
+def process_file(path: str) -> str:
+    """Returns status: 'inserted', 'skipped', 'no-anchor'."""
+    with open(path, "r", encoding="utf-8") as f:
+        lines = f.readlines()
+
+    # Looking for the unique line (first occurrence)
+    idx = None
+    for i, line in enumerate(lines):
+        if UNIQUE_LINE in line:
+            idx = i
+            break
+
+    if idx is None:
+        return "no-anchor"
+
+    # Check whether INSERT_TEXT is already directly before the unique line.
+    # "Directly before" = on the previous non-empty line (skipping empty ones).
+    j = idx - 1
+    while j >= 0 and lines[j].strip() == "":
+        j -= 1
+
+    if j >= 0 and INSERT_TEXT.strip() in lines[j]:
+        return "skipped"
+
+    # Insert: empty line + comment (with the anchor's indentation)
+    indent = lines[idx][:len(lines[idx]) - len(lines[idx].lstrip())]
+    lines.insert(idx, "\n")
+    lines.insert(idx + 1, indent + INSERT_TEXT.strip() + "\n")
+
+    with open(path, "w", encoding="utf-8") as f:
+        f.writelines(lines)
+    return "inserted"
+
+def main():
+    counters = {"inserted": 0, "skipped": 0, "no-anchor": 0}
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        # Skip service folders
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+
+        for name in filenames:
+            if not name.lower().endswith((".html", ".htm")):
+                continue
+            path = os.path.join(dirpath, name)
+            try:
+                status = process_file(path)
+            except Exception as e:
+                print(f"[ERROR] {path}: {e}")
+                continue
+            counters[status] += 1
+            print(f"[{status.upper():9}] {path}")
+
+    print("\nTotal:")
+    print(f"  inserted:        {counters['inserted']}")
+    print(f"  skipped (already): {counters['skipped']}")
+    print(f"  no anchor:       {counters['no-anchor']}")
+
+if __name__ == "__main__":
+    sys.exit(main())
+</code></pre>
+</div>
+
+<p>The script looks for a unique anchor line (<code>UNIQUE_LINE</code>) and inserts before it the specified text (<code>INSERT_TEXT</code>). "Directly before" is checked by the previous non-empty line: if the text to be inserted is already there, the file is skipped. The insertion is formatted with an empty line and the anchor's indentation. If the anchor is not found — the file goes into the "no anchor" report and is <strong>not modified</strong>.</p>
+
+<p><strong>Script "insert instead of"</strong></p>
+
+<div class="historical-fact">
+<pre><code class="language-python">
+#!/usr/bin/env python3
+"""
+Replaces a PRECISELY specified multi-line block with a short version.
+
+- Searches for the block by exact match (taking line breaks into account).
+- Spaces/tabs at the beginning of lines are IGNORED during comparison
+  (the block may be with or without indentation).
+- If the block is not found — the file is NOT touched, it is output to the report
+  "requires manual checking".
+- Idempotent: if the short version is already there — it is skipped.
+
+Usage (from the repository root):
+    python3 tools/insert-replace.py
+"""
+
+import os
+import re
+import sys
+
+# ==================== CONFIG ====================
+OLD_BLOCK = '''&lt;div style="color:#444;font-size:0.95rem;"&gt;
+      CyberSecurity &amp;amp; Social Engineering — main page
+    &lt;/div&gt;'''
+
+NEW_BLOCK = '''&lt;div style="color:#444;font-size:0.95rem;"&gt;
+      CyberSecurity &amp;amp; Social Engineering — main page
+    &lt;/div&gt;
+    
+    &lt;!-- Search button, aligned right --&gt;
+    &lt;pagefind-modal-trigger compact style="margin-left:auto;"&gt;&lt;/pagefind-modal-trigger&gt;'''
+
+MARKER = '&lt;!-- Search button, aligned right --&gt;'
+# ================================================
+
+ROOT = "."
+SKIP_DIRS = {".git", "node_modules", "assets", "pictures", ".github"}
+
+
+def normalize_block(block: str) -> str:
+    """
+    Normalizes the block for comparison:
+    - removes leading spaces/tabs on each line,
+    - removes empty lines at the beginning/end,
+    - normalizes line breaks (CRLF → LF).
+    """
+    lines = block.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    stripped = [ln.lstrip(" \t") for ln in lines]
+    # remove empty lines at the beginning and end
+    while stripped and stripped[0] == "":
+        stripped.pop(0)
+    while stripped and stripped[-1] == "":
+        stripped.pop()
+    return "\n".join(stripped)
+
+
+def process_file(path: str) -> str:
+    """
+    Returns status:
+      'replaced'  — block found and replaced
+      'skipped'   — short version already present
+      'no-block'  — block NOT found, requires manual checking
+      'error'     — read/write error
+    """
+    with open(path, "r", encoding="utf-8") as f:
+        text = f.read()
+
+    # Idempotency
+    if MARKER in text:
+        return "skipped"
+
+    # Normalize the file text and the old block for searching
+    text_norm = text.replace("\r\n", "\n").replace("\r", "\n")
+    old_norm = normalize_block(OLD_BLOCK)
+
+    # Search for the block line by line, ignoring leading spaces.
+    # We collect a "window" of file lines of the same length as the block
+    # and compare the normalized lines.
+    file_lines = text_norm.split("\n")
+    block_lines = old_norm.split("\n")
+    n = len(block_lines)
+
+    if n == 0:
+        return "error"
+
+    match_start = None
+    for i in range(len(file_lines) - n + 1):
+        window = [ln.lstrip(" \t") for ln in file_lines[i:i + n]]
+        # remove empty lines at the beginning/end of the window (in case
+        # there are empty lines around the block in the file, but not in OLD_BLOCK)
+        while window and window[0] == "":
+            window.pop(0)
+        while window and window[-1] == "":
+            window.pop()
+        if window == block_lines:
+            match_start = i
+            break
+
+    if match_start is None:
+        return "no-block"
+
+    # Determine the real boundaries of the block in the original text:
+    # from the start of line match_start to the end of line match_start + n - 1.
+    # To preserve indentation/line breaks, we work with the original text_norm.
+    # We calculate the start and end positions in characters.
+    lines_with_end = text_norm.split("\n")
+    start_char = sum(len(ln) + 1 for ln in lines_with_end[:match_start])
+    # end of the block — end of line match_start + n - 1 (including its length)
+    end_char = start_char + sum(len(ln) + 1 for ln in lines_with_end[match_start:match_start + n])
+    # remove the extra \n at the end (it belongs to the next line)
+    end_char -= 1
+
+    # Replace
+    new_text = text_norm[:start_char] + NEW_BLOCK + text_norm[end_char:]
+
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(new_text)
+    return "replaced"
+
+
+def main():
+    counters = {"replaced": 0, "skipped": 0, "no-block": 0, "error": 0}
+    manual = []  # files requiring manual checking
+
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+
+        for name in filenames:
+            if not name.lower().endswith((".html", ".htm")):
+                continue
+            path = os.path.join(dirpath, name)
+            try:
+                status = process_file(path)
+            except Exception as e:
+                print(f"[ERROR]     {path}: {e}")
+                counters["error"] += 1
+                continue
+
+            counters[status] += 1
+            print(f"[{status.upper():9}] {path}")
+            if status == "no-block":
+                manual.append(path)
+
+    print("\nTotal:")
+    print(f"  replaced:         {counters['replaced']}")
+    print(f"  skipped (already): {counters['skipped']}")
+    print(f"  no block:         {counters['no-block']}")
+    print(f"  errors:           {counters['error']}")
+
+    if manual:
+        print("\n=== REQUIRE MANUAL CHECKING (block not found) ===")
+        for p in manual:
+            print(f"  - {p}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+</code></pre>
+</div>
+
+<p>The script looks for a <strong>precisely specified multi-line block</strong> (<code>OLD_BLOCK</code>) and replaces it with a new one (<code>NEW_BLOCK</code>). Spaces and tabs at the beginning of lines are ignored during comparison, so the block is found regardless of indentation — but the <strong>internal</strong> spaces and line content must match. If the marker (<code>MARKER</code>) is already present in the file, the file is skipped. If the block is not found — the file is <strong>not touched</strong> and goes into the "require manual checking" report.</p>
+
+<p>All scripts have been tested during site creation, none failed. But using such a precise tool requires attention: as stated above, check the uniqueness of the anchor (line) or block, be careful when adding empty lines in addition to the actual insertion lines. Before using a script, consult an AI assistant.</p>
+
+<p>The scripts are run from the repository working copy folder, that is, from the root, although they themselves reside at <code>your-repository-root/tools</code>.</p>
+
+<p>On push, the scripts will be copied to the repository, but this will not cause any harm to the site: GitHub Pages does not execute Python scripts, and the scripts themselves are not linked to HTML pages.</p>
+
+<p style="text-align: center; margin-top: 2rem;">
+  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+</p>
+
+</section> <!-- /End of subsection 3.3 -->
+
+<hr>
+
+<!-- Subsection 3.4 -->
+<section id="rational-text-structure" aria-label="3.4. Rational structure of article text">
+<h3 id="section3-4">3.4. Rational structure of article text</h3>
+
+<p>Earlier, in subsection <a href="#google-indexing-architecture">3.1. Problems with page indexing in Google Search Console due to irrational page architecture</a>, we talked about rational page architecture — in particular, about moving styles and scripts into separate files. Now let's talk about the rational structure of text markup.</p>
+
+<p>The problem the author encountered was this: the text of a long article was not broken into sections. Because of this, for example, when the article was given to AI for analysis, the AI saw only the first few chapters, and then "saw nothing" — and wrote that the subsequent chapters simply did not exist.</p>
+
+<p>The reason is the absence of sections: the text stood as a solid wall, which prevented AI from analyzing it and also created a mass of other problems.</p>
+
+<p>It was decided to wrap each chapter in a <code>&lt;section&gt;</code> tag with <code>aria-label</code> and a unique anchor. Example:</p>
+
+<div class="historical-fact">
+<pre><code class="language-html">
+&lt;!-- CHAPTER 3 (H2) --&gt;
+&lt;section id="github-gitpages-lifehacks" aria-label="3. GitHub and GitHub Pages life hacks"&gt;
+
+ Article text
+
+&lt;/section&gt; &lt;!-- /End of chapter 3 --&gt;
+</code></pre>
+</div>
+
+<p>If a section contains other chapters, they were likewise wrapped in a <code>&lt;section&gt;</code> tag inside the parent chapter's tag — and so on. As a result, the tags began to form a nesting structure with unique anchors corresponding to the content of the section and subsection.</p>
+
+<p>The table of contents was also wrapped in a <code>&lt;nav&gt;</code> tag, which made it easier for all types of search engines to recognize it.</p>
+
+<p>At the end of chapters, before the closing <code>&lt;/section&gt;</code> tag, TL;DR blocks were added, wrapped in <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code> tags, which makes the article easier to understand both for humans and for AI systems (including for indexing and answer generation).</p>
+
+<p>Example:</p>
+
+<div class="historical-fact">
+<pre><code class="language-html">&lt;details style="margin: 1.5rem 0; padding: 0.5rem; background: #f5f5f0; border-radius: 4px;"&gt;
+&lt;summary style="cursor: pointer; font-weight: bold; padding: 0.5rem;"&gt;📋 TL;DR — Overall summary&lt;/summary&gt;
+&lt;ul&gt;
+	&lt;li&gt;&lt;strong&gt;Summary:&lt;/strong&gt; TL;DR text — a brief description of the chapter's content.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/details&gt;</code></pre>
+</div>
+
+<p>It is important to understand that one needs to create not only a visual tree-like structure convenient for human reading, but also a semantic structure of nested sections that AI and search engines can recognize.</p>
+
+<p>At present, the overwhelming majority of information will be processed with the help of AI. Therefore, the article needs to have a structure that is understandable to AI.</p>
+
+<p>This is especially relevant for GitHub — one of the main platforms where AI collects data.</p>
+
+<p>Diagram of the article's structure and tags (visually: <code>&lt;section&gt;</code> with a unique anchor → nested <code>&lt;section&gt;</code> → two more in each):</p>
+
+<div class="historical-fact">
+<pre><code class="language-html">
+&lt;article&gt;
+│
+├── &lt;h1&gt;Technical tasks&lt;/h1&gt;
+│
+├── &lt;section id="lineageos-attempt" aria-label="Chapter 1"&gt;          ← CHAPTER 1 (H2, unique anchor)
+│   │
+│   ├── &lt;h2 id="section1"&gt;1. Chapter 1&lt;/h2&gt;
+│   │
+│   ├── &lt;section id="preparation" aria-label="1.1. Preparation"&gt;      ← subsection 1.1 (H3)
+│   │   │
+│   │   ├── &lt;h3 id="section1-1"&gt;1.1. Preparation&lt;/h3&gt;
+│   │   │
+│   │   ├── &lt;section id="project-goal" aria-label="1.1.1. Goal"&gt;      ← sub-subsection 1.1.1 (H4)
+│   │   │   ├── &lt;h4 id="section1-1-1"&gt;1.1.1. Goal&lt;/h4&gt;
+│   │   │   └── ...
+│   │   │   &lt;/section&gt;
+│   │   │
+│   │   └── &lt;section id="device-info" aria-label="1.1.2. Device"&gt;  ← sub-subsection 1.1.2 (H4)
+│   │       ├── &lt;h4 id="section1-1-2"&gt;1.1.2. Device&lt;/h4&gt;
+│   │       └── ...
+│   │       &lt;/section&gt;
+│   │
+│   └── &lt;/section&gt; &lt;!-- /End of subsection 1.1 --&gt;
+│   │
+│   ├── &lt;section id="failed-flash" aria-label="1.2. Failed attempt"&gt;   ← subsection 1.2 (H3)
+│   │   │
+│   │   ├── &lt;h3 id="section1-2"&gt;1.2. Failed attempt&lt;/h3&gt;
+│   │   │
+│   │   ├── &lt;section id="first-attempts" aria-label="1.2.1. First attempts"&gt;  ← sub-subsection 1.2.1 (H4)
+│   │   │   ├── &lt;h4 id="section1-2-1"&gt;1.2.1. First attempts&lt;/h4&gt;
+│   │   │   └── ...
+│   │   │   &lt;/section&gt;
+│   │   │
+│   │   └── &lt;section id="updater-check" aria-label="1.2.2. Updater check"&gt;  ← sub-subsection 1.2.2 (H4)
+│   │       ├── &lt;h4 id="section1-2-2"&gt;1.2.2. Updater check&lt;/h4&gt;
+│   │       └── ...
+│   │       &lt;/section&gt;
+│   │
+│   └── &lt;/section&gt; &lt;!-- /End of subsection 1.2 --&gt;
+│
+└── &lt;/section&gt; &lt;!-- /End of chapter 1 --&gt;
+</code></pre>
+</div>
+
+<p>Such a structure provides three advantages:</p>
+
+<ul>
+<li><strong>Clarity for AI.</strong> Each section is a separate block with a unique anchor that AI can process independently.</li>
+<li><strong>Clarity for search engines.</strong> Nested <code>&lt;section&gt;</code> with <code>aria-label</code> help search engines understand the hierarchy of the material.</li>
+<li><strong>Clarity for humans.</strong> The table of contents in <code>&lt;nav&gt;</code> and the "↑ Back to contents" links make navigation convenient.</li>
+</ul>
+
+<p>Summary: break long text into sections with unique anchors, wrap the table of contents in <code>&lt;nav&gt;</code>, and create a structure understandable to humans, AI, and search engines alike.</p>
+
+<p><strong>Full article diagram</strong> (chapter 3 — without TL;DR, since its formation is not yet complete):</p>
+
+<div class="historical-fact">
+<pre><code class="language-html">
+&lt;article&gt;
+│
+├── &lt;h1&gt;Technical tasks&lt;/h1&gt;
+│
+├── &lt;p class="author-note" style="..."&gt;
+│     &lt;strong&gt;Important:&lt;/strong&gt; This article reflects a personal position...
+│
+├── &lt;!-- INTERACTIVE TABLE OF CONTENTS (start) --&gt;
+│   &lt;nav id="table-of-contents" aria-labelledby="section0"&gt;
+│   ├── &lt;h2 id="section0"&gt;Contents&lt;/h2&gt;
+│   └── &lt;ul&gt;
+│       ├── &lt;li&gt; → &lt;a href="#section1"&gt;1. Attempt to install LineageOS…&lt;/a&gt;
+│       │   └── &lt;ul&gt;
+│       │       ├── &lt;li&gt; → &lt;a href="#section1-1"&gt;1.1. Preparation&lt;/a&gt;
+│       │       │   └── &lt;ul&gt;
+│       │       │       ├── &lt;li&gt; → &lt;a href="#section1-1-1"&gt;1.1.1. Project goal&lt;/a&gt;&lt;/li&gt;
+│       │       │       ├── &lt;li&gt; → &lt;a href="#section1-1-2"&gt;1.1.2. Device information&lt;/a&gt;&lt;/li&gt;
+│       │       │       ├── &lt;li&gt; → &lt;a href="#section1-1-3"&gt;1.1.3. Firmware selection&lt;/a&gt;&lt;/li&gt;
+│       │       │       ├── &lt;li&gt; → &lt;a href="#section1-1-4"&gt;1.1.4. TWRP preparation&lt;/a&gt;&lt;/li&gt;
+│       │       │       ├── &lt;li&gt; → &lt;a href="#section1-1-5"&gt;1.1.5. Backup creation&lt;/a&gt;&lt;/li&gt;
+│       │       │       └── &lt;li&gt; → &lt;a href="#section1-1-6"&gt;1.1.6. Internal memory layout&lt;/a&gt;&lt;/li&gt;
+│       │       │   &lt;/ul&gt;
+│       │       ├── &lt;li&gt; → &lt;a href="#section1-2"&gt;1.2. Failed reflash attempt&lt;/a&gt;
+│       │       │   └── &lt;ul&gt;
+│       │       │       ├── &lt;li&gt; → &lt;a href="#section1-2-1"&gt;1.2.1. First installation attempts…&lt;/a&gt;&lt;/li&gt;
+│       │       │       ├── &lt;li&gt; → &lt;a href="#section1-2-2"&gt;1.2.2. Updater process check&lt;/a&gt;&lt;/li&gt;
+│       │       │       └── &lt;li&gt; → &lt;a href="#section1-2-3"&gt;1.2.3. Attempt to terminate the hung process&lt;/a&gt;&lt;/li&gt;
+│       │       │   &lt;/ul&gt;
+│       │       └── &lt;li&gt; → &lt;a href="#section1-3"&gt;1.3. Successful reflash…&lt;/a&gt;
+│       │           └── &lt;ul&gt;
+│       │               ├── &lt;li&gt; → &lt;a href="#section1-3-1"&gt;1.3.1. Problem description (symptoms)&lt;/a&gt;&lt;/li&gt;
+│       │               ├── &lt;li&gt; → &lt;a href="#section1-3-2"&gt;1.3.2. Adopted solution&lt;/a&gt;&lt;/li&gt;
+│       │               ├── &lt;li&gt; → &lt;a href="#section1-3-3"&gt;1.3.3. Step-by-step algorithm…&lt;/a&gt;&lt;/li&gt;
+│       │               └── &lt;li&gt; → &lt;a href="#section1-3-4"&gt;1.3.4. Conclusions and recommendations…&lt;/a&gt;&lt;/li&gt;
+│       │           &lt;/ul&gt;
+│       ├── &lt;li&gt; → &lt;a href="#section2"&gt;2. System unit upgrade…&lt;/a&gt;&lt;/li&gt;
+│       └── &lt;li&gt; → &lt;a href="#section3"&gt;3. GitHub and GitHub Pages life hacks&lt;/a&gt;
+│           └── &lt;ul&gt;
+│               ├── &lt;li&gt; → &lt;a href="#section3-1"&gt;3.1. Indexing problems…&lt;/a&gt;&lt;/li&gt;
+│               ├── &lt;li&gt; → &lt;a href="#section3-2"&gt;3.2. Using aliases…&lt;/a&gt;&lt;/li&gt;
+│               ├── &lt;li&gt; → &lt;a href="#section3-3"&gt;3.3. Using insertion scripts&lt;/a&gt;&lt;/li&gt;
+│               └── &lt;li&gt; → &lt;a href="#section3-4"&gt;3.4. Rational structure of article text&lt;/a&gt;&lt;/li&gt;
+│           &lt;/ul&gt;
+│   &lt;/ul&gt;
+│   &lt;!-- INTERACTIVE TABLE OF CONTENTS (end) --&gt;
+│
+├── &lt;hr class="divider--major"&gt;
+│
+├── &lt;section id="lineageos-attempt" aria-label="Attempt to install LineageOS 18.1…"&gt;   ← CHAPTER 1 (H2)
+│   │
+│   ├── &lt;h2 id="section1"&gt;1. Attempt to install LineageOS 18.1…&lt;/h2&gt;
+│   ├── &lt;p&gt;Chapter H2 text&lt;/p&gt;
+│   ├── &lt;hr&gt;
+│   │
+│   ├── &lt;section id="preparation" aria-label="Preparation"&gt;   ← CHAPTER 1.1 (H3)
+│   │   │
+│   │   ├── &lt;h3 id="section1-1"&gt;1.1. Preparation&lt;/h3&gt;
+│   │   ├── &lt;p&gt;Subchapter H3 text&lt;/p&gt;
+│   │   │
+│   │   ├── &lt;section id="project-goal" aria-label="Project goal"&gt;   ← 1.1.1 (H4)
+│   │   │   ├── &lt;h4 id="section1-1-1"&gt;1.1.1. Project goal&lt;/h4&gt;
+│   │   │   ├── &lt;p&gt;Subchapter H4 text&lt;/p&gt;
+│   │   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Back to contents&lt;/a&gt;&lt;/p&gt;
+│   │   │   &lt;/section&gt;
+│   │   ├── &lt;hr&gt;
+│   │   │
+│   │   ├── &lt;section id="device-info" aria-label="Device information"&gt;   ← 1.1.2 (H4)
+│   │   │   ├── &lt;h4 id="section1-1-2"&gt;1.1.2. Device information&lt;/h4&gt;
+│   │   │   ├── &lt;p&gt;Subchapter H4 text&lt;/p&gt;
+│   │   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Back to contents&lt;/a&gt;&lt;/p&gt;
+│   │   │   &lt;/section&gt;
+│   │   ├── &lt;hr&gt;
+│   │   │
+│   │   ├── &lt;section id="firmware-choice" aria-label="Firmware selection"&gt;   ← 1.1.3 (H4)
+│   │   │   ├── &lt;h4 id="section1-1-3"&gt;1.1.3. Firmware selection&lt;/h4&gt;
+│   │   │   ├── &lt;p&gt;Subchapter H4 text&lt;/p&gt;
+│   │   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Back to contents&lt;/a&gt;&lt;/p&gt;
+│   │   │   &lt;/section&gt;
+│   │   ├── &lt;hr&gt;
+│   │   │
+│   │   ├── &lt;section id="twrp-preparation" aria-label="TWRP preparation"&gt;   ← 1.1.4 (H4)
+│   │   │   ├── &lt;h4 id="section1-1-4"&gt;1.1.4. TWRP preparation&lt;/h4&gt;
+│   │   │   ├── &lt;p&gt;Subchapter H4 text&lt;/p&gt;
+│   │   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Back to contents&lt;/a&gt;&lt;/p&gt;
+│   │   │   &lt;/section&gt;
+│   │   ├── &lt;hr&gt;
+│   │   │
+│   │   ├── &lt;section id="backup-creation" aria-label="Backup creation"&gt;   ← 1.1.5 (H4)
+│   │   │   ├── &lt;h4 id="section1-1-5"&gt;1.1.5. Backup creation&lt;/h4&gt;
+│   │   │   ├── &lt;p&gt;Subchapter H4 text&lt;/p&gt;
+│   │   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Back to contents&lt;/a&gt;&lt;/p&gt;
+│   │   │   &lt;/section&gt;
+│   │   ├── &lt;hr&gt;
+│   │   │
+│   │   └── &lt;section id="memory-layout" aria-label="Internal memory layout"&gt;   ← 1.1.6 (H4)
+│   │       ├── &lt;h4 id="section1-1-6"&gt;1.1.6. Internal memory layout&lt;/h4&gt;
+│   │       ├── &lt;p&gt;Subchapter H4 text&lt;/p&gt;
+│   │       └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Back to contents&lt;/a&gt;&lt;/p&gt;
+│   │       &lt;/section&gt;
+│   │
+│   &lt;/section&gt; &lt;!-- /End of chapter H3 --&gt;
+│   ├── &lt;hr class="divider--major"&gt;
+│   │
+│   ├── &lt;section id="failed-flash" aria-label="Failed reflash attempt"&gt;   ← CHAPTER 1.2 (H3)
+│   │   │
+│   │   ├── &lt;h3 id="section1-2"&gt;1.2. Failed reflash attempt&lt;/h3&gt;
+│   │   ├── &lt;section id="first-attempts" aria-label="First attempts…"&gt;   ← 1.2.1 (H4)
+│   │   │   ├── &lt;h4 id="section1-2-1"&gt;1.2.1. First installation attempts…&lt;/h4&gt;
+│   │   │   ├── &lt;p&gt;Subchapter H4 text&lt;/p&gt;
+│   │   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Back to contents&lt;/a&gt;&lt;/p&gt;
+│   │   │   &lt;/section&gt;
+│   │   ├── &lt;hr&gt;
+│   │   ├── &lt;section id="updater-check" aria-label="Updater process check"&gt;   ← 1.2.2 (H4)
+│   │   │   ├── &lt;h4 id="section1-2-2"&gt;1.2.2. Updater process check&lt;/h4&gt;
+│   │   │   ├── &lt;p&gt;Subchapter H4 text&lt;/p&gt;
+│   │   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Back to contents&lt;/a&gt;&lt;/p&gt;
+│   │   │   &lt;/section&gt;
+│   │   ├── &lt;hr&gt;
+│   │   └── &lt;section id="kill-attempt" aria-label="Attempt to terminate the hung process"&gt;   ← 1.2.3 (H4)
+│   │       ├── &lt;h4 id="section1-2-3"&gt;1.2.3. Attempt to terminate the hung process&lt;/h4&gt;
+│   │       ├── &lt;p&gt;Subchapter H4 text&lt;/p&gt;
+│   │       └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Back to contents&lt;/a&gt;&lt;/p&gt;
+│   │       &lt;/section&gt;
+│   │
+│   &lt;/section&gt; &lt;!-- /End of chapter H3 --&gt;
+│   ├── &lt;hr class="divider--major"&gt;
+│   │
+│   ├── &lt;section id="successful-flash" aria-label="Successful reflash…"&gt;   ← CHAPTER 1.3 (H3)
+│   │   │
+│   │   ├── &lt;h3 id="section1-3"&gt;1.3. Successful reflash…&lt;/h3&gt;
+│   │   ├── &lt;p&gt;Subchapter H3 text&lt;/p&gt;
+│   │   ├── &lt;section id="problem-description" aria-label="Problem description (symptoms)"&gt;   ← 1.3.1 (H4)
+│   │   │   ├── &lt;h4 id="section1-3-1"&gt;1.3.1. Problem description (symptoms)&lt;/h4&gt;
+│   │   │   ├── &lt;p&gt;Subchapter H4 text&lt;/p&gt;
+│   │   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Back to contents&lt;/a&gt;&lt;/p&gt;
+│   │   │   &lt;/section&gt;
+│   │   ├── &lt;hr&gt;
+│   │   ├── &lt;section id="solution" aria-label="Adopted solution"&gt;   ← 1.3.2 (H4)
+│   │   │   ├── &lt;h4 id="section1-3-2"&gt;1.3.2. Adopted solution&lt;/h4&gt;
+│   │   │   ├── &lt;p&gt;Subchapter H4 text&lt;/p&gt;
+│   │   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Back to contents&lt;/a&gt;&lt;/p&gt;
+│   │   │   &lt;/section&gt;
+│   │   ├── &lt;hr&gt;
+│   │   ├── &lt;section id="step-by-step" aria-label="Step-by-step algorithm…"&gt;   ← 1.3.3 (H4)
+│   │   │   ├── &lt;h4 id="section1-3-3"&gt;1.3.3. Step-by-step algorithm of work&lt;/h4&gt;
+│   │   │   ├── &lt;p&gt;Subchapter H4 text&lt;/p&gt;
+│   │   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Back to contents&lt;/a&gt;&lt;/p&gt;
+│   │   │   &lt;/section&gt;
+│   │   ├── &lt;hr&gt;
+│   │   └── &lt;section id="conclusions" aria-label="Conclusions and recommendations…"&gt;   ← 1.3.4 (H4)
+│   │       ├── &lt;h4 id="section1-3-4"&gt;1.3.4. Conclusions and recommendations for the future&lt;/h4&gt;
+│   │       ├── &lt;p&gt;Subchapter H4 text&lt;/p&gt;
+│   │       └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Back to contents&lt;/a&gt;&lt;/p&gt;
+│   │       &lt;/section&gt;
+│   │
+│   &lt;/section&gt; &lt;!-- /End of chapter H3 --&gt;
+│   ├── &lt;hr&gt;
+│   │
+│   ├── &lt;details style="..."&gt;
+│   │   ├── &lt;summary&gt;📋 TL;DR — Overall summary&lt;/summary&gt;
+│   │   └── &lt;ul&gt;
+│   │       └── &lt;li&gt;&lt;strong&gt;Summary:&lt;/strong&gt; Installing LineageOS 18.1 via TWRP failed…&lt;/li&gt;
+│   │   &lt;/ul&gt;
+│   │   &lt;/details&gt;
+│   │
+│   &lt;/section&gt; &lt;!-- /End of main chapter H2 --&gt;
+│
+├── &lt;hr class="divider--major"&gt;
+│
+├── &lt;section id="upgrade-of-the-system-unit" aria-label="System unit upgrade…"&gt;   ← CHAPTER 2 (H2)
+│   │
+│   ├── &lt;h2 id="section2"&gt;2. System unit upgrade…&lt;/h2&gt;
+│   ├── &lt;p&gt;Chapter H2 text&lt;/p&gt;
+│   ├── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Back to contents&lt;/a&gt;&lt;/p&gt;
+│   └── &lt;details style="..."&gt;
+│       ├── &lt;summary&gt;📋 TL;DR — Overall summary&lt;/summary&gt;
+│       └── &lt;ul&gt;
+│           ├── &lt;li&gt;&lt;strong&gt;Summary:&lt;/strong&gt; Upgrade of the BIOSTAR N68S3B platform…&lt;/li&gt;
+│           ├── &lt;li&gt;&lt;strong&gt;Cooling and mounting:&lt;/strong&gt; A tower cooler was installed…&lt;/li&gt;
+│           └── &lt;li&gt;&lt;strong&gt;Result:&lt;/strong&gt; According to BIOS data and stress tests…&lt;/li&gt;
+│       &lt;/ul&gt;
+│       &lt;/details&gt;
+│
+│   &lt;/section&gt; &lt;!-- /End of main chapter H2 --&gt;
+│
+├── &lt;hr class="divider--major"&gt;
+│
+├── &lt;section id="github-gitpages-lifehacks" aria-label="3. GitHub and GitHub Pages life hacks"&gt;   ← CHAPTER 3 (H2)
+│   │
+│   ├── &lt;h2 id="section3"&gt;3. GitHub and GitHub Pages life hacks&lt;/h2&gt;
+│   │
+│   ├── &lt;section id="google-indexing-architecture" aria-label="3.1. Indexing problems…"&gt;   ← 3.1 (H3)
+│   │   ├── &lt;h3 id="section3-1"&gt;3.1. Problems with page indexing in Google Search Console…&lt;/h3&gt;
+│   │   ├── &lt;p&gt;Subchapter H3 text&lt;/p&gt;
+│   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Back to contents&lt;/a&gt;&lt;/p&gt;
+│   │   &lt;/section&gt; &lt;!-- /End of subsection 3.1 --&gt;
+│   ├── &lt;hr&gt;
+│   │
+│   ├── &lt;section id="aliases-and-offline-validator" aria-label="3.2. Using aliases…"&gt;   ← 3.2 (H3)
+│   │   ├── &lt;h3 id="section3-2"&gt;3.2. Using aliases and an offline HTML and CSS validator&lt;/h3&gt;
+│   │   ├── &lt;p&gt;Subchapter H4 text&lt;/p&gt;
+│   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Back to contents&lt;/a&gt;&lt;/p&gt;
+│   │   &lt;/section&gt; &lt;!-- /End of subsection 3.2 --&gt;
+│   ├── &lt;hr&gt;
+│   │
+│   ├── &lt;section id="insertion-scripts" aria-label="3.3. Using insertion scripts"&gt;   ← 3.3 (H3)
+│   │   ├── &lt;h3 id="section3-3"&gt;3.3. Using insertion scripts&lt;/h3&gt;
+│   │   ├── &lt;p&gt;Subchapter H4 text&lt;/p&gt;
+│   │   └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Back to contents&lt;/a&gt;&lt;/p&gt;
+│   │   &lt;/section&gt; &lt;!-- /End of subsection 3.3 --&gt;
+│   ├── &lt;hr&gt;
+│   │
+│   └── &lt;section id="rational-text-structure" aria-label="3.4. Rational structure of article text"&gt;   ← 3.4 (H3)
+│       ├── &lt;h3 id="section3-4"&gt;3.4. Rational structure of article text&lt;/h3&gt;
+│       ├── &lt;p&gt;Subchapter H3 text&lt;/p&gt;
+│       └── &lt;p style="text-align: center; ..."&gt;&lt;a href="#section0"&gt;↑ Back to contents&lt;/a&gt;&lt;/p&gt;
+│       &lt;/section&gt; &lt;!-- /End of subsection 3.4 --&gt;
+│
+│   &lt;/section&gt; &lt;!-- /End of chapter 3 --&gt;
+│
+├── &lt;!-- Start of cross-reference block --&gt;
+│   &lt;hr&gt;
+│   &lt;aside aria-label="Related materials"&gt;
+│   ├── &lt;p&gt;Related pages:&lt;/p&gt;
+│   └── &lt;ul&gt;
+│       ├── &lt;li&gt;
+│       │   ├── &lt;a href="information-and-behavioral-hygiene-for-working-with-a-pc.html"&gt;Information and behavioral hygiene for working with a PC&lt;/a&gt;
+│       │   └── — A basic practical guide…
+│       │   &lt;/li&gt;
+│       └── &lt;li&gt;
+│           ├── &lt;a href="android-system-hardening-chronicles-targeted-attack.html"&gt;Android system hardening chronicles…&lt;/a&gt;
+│           └── — Analysis of a targeted attack on Android devices…
+│           &lt;/li&gt;
+│   &lt;/ul&gt;
+│   &lt;/aside&gt;
+│   &lt;!-- End of block --&gt;
+│
+&lt;/article&gt;
+</code></pre>
+</div>
+
+<p style="text-align: center; margin-top: 2rem;">
+  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+</p>
+
+</section> <!-- /End of subsection 3.4 -->
+
+<hr>
+
+<!-- Subsection 3.5 -->
+<section id="date-automation" aria-label="3.5. Inserting the current date into the dateModified field using local automation">
+<h3 id="section3-5">3.5. Inserting the current date into the dateModified field using local automation</h3>
+
+<p>Updating the last-modified date of an article manually is inconvenient — especially when the site has many pages, for example about 30 pages in Russian and as many in English, and several articles have to be edited per day. Therefore, in the repository working copy, to avoid commit conflicts with the repository located on the site, local automation was created. When the command <code>git commit -m "Update article"</code> is executed, it inserts the current date into a specially marked section of the modified page and saves the page.</p>
+
+<p>The script inserts the current date between special unique anchors, for example:</p>
+
+<div class="historical-fact">
+<pre><code class="language-html">"dateModified": "&lt;!-- DATE_START --&gt;2026-11-28&lt;!-- DATE_END --&gt;",</code></pre>
+</div>
+
+<p><strong>Script properties:</strong></p>
+
+<ul>
+<li><strong>Automation of routine work.</strong> The last-modified date is set without human involvement — it is enough to run <code>git push</code> (or the alias <code>gitcspush</code>).</li>
+<li><strong>Idempotency.</strong> The script extracts the current date from the file and compares it with today's date. If the date is already up to date, the file is skipped — no unnecessary changes or "empty" diffs occur.</li>
+<li><strong>Targeted impact.</strong> Only HTML files already added to the index (<code>git diff --cached</code>) are processed, and only those where both anchors <code>DATE_START</code> / <code>DATE_END</code> are present. Other files are not affected.</li>
+<li><strong>Format safety.</strong> The <code>sed</code> regular expression replaces strictly the content between the anchors, without touching the surrounding JSON-LD markup and without breaking the syntax.</li>
+<li><strong>Index preservation.</strong> After replacement, the file is re-added to the index (<code>git add</code>), so the updated date is guaranteed to be included in the same commit as the article edits.</li>
+<li><strong>Locality.</strong> The script lives in <code>.git/hooks/pre-commit</code> of the working copy and is not versioned — it does not conflict with the remote repository and is not imposed on other participants.</li>
+<li><strong>Transparency.</strong> Each action is accompanied by a console message ("date is already up to date" / "date successfully updated"), which simplifies debugging and control.</li>
+</ul>
+
+<p>The script is located at:</p>
+
+<div class="historical-fact">
+<pre><code class="language-plaintext">/home/user/Desktop/команды и настройки/GitHubRepArticles/CyberSecurityAndSocialEngineering-working/.git/hooks/pre-commit</code></pre>
+</div>
+
+<p>This is what the current date insertion script looks like:</p>
+
+<div class="historical-fact">
+<pre><code class="language-bash">#!/bin/bash
+
+# Get today's date on the PC once before the loop
+current_date=$(date +%Y-%m-%d)
+
+# Find all modified HTML files ready for commit
+git diff --cached --name-only | grep '\.html$' | while read -r file; do
+  if [ -f "$file" ]; then
+    # Check whether the markers are present in the file at all
+    if grep -q "&lt;!-- DATE_START --&gt;" "$file" &amp;&amp; grep -q "&lt;!-- DATE_END --&gt;" "$file"; then
+
+      # Extract the date CURRENTLY written between the comments
+      existing_date=$(sed -n 's/.*&lt;!-- DATE_START --&gt;\([0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\}\)&lt;!-- DATE_END --&gt;.*/\1/p' "$file" | head -n 1)
+
+      # Smart check: if the date in the file matches today's — skip the file
+      if [ "$existing_date" == "$current_date" ]; then
+        echo "Local automation: in file $file the date is already up to date ($current_date). Skipping."
+        continue
+      fi
+
+      # If the dates do not match — perform the replacement
+      sed -i "s/&lt;!-- DATE_START --&gt;.*&lt;!-- DATE_END --&gt;/&lt;!-- DATE_START --&gt;$current_date&lt;!-- DATE_END --&gt;/g" "$file"
+
+      # Add the file back to the commit index
+      git add "$file"
+      echo "Local automation: date in file $file successfully updated to $current_date"
+    fi
+  fi
+done</code></pre>
+</div>
+
+<p>An example of the script's operation after applying the alias <code>gitcspush</code> (<code>git status &amp;&amp; git add . &amp;&amp; git commit -m "Update article" &amp;&amp; git push</code>) in the working copy root, which contains the command <code>git commit -m "Update article"</code> (for specific GitHub aliases, see <a href="#aliases-and-offline-validator">subsection 3.2</a>):</p>
+
+<div class="historical-fact">
+<pre><code class="language-plaintext">┌──(user㉿kali)-[~/Desktop/команды и настройки/GitHubRepArticles/CyberSecurityAndSocialEngineering-working]
+└─$ gitcspush
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add &lt;file&gt;..." to update what will be committed)
+  (use "git restore &lt;file&gt;..." to discard changes in working directory)
+        modified:   technical-tasks-rus.html
+        modified:   technical-tasks.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Local automation: date in file technical-tasks-rus.html successfully updated to 2026-12-05
+Local automation: date in file technical-tasks.html successfully updated to 2026-12-05
+[main 0fe4b8f] Update article
+ 2 files changed, 355 insertions(+), 8 deletions(-)
+Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 4.08 KiB | 1.36 MiB/s, done.
+Total 4 (delta 3), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (3/3), completed with 3 local objects.
+To https://github.com/blackcat568/CyberSecurityAndSocialEngineering.git
+   0740931..0fe4b8f  main -&gt; main</code></pre>
+</div>
+
+<p>Thus, the date is updated automatically and does not require laborious manual updating.</p>
+
+<p style="text-align: center; margin-top: 2rem;">
+  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+</p>
+
+</section> <!-- /End of subsection 3.5 -->
+
+<hr>
+
+<!-- Subsection 3.6 -->
+<section id="pagefind-local-search" aria-label="3.6. Connecting the local Pagefind search engine">
+<h3 id="section3-6">3.6. Connecting the local Pagefind search engine</h3>
+
+<p>From the moment the site was created on November 1, 2025, to November 1, 2026, so much material had accumulated on the site that the author himself found it difficult to navigate. Therefore, it was decided to add a local search engine, <strong>Pagefind</strong>, to the site.</p>
+
+<p>For this, on one of the site pages chosen for testing, before the closing <code>&lt;/head&gt;</code> tag, two lines of Pagefind connection were added:</p>
+
+<div class="historical-fact">
+<pre><code class="language-html">
+&lt;!-- Line 1: Linking styles for Pagefind components (button, modal window, input field) --&gt;
+&lt;link href="/CyberSecurityAndSocialEngineering/pagefind/pagefind-component-ui.css" rel="stylesheet"&gt;
+
+&lt;!-- Line 2: Linking the script that "brings to life" the Pagefind components --&gt;
+&lt;script src="/CyberSecurityAndSocialEngineering/pagefind/pagefind-component-ui.js" type="module"&gt;&lt;/script&gt;
+</code></pre>
+</div>
+
+<p>Next, the opening <code>&lt;main&gt;</code> tag was replaced with <code>&lt;main data-pagefind-body&gt;</code>, so that the search engine would create its database and perform searches based on the article material wrapped in the <code>&lt;main&gt;</code> tag, that is, the site's actual content, bypassing searches among the site's technical settings (meta tags, JSON-LD, service scripts) that could confuse the user.</p>
+
+<p>After that, at the end of the page, before the closing <code>&lt;/body&gt;</code> tag, two lines were added:</p>
+
+<div class="historical-fact">
+<pre><code class="language-html">
+&lt;!-- Search modal window. Linked to the button automatically if neither has an instance attribute --&gt;
+&lt;pagefind-config bundle-path="/CyberSecurityAndSocialEngineering/pagefind/"&gt;&lt;/pagefind-config&gt;
+&lt;pagefind-modal&gt;&lt;/pagefind-modal&gt;
+</code></pre>
+</div>
+
+<p>The <code>gitcspush</code> alias was applied to commit the page changes to the site repository.</p>
+
+<p>Next, in the repository root, the folders and the workflow <code>.github/workflows/deploy.yml</code> were created. The following script was saved in the workflow file <code>deploy.yml</code>:</p>
+
+<div class="historical-fact">
+<pre><code class="language-yaml">
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Generate Pagefind index
+        run: npx -y pagefind@latest --site .
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+</code></pre>
+</div>
+
+<p><strong>How the script works.</strong> The <code>deploy.yml</code> workflow is triggered on a push to the <code>main</code> branch (or manually from the Actions tab via <code>workflow_dispatch</code>) and performs five steps:</p>
+
+<ul>
+<li><code>Checkout</code> — clones the repository;</li>
+<li><code>Setup Pages</code> — configures the GitHub Pages environment;</li>
+<li><code>Generate Pagefind index</code> — runs <code>npx pagefind --site .</code>, which scans HTML files and creates a search index in the <code>pagefind/</code> folder;</li>
+<li><code>Upload artifact</code> — uploads the repository contents (including the freshly created index) as an artifact for deployment;</li>
+<li><code>Deploy to GitHub Pages</code> — publishes the artifact to GitHub Pages via <code>actions/deploy-pages</code>.</li>
+</ul>
+
+<p>The <code>concurrency: "pages"</code> group prevents two deployment runs from overlapping.</p>
+
+<p>Next, a problem arose with creating the folders and file: GitHub did not accept the commit creating these folders and file from the working copy, such as <code>.github/workflows/deploy.yml</code>. The folder and file had to be created directly on the site and then the repository synchronized "in reverse" — running <code>git pull</code> to pull the changes from the site into the working copy.</p>
+
+<p>It was also necessary to switch the deployment source: in the <strong>repository</strong> settings (not in the general account settings) — in the <strong>Settings</strong> section on the <strong>Pages</strong> tab — change <strong>Source</strong> from <strong>Deploy from a branch</strong> to <strong>GitHub Actions</strong>. This is necessary because, with the "Deploy from a branch" source, GitHub Pages uses its own built-in build process (Jekyll) and ignores user workflow files from <code>.github/workflows/</code>. Only after switching to <strong>GitHub Actions</strong> does GitHub start running your workflows (including <code>deploy.yml</code>) as part of the site publication process.</p>
+
+<div class="figure-row">
+  <figure style="text-align: center;">
+    <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/deploy-from-GitHub-Actions.png"
+         alt="GitHub Pages settings: Source switched from Deploy from a branch to GitHub Actions"
+         width="550"
+         loading="lazy"
+         data-zoom
+         style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+    <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+      <strong>Switching the deployment source to GitHub Actions.</strong><br>
+      In the repository settings (Settings → Pages → Source), the <code>GitHub Actions</code> option is selected instead of <code>Deploy from a branch</code>. After this, deployment is performed by the user workflow <code>deploy.yml</code>, not by GitHub's built-in process.
+    </figcaption>
+  </figure>
+</div>
+
+<p>After verifying that search worked correctly, the Pagefind connection lines were duplicated on all site pages — using the insertion scripts described in subsection <a href="#insertion-scripts">3.3. Using insertion scripts</a>.</p>
+
+<p>As can be seen from the screenshot, search works correctly:</p>
+
+<div class="figure-row">
+  <figure style="text-align: center;">
+    <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/pagefind-search-example.png"
+         alt="Pagefind search window with results for a query"
+         width="550"
+         loading="lazy"
+         data-zoom
+         style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+    <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+      <strong>Pagefind search window.</strong><br>
+      The search modal window opened by the button; results for the query with highlighted matches.
+    </figcaption>
+  </figure>
+</div>
+
+<p>↑ Back to contents</p>
+
+</section> <!-- /End of subsection 3.6 -->
+
+<hr>
+
+<!-- Subsection 3.7 -->
+<section id="indexnow-automation" aria-label="3.7. Automatic IndexNow notification about article publication and changes made to them">
+<h3 id="section3-7">3.7. Automatic IndexNow notification about article publication and changes made to them</h3>
+
+<p>To make working with search engines that support the <strong>IndexNow</strong> protocol more convenient, it was decided to create automation located on the site that, during deployment, would also notify IndexNow — and through it, all search engines supporting this protocol.</p>
+
+<p><strong>What IndexNow is and why it is needed.</strong> IndexNow is an open protocol that allows a site to instantly notify search engines about content changes: adding, updating, or deleting a URL [citation:1]. Without IndexNow, search engines may discover changes in days or weeks, since not every URL is crawled frequently [citation:1]. With IndexNow, search engines immediately learn which URLs have changed and can add them to the crawl schedule faster. The protocol is supported by Microsoft Bing, Yandex, Seznam.cz, Naver, Yep, Internet Archive, and Amazonbot; Google is not among the participants — it still requires sitemap and Search Console [citation:2][citation:14].</p>
+
+<p>First, a key for IndexNow was registered. After that, a file <code>668a434877694baeacc7d90bf1f5a8d6.txt</code> was created in the site root, containing a single line with this key: <code>668a434877694baeacc7d90bf1f5a8d6</code>.</p>
+
+<p>After that, the <code>gitcspush</code> alias containing the <code>git push</code> command was applied to transfer the file from the working copy to the site.</p>
+
+<p>On the site, in the repository root, the folder <code>.github/workflows</code> was manually created, in which the file <code>indexnow.yml</code> was created with the following content:</p>
+
+<div class="historical-fact">
+<pre><code class="language-yaml">
+# ============================================================
+# IndexNow — automatic submission of URLs of new/modified
+# HTML articles to IndexNow (Bing, Yandex, etc.)
+#
+# Triggered on a push to main if HTML files have changed.
+# Does not conflict with deploy.yml: it has its own concurrency group.
+# ============================================================
+
+name: Submit URLs to IndexNow
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - '**/*.html'          # only if HTML files have changed
+  workflow_dispatch:          # ability to run manually from the Actions tab
+
+# Its own concurrency group — does not overlap with deploy.yml
+concurrency:
+  group: "indexnow"
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Clone the repository.
+      #    fetch-depth: 2 is needed to see the previous commit
+      #    and calculate which files have changed.
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      # 2. Collect the list of URLs of changed HTML files.
+      #    Compare the current commit with the previous one (github.event.before..github.sha).
+      #    Convert file names into full site URLs.
+      - name: Collect changed URLs
+        id: collect
+        run: |
+          BASE="https://blackcat568.github.io/CyberSecurityAndSocialEngineering"
+          : > urls.txt
+          # List of HTML files changed in this push
+          git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" \
+            | grep '\.html$' \
+            | while read -r f; do
+                # Skip deleted files (sending their URLs is pointless)
+                if [ -f "$f" ]; then
+                  echo "${BASE}/${f}" >> urls.txt
+                fi
+              done
+          # Remove duplicates and sort
+          sort -u -o urls.txt urls.txt
+          COUNT=$(wc -l &lt; urls.txt)
+          echo "count=${COUNT}" &gt;&gt; $GITHUB_OUTPUT
+          echo "Found URLs to submit: ${COUNT}"
+          cat urls.txt
+
+      # 3. Send the URLs to IndexNow (POST with a JSON body).
+      #    If there are no changed HTML files — the step is skipped.
+      - name: Submit to IndexNow
+        if: steps.collect.outputs.count > 0
+        run: |
+          KEY="668a434877694baeacc7d90bf1f5a8d6"
+          HOST="blackcat568.github.io"
+          KEY_LOCATION="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/${KEY}.txt"
+          # Build the JSON: host, key, keyLocation, urlList
+          payload=$(jq -Rn \
+            --arg host "$HOST" \
+            --arg key "$KEY" \
+            --arg keyloc "$KEY_LOCATION" \
+            '{host:$host, key:$key, keyLocation:$keyloc, urlList:[inputs]}' urls.txt)
+          # Send
+          echo "Submitting to IndexNow:"
+          curl -sS -X POST 'https://api.indexnow.org/indexnow' \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            --data "$payload" \
+            -w "\nHTTP status: %{http_code}\n"
+</code></pre>
+</div>
+
+<p><strong>How the script works.</strong> GitHub Actions triggers the workflow on a push to the <code>main</code> branch, but only if HTML files were changed in the push (the <code>paths: '**/*.html'</code> filter). The workflow performs three steps: (1) clones the repository with <code>fetch-depth: 2</code> to see the previous commit; (2) via <code>git diff</code>, collects the list of HTML files changed in this push, converts their names into full URLs, and saves them to <code>urls.txt</code>; (3) if the list is not empty, sends a POST request to <code>https://api.indexnow.org/indexnow</code> with a JSON body containing host, key, keyLocation, and the list of URLs. The API response is output to the log as <code>HTTP status</code>.</p>
+
+<p><strong>Advantages of the script.</strong> Automation removes manual URL submission: there is no need after each push to go to the Bing/Yandex panels and manually notify the search engines. The script submits only those URLs that actually changed in this push (filtered by <code>git diff</code>), and skips deleted files. Submission goes through the single IndexNow endpoint, which itself distributes the notification among all participating search engines (as of 05.12.2026: Microsoft Bing, Yandex, Naver, Seznam.cz, Yep, Internet Archive, Amazonbot). The workflow has its own <code>concurrency</code> group and does not conflict with <code>deploy.yml</code>.</p>
+
+<div class="figure-row">
+  <figure style="text-align: center;">
+    <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/Index-Now-script-1.png"
+         alt="Running the Submit URLs to IndexNow workflow: the submit job completed successfully (green checkmark), trigger push, commit af9d965, status Success, duration 22s"
+         width="300"
+         loading="lazy"
+         data-zoom
+         style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+    <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+      <strong>Running the "Submit URLs to IndexNow" workflow.</strong><br>
+      The <code>submit</code> job completed successfully (green indicator with a checkmark). Trigger — push (commit af9d965), status Success, duration 22s.
+    </figcaption>
+  </figure>
+
+  <figure style="text-align: center;">
+    <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/Index-Now-script-2.png"
+         alt="Workflow steps: Collect changed URLs and Submit to IndexNow; IndexNow response — HTTP status 200"
+         width="300"
+         loading="lazy"
+         data-zoom
+         style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+    <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+      <strong>The "Collect changed URLs" and "Submit to IndexNow" steps.</strong><br>
+      IndexNow response — HTTP status 200 (request accepted, key verified, URL submitted).
+    </figcaption>
+  </figure>
+</div>
+
+<p>The <code>indexnow.yml</code> file was created directly in the GitHub web interface, so it was not present in the local working copy. To pull it locally, the <code>git pull</code> command was executed — synchronization with the remote repository, which pulls changes from the site into the working copy without rolling it back to previous commits. This was necessary because GitHub did not accept the commit creating these folders and file from the working copy, such as <code>.github/workflows/indexnow.yml</code>: the folder and file had to be created directly on the site and then the repository synchronized "in reverse".</p>
+
+<p>The <code>indexnow.yml</code> file was created similarly to <code>deploy.yml</code> from the previous chapter.</p>
+
+<p>Also, as already stated earlier, only after switching to <strong>GitHub Actions</strong> does GitHub start running your workflows (including <code>deploy.yml</code>) as part of the site publication process. More on this — in subsection <a href="#pagefind-local-search">3.6. Connecting the local Pagefind search engine</a>.</p>
+
+<p>After that, the automation worked correctly. As can be seen from the screenshots, the script ran correctly: the IndexNow response — <code>HTTP status: 200</code>. The code <code>200</code> means that the request was accepted, the key was verified, and the URL was submitted to the search engines supporting IndexNow. (The code <code>202</code> would also be a success — it means "accepted, key is still being verified", but <code>200</code> is the best result.)</p>
+
+<p><strong>Attention!</strong> With such a switch, site deployment becomes fully dependent on the user script from chapter 3.6 — or another user workflow supporting the deployment function (for example, via <code>actions/deploy-pages</code>). Do not perform this switch if you do not have your own deployment script: without it, the site will stop updating.</p>
+
+<p style="text-align: center; margin-top: 2rem;">
+  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+</p>
+
+</section> <!-- /End of subsection 3.7 -->
+
+<hr>
+
+<!-- Subsection 3.8 -->
+<section id="highlight-custom-languages" aria-label="3.8. Highlighting nftables and other languages not included in highlight.js">
+<h3 id="section3-8">3.8. Highlighting nftables and other languages not included in highlight.js</h3>
+
+<p>The highlight.js library supports many languages "out of the box", but nftables is not among them. Therefore, when displaying code blocks with nftables, highlighting is not applied. The solution is to register the language manually via <code>hljs.registerLanguage</code> in the <code>highlight-init.js</code> file.</p>
+
+<p>First, the library itself should be linked. The author decided to link the library locally, having previously downloaded it and placed the file in the corresponding folder of the repository working copy:</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+/home/user/Desktop/CyberSecurityAndSocialEngineering-working/assets/js/highlight.min.js
+</code></pre>
+</div>
+
+<p><strong>Advantages of highlight.min.js.</strong> This is a lightweight syntax highlighting library written in JavaScript that works directly in the browser and does not require other frameworks. It supports more than 180 languages "out of the box" and can automatically detect the code language in <code>&lt;pre&gt;&lt;code&gt;</code> blocks (but it is still better to specify the language explicitly). The library is distributed under the BSD-3-Clause license, which makes it safe to use in open projects, which this site is.</p>
+
+<p>A dark theme was also downloaded for code blocks with scrolling:</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+/home/user/Desktop/CyberSecurityAndSocialEngineering-working/assets/css/atom-one-dark.min.css
+</code></pre>
+</div>
+
+<p><strong>Advantages of the Atom One Dark theme.</strong> This is one of the most popular dark themes for code highlighting: it uses a warm blue-gray background (<code>#282c34</code>) and soft, well-distinguishable colors for syntax elements — purple for keywords, green for strings, blue for functions. Such a palette reduces eye strain during prolonged code reading and provides high contrast sufficient for confident discrimination of structure even on small screens.</p>
+
+<p>Next, to highlight the missing languages, a script with the registration of the missing languages and initialization of the library was created at <code>/home/user/Desktop/CyberSecurityAndSocialEngineering-working/assets/js/highlight-init.js</code>:</p>
+
+<div class="code-block">
+<pre><code class="language-javascript">
+	
+// Registering languages and initializing highlight.js
+document.addEventListener('DOMContentLoaded', () =&gt; {
+    if (typeof hljs === 'undefined') return;
+
+    // --- Registering nftables ---
+    hljs.registerLanguage('nftables', (hljs) =&gt; {
+        return {
+            name: 'nftables',
+            aliases: ['nft'],
+            keywords: 'table chain type hook priority policy accept drop reject log counter ip ip6 inet ether tcp udp icmp ct state established related new invalid dport sport saddr daddr',
+            contains: [
+                hljs.HASH_COMMENT_MODE,
+                hljs.QUOTE_STRING_MODE,
+                hljs.NUMBER_MODE,
+                { className: 'meta', begin: 'include\\b', end: '$' }
+            ]
+        };
+    });
+
+    // --- Registering bash ---
+    hljs.registerLanguage('bash', function(hljs) {
+        return {
+            name: 'bash',
+            aliases: ['sh'],
+            keywords: {
+                keyword: 'if then else fi for while do done case esac function select',
+                built_in: 'sudo echo cat grep sort uniq dig curl wget nft systemctl journalctl ls cd pwd mkdir rm cp mv chmod chown kill pkill top htop ps netstat ss ip ifconfig',
+                literal: 'true false'
+            },
+            contains: [
+                hljs.HASH_COMMENT_MODE,
+                { className: 'string', begin: /"/, end: /"/, contains: [hljs.BACKSLASH_ESCAPE] },
+                { className: 'string', begin: /'/, end: /'/ },
+                { className: 'variable', begin: /\$[a-zA-Z_][a-zA-Z0-9_]*/ },
+                { className: 'meta', begin: '#!', end: '$' }
+            ]
+        };
+    });
+
+    // --- Registering sysctl ---
+    hljs.registerLanguage('sysctl', (hljs) =&gt; {
+        return {
+            name: 'sysctl',
+            contains: [
+                hljs.HASH_COMMENT_MODE,
+                hljs.NUMBER_MODE,
+                { className: 'attr', begin: /^[a-zA-Z0-9_\.\-\*]+/ },
+                { className: 'string', begin: /(?&lt;==\s*)[a-zA-Z_/]+/ }
+            ]
+        };
+    });
+
+    // --- Initializing highlighting ---
+    function initHighlighting() {
+        document.querySelectorAll('code[data-highlighted]').forEach(el =&gt; {
+            delete el.dataset.highlighted;
+        });
+        hljs.highlightAll();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initHighlighting);
+    } else {
+        initHighlighting();
+    }
+});
+
+</code></pre>
+</div>
+
+<p><strong>How the script works.</strong> The script runs after the DOM is loaded. First, it checks whether the highlight.js library is loaded (<code>if (typeof hljs === 'undefined') return;</code>) — if not, the script exits silently. Then it registers three languages that are not in the standard build: <code>nftables</code> (with keywords and rules for comments, strings, numbers), <code>bash</code> (overrides the standard one, adding the necessary keywords and variables), and <code>sysctl</code> (with rules for parameters and values). After registration, <code>initHighlighting</code> is called: it resets the <code>data-highlighted</code> attribute on all code blocks (so they can be highlighted again) and calls <code>hljs.highlightAll()</code>, which finds all <code>&lt;code class="language-*"&gt;</code> and applies highlighting.</p>
+
+<p>After that, before the line adding the main page styles file, a block connecting the code highlighting libraries was added:</p>
+
+<div class="code-block">
+<pre><code class="language-html">
+&lt;!-- BEGIN CODE HIGHLIGHTING LIBRARIES CONNECTION --&gt;
+
+  &lt;!-- 1. Link the CSS theme (dark theme) --&gt;
+  &lt;link rel="stylesheet" href="assets/css/atom-one-dark.min.css"&gt;
+
+  &lt;!-- 2. Link the Highlight.js library itself --&gt;
+  &lt;script src="assets/js/highlight.min.js" defer&gt;&lt;/script&gt;
+  
+  &lt;!-- 3. Language registration and initialization --&gt;
+  &lt;script src="assets/js/highlight-init.js" defer&gt;&lt;/script&gt;
+  
+&lt;!-- END CODE HIGHLIGHTING LIBRARIES CONNECTION --&gt;
+</code></pre>
+</div>
+
+<p>With sequential connection of all files. After that, the following window type is used to display code:</p>
+
+<div class="code-block">
+<pre><code class="language-html">
+&lt;div class="code-block"&gt;
+    &lt;pre&gt;
+        &lt;code class="language-nftables"&gt;
+			
+nftables code
+
+        &lt;/code&gt;
+    &lt;/pre&gt;
+&lt;/div&gt;
+</code></pre>
+</div>
+
+<p>Thus, correct display of languages not included in this library was achieved. The scripts work — as can be seen in the example below.</p>
+
+<p><strong>Example of displaying an nftables code window:</strong></p>
+
+<div class="code-block">
+<pre><code class="language-nftables">
+#!/usr/sbin/nft -f
+
+flush ruleset
+
+table inet filter { # Opening the ruleset
+
+    # === Add a container for system dynamic IP addresses of sites ===
+    set whitelist_fqdn_system {
+        type ipv4_addr
+        flags interval
+    }
+
+  # ============================================
+  # START OF INPUT CHAIN
+  # ============================================
+  
+  # = Main chain policy =
+  chain input {
+    type filter hook input priority 0;
+    policy drop;
+
+    # = Set of general rules =
+    # 🌀 Allow loopback interface (internal processes)
+    iif "lo" accept
+
+    # == 🔁 Allow established and related connections ==
+    ct state established,related accept
+    
+    # == 🔒 Proper protection against aggressive incoming traffic (anti-DDoS) ==
+    # We do NOT allow traffic, we only destroy on the fly what exceeds the limit.
+    # If the rate exceeds 100 per second, the packet is logged and dropped right here.
+    # If the rate is normal — the packet goes further down, where a reliable default DROP will meet it.
+    ip saddr 0.0.0.0/0 ct state new limit rate over 100/second burst 200 packets log prefix "🔥 BAN: too many conn " flags all drop
+
+    # == 🛡️ Limiting pings ==
+    ip protocol icmp icmp type echo-request limit rate 1/second accept
+    ip protocol icmp icmp type echo-request log prefix "🔥 BAN: ICMP flood " flags all
+    ip protocol icmp icmp type echo-request drop
+
+    # == 🚫 Blocking SSDP and mDNS (local broadcast protocols) ==
+    ip daddr 239.255.255.250 udp dport 1900 drop   # ❌ SSDP (UPnP/device discovery)
+    ip daddr 224.0.0.251 udp dport 5353 drop       # ❌ mDNS (Bonjour, Avahi)
+
+    # == 🛑 Blocking NetBIOS and LLMNR (intra-network Windows/systemd protocols) ==
+    udp dport 137 drop    # ❌ NetBIOS Name Service (Windows network names)
+    udp dport 138 drop    # ❌ NetBIOS Datagram Service (LAN discovery)
+    udp dport 5355 drop   # ❌ LLMNR (Link-Local Multicast Name Resolution)
+
+    # = Set of rules for blocking IP addresses and ranges =
+    
+    # == 🧱 Blocking known botnets and proxies ==
+    ip saddr {
+      45.9.20.0/24,
+      89.248.160.0/19,
+      185.220.100.0/22,
+      198.96.155.0/24,
+      185.107.56.0/24,
+      185.129.62.0/23
+    } log prefix "🔥 BAN: known bots " flags all
+    ip saddr {
+      45.9.20.0/24,
+      89.248.160.0/19,
+      185.220.100.0/22,
+      198.96.155.0/24,
+      185.107.56.0/24,
+      185.129.62.0/23
+    } drop
+
+    # == 🚫 Blocking strange TCP flags (XMAS, NULL scan, and others) ==
+    tcp flags &amp; (fin|syn|rst|psh|ack|urg) == 0 drop        # NULL scan
+    tcp flags &amp; (fin|psh|urg) == (fin|psh|urg) drop          # XMAS scan
+    tcp flags &amp; (fin|syn) == (fin|syn) drop                  # SYN-ACK scan
+    tcp flags &amp; (syn|rst|fin) == (syn|rst|fin) drop          # Xmas scan
+    tcp flags &amp; (syn|fin|rst|psh|ack) == (syn|rst|fin|ack) drop # Xmas scan
+
+    # == 🚫 Blocking fragmented packets — often used to bypass filters ==
+    ip frag-off &amp; 0x1fff != 0 drop
+
+    # == 📱 Allow file exchange via LocalSend within the home network ==
+    # The rule is placed strictly BEFORE anti-spoofing, so that home IPs can authenticate first
+    iifname "enp0s7" ip saddr 192.168.0.0/28 tcp dport 53317 accept
+    iifname "enp0s7" ip saddr 192.168.0.0/28 udp dport 53317 accept
+
+    # == 🔒 Blocking packets with fake IPs (spoofing) ==
+    ip saddr 127.0.0.0/8 drop          # localhost
+    ip saddr 10.0.0.0/8 drop           # private network
+    ip saddr 172.16.0.0/12 drop        # private network
+    ip saddr 192.168.0.0/16 drop       # private network
+    ip saddr 169.254.0.0/16 drop       # APIPA
+    ip saddr 0.0.0.0/8 drop            # invalid address
+    ip saddr 224.0.0.0/4 drop          # multicast
+    ip saddr 240.0.0.0/5 drop          # reserved
+  }
+
+  # ============================================
+  # END OF INPUT CHAIN
+  # ============================================
+
+  # ============================================
+  # START OF OUTPUT CHAIN
+  # ============================================
+
+  chain output {
+    # = Main chain policy =
+    type filter hook output priority 0;
+    policy drop;
+
+    # === ECHELON 0: ANTI-HIJACKING OF INTERFACES ===
+    # Destroy any traffic going past the physical card enp0s7, the lo loopback, and the USB modem network
+    oifname != { "lo", "enp0s7", "enp0s2f1u6" } counter drop comment "🔥 BLOCK_HIDDEN_INTERFACE"
+
+    # === ECHELON 1: LOCAL LOOPBACK AND BASIC PROTECTION ===
+    oifname "lo" accept
+    ct state invalid drop comment "🔥 INVALID_OUT_PACKET"
+    
+    # = THE VERY FIRST - critically important rules =
+    ct state established,related accept
+    oif "lo" accept
+
+    # Drop any outgoing packets that conntrack has marked as invalid
+    # This ensures immediate destruction of invalid packets
+    # before the remaining filtering rules are applied.
+    ct state invalid log prefix "🔥 INVALID_OUT_PACKET: " drop
+
+    # =======================================================================
+    # 1. GENERAL PROTECTIVE DOME (Only blocking exceeding the rate!)
+    # =======================================================================
+    
+    # ATTENTION: There is NO accept word here. This rule does NOT release packets to the internet.
+    # The "!" sign means: if the rate exceeds the limit, then perform the action LOG and DROP.
+    # If the rate is normal, the packet simply silently flies further down — into your IP whitelist.
+    # ATTENTION: meta l4proto { tcp, udp } and th dport cover both TCP and UDP (HTTP/3)
+    
+    # Dome A: Blocking frantic creation of NEW web sessions (TCP/UDP 80,443)
+    meta l4proto { tcp, udp } th dport { 80, 443 } ct state new limit rate over 150/second burst 300 packets log prefix "🔥 OUT_WEB_LIMIT_BURST: " drop
+    
+    # Dome B: Limiting the rate of high-speed UDP media stream (for all states)
+    # Permanently cuts off anomalous speed (e.g., hidden file exfiltration by malware)
+    udp dport 13000-13050 meta skuid { user, user-sl } limit rate over 150/second burst 300 packets log prefix "🔥 OUT_UDP_FLOOD_DROP: " drop
+
+
+    # =========================================================================
+    # 🔒 SMART INSPECTION OF ESTABLISHED SESSIONS (Protection against Connection Hijacking)
+    # =========================================================================
+    
+    # Allow continuing sessions ONLY if the packets inside them were created by You, your Browser, APT, or Root.
+    # System ghosts (nobody, daemon) are completely expelled from here.
+    ct state established,related meta skuid { user, proxy, user-sl, _flatpak, _apt, root, systemd-timesync } accept
+
+    # ⬇️ INSTANT CUT: If a foreign system process tried to inject into your session
+    ct state established,related log flags skuid prefix "🔥 HIJACK_ATTEMPT_DROP: " drop
+    
+    # =========================================================================
+    # 2. DNS SERVICE
+    # Strict binding only to Quad9 at IP 9.9.9.9
+    # Control of length, users, and backup servers
+    # =========================================================================
+
+    # 2.1. Over UDP we pass only short queries (&lt;=150 bytes) and strictly from trusted parties
+    ip daddr { 9.9.9.9, 31.43.43.243, 31.43.43.143 } udp dport 53 meta length &lt;= 150 meta skuid { proxy, user-sl, _apt, root, systemd-timesync } ct state new accept
+
+    # 2.2. Over TCP we do not limit the length (for heavy DNSSEC responses), but we check the user strictly
+    ip daddr { 9.9.9.9, 31.43.43.243, 31.43.43.143 } tcp dport 53 meta skuid { proxy, user-sl, _apt, root, systemd-timesync } ct state new accept
+    
+    # === Backup DNS Quad9 (9.9.9.0/24) ===
+    ip daddr 9.9.9.0/24 udp dport 53 meta skuid { proxy, user-sl, _apt, root, systemd-timesync  } accept
+
+    # === Backup DNS Quad9 (149.112.0.0/16) ===
+    ip daddr 149.112.0.0/16 udp dport 53 meta skuid { proxy, user-sl, _apt, root, systemd-timesync  } accept
+
+    # 2.3. All other attempts by any rogue services (or long UDP) — log and destroy
+    ip daddr { 9.9.9.9, 31.43.43.243, 31.43.43.143 } meta l4proto { tcp, udp } th dport 53 log flags skuid prefix "🔥 OUT_BLOCK_LEAK_DNS: " drop
+
+    # =========================================================================
+    # RULES FOR THE ICMP PROTOCOL
+    # =========================================================================
+
+    # == Critically important ICMP for the network ==
+    ip protocol icmp icmp type { destination-unreachable, time-exceeded, parameter-problem } accept
+
+    # == Important ICMPv6 for IPv6 ==
+    ip6 nexthdr icmpv6 icmpv6 type { 1, 2, 3, 4 } accept
+    ip6 nexthdr icmpv6 icmpv6 type { 135, 136 } accept  # NS/NA
+    ip6 nexthdr icmpv6 icmpv6 type { 133, 134 } accept  # RS/RA
+    
+    # =========================================================================
+    # BLOCKING RARE PROTOCOLS
+    # =========================================================================
+    # All rare protocols (SCTP, DCCP, and others) are automatically blocked
+    # by the policy drop. Explicit rules for them are not required.
+    # =========================================================================
+
+    # ═══════════════════════════════════════════════════════════════════════════
+    # 🎮 RULE BLOCK FOR USER user (Scheme with Local Squid Proxy)
+    # ═══════════════════════════════════════════════════════════════════════════
+
+    # 1. Allow the Squid proxy server to access the world via HTTP/HTTPS
+    tcp dport { 80, 443 } meta skuid proxy ct state new accept
+
+    # 2. Allow outgoing TCP connections of user user to the local Squid
+    ip daddr 127.0.0.1 tcp dport 3128 meta skuid user ct state new accept
+    
+
+    # =========================================================================
+    # MAIN CONTROL OF TCP &amp; UDP PROTOCOLS
+    # =========================================================================
+
+    # ⬇️ HERE WE CONNECT THE CONTENTS OF THE @whitelist_fqdn_system LIST
+    
+        # Traditional web traffic (TCP)
+        tcp dport { 80, 443 } meta skuid { user-sl, _flatpak } ct state new accept
+        
+        # Modern accelerated web traffic QUIC / HTTP.3 (UDP) - SAFE
+        udp dport 443 meta skuid { user-sl, _flatpak } ct state new accept
+
+        # List of system services: Debian, update mirrors, and other repositories
+        ip daddr @whitelist_fqdn_system tcp dport { 80, 443 } meta skuid { _flatpak, _apt, root } ct state new accept
+        
+    # ⬆️ INSERTION ENDED
+
+    # === Router web interface ===
+    ip daddr 192.168.0.1 tcp dport 80 meta skuid { user, _flatpak, root } ct state new accept
+
+    # === ⏰ Allow system time synchronization (NTP) ===
+    # The rule is paranoid: UDP port 123 is open EXCLUSIVELY for this one process.
+    # No backdoor on behalf of root or nobody can use this loophole.
+    udp dport 123 meta skuid systemd-timesync ct state new accept
+
+    # ═══════════════════════════════════════════════════════════════════════════
+    #  Second Life infrastructure
+    # ═══════════════════════════════════════════════════════════════════════════
+
+    # 1. Main game stream of Second Life simulators to the world (TCP)
+    tcp dport { 12043, 12046, 13000-13050 } meta skuid user-sl ct state new accept
+    
+    # 2. Allow ports 12043, 12046 and 13000-13050 for user proxy
+    tcp dport { 80, 443, 12043, 12046, 13000-13050 } meta skuid proxy ct state new accept
+
+    # 3. Main game stream of Second Life simulators to the world (UDP)
+    udp dport 13000-13050 meta skuid { user, user-sl } ct state new accept
+    
+    # ═══════════════════════════════════════════════════════════════════════════
+    #  LocalSend infrastructure
+    # ═══════════════════════════════════════════════════════════════════════════
+
+    # == 📱 Allow sending LocalSend only within the /28 pool and only for user user ==
+    oifname "enp0s7" ip daddr 192.168.0.0/28 tcp dport 53317 meta skuid { user, user-sl } ct state new accept
+    oifname "enp0s7" ip daddr 192.168.0.0/28 udp dport 53317 meta skuid { user, user-sl } ct state new accept
+
+  } #  The penultimate bracket closes the rule list of the output chain. Do not delete!
+  
+  # ============================================
+  # END OF OUTPUT CHAIN
+  # ============================================
+  
+} #  The last bracket closes the rule list of the entire config. Do not delete!
+</code></pre>
+</div>
+
+<p style="text-align: center; margin-top: 2rem;">
+  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+</p>
+
+</section> <!-- /End of subsection 3.8 -->
+
+<details style="margin: 1.5rem 0; padding: 0.5rem; background: #f5f5f0; border-radius: 4px;">
+<summary style="cursor: pointer; font-weight: bold; padding: 0.5rem;">📋 TL;DR — Chapter 3 overall summary</summary>
+<ul>
+<li><strong>3.1.</strong> Inline styles and scripts (up to 300+ lines) slowed indexing in Google Search Console. After moving them to separate files (10–20 connection lines), all 67 pages were indexed in two crawl passes (~2 weeks). Conclusion: move styles and scripts to files.</li>
+<li><strong>3.2.</strong> Aliases speed up folder navigation, push, and backup. The offline vnu.jar validator checks HTML and CSS before push, avoiding sending files with errors to the site. A script updates the mirror and reserve repository copies.</li>
+<li><strong>3.3.</strong> Three insertion scripts: "before", "after", "instead of" an anchor. All are idempotent, do not touch files without an anchor, require anchor uniqueness. Settings — in the <code>CONFIG</code> block. Tested, no failures.</li>
+<li><strong>3.4.</strong> Long text without sections — AI sees nothing beyond the first chapters. Solution: wrap each chapter in <code>&lt;section&gt;</code> with a unique anchor, the table of contents in <code>&lt;nav&gt;</code>, TL;DR in <code>&lt;details&gt;</code>. Structure is clear to humans, AI, and search engines.</li>
+<li><strong>3.5.</strong> A local Git hook <code>pre-commit</code> automatically inserts the current date into <code>dateModified</code> between the <code>DATE_START</code>/<code>DATE_END</code> anchors. Idempotent: if the date is already current — the file is skipped. Lives in <code>.git/hooks/pre-commit</code>, not versioned.</li>
+<li><strong>3.6.</strong> Pagefind — a local search engine. Connected by two lines in <code>&lt;head&gt;</code> and two in <code>&lt;/body&gt;</code>; content is wrapped in <code>&lt;main data-pagefind-body&gt;</code>. The index is generated in <code>deploy.yml</code> via <code>npx pagefind</code>. Requires switching Source to GitHub Actions.</li>
+<li><strong>3.7.</strong> IndexNow — a protocol for instant notification of search engines about changes. The <code>indexnow.yml</code> workflow, on an HTML push, collects changed URLs and sends them to <code>api.indexnow.org</code>. Response <code>200</code> — success. Supported by Bing, Yandex, Naver, Seznam, Yep, Internet Archive, Amazonbot.</li>
+<li><strong>3.8.</strong> highlight.js does not support nftables "out of the box". Solution: register languages (<code>nftables</code>, <code>bash</code>, <code>sysctl</code>) via <code>hljs.registerLanguage</code> in <code>highlight-init.js</code>. The library and Atom One Dark theme are linked locally. Code is wrapped in <code>&lt;div class="code-block"&gt;</code>.</li>
+</ul>
+</details>
+
+</section> <!-- /End of chapter 3 -->
+
+
+<hr class="divider--major">
+
 <!-- Start of cross-reference block for "Technical tasks" -->
 <hr>
 <aside aria-label="Related materials">

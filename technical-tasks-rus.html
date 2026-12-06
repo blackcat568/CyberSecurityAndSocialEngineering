@@ -1086,7 +1086,6 @@ fastboot reboot</code></pre>
 
 <hr class="divider--major">
 
-<hr>
 
 <!-- ГЛАВА 3 (H2) -->
 <section id="github-gitpages-lifehacks" aria-label="3. Лайфхаки при работе с GitHub и GitHub Pages">
@@ -2649,13 +2648,17 @@ jobs:
 </code></pre>
 </div>
 
-<p>Также была скачана визуально комфортная тёмная тема для прокручивающегося окна с кодом:</p>
+<p><strong>Достоинства highlight.min.js.</strong> Это лёгкая библиотека подсветки синтаксиса, написанная на JavaScript, которая работает прямо в браузере и не требует других фреймворков. Она поддерживает более 180 языков «из коробки» и умеет автоматически определять язык кода в блоках <code>&lt;pre&gt;&lt;code&gt;</code> (но всё же лучше явно указать язык). Библиотека распространяется по лицензии BSD-3-Clause, что делает её безопасной для использования в открытых проектах, каковым и является данный сайт.</p> - я думаю так будет достаточно и корреткно?
+
+<p>Также была скачана тёмная тема оформления для блоков кода с прокруткой:</p>
 
 <div class="code-block">
 <pre><code class="language-bash">
 /home/user/Desktop/CyberSecurityAndSocialEngineering-working/assets/css/atom-one-dark.min.css
 </code></pre>
 </div>
+
+<p><strong>Достоинства темы Atom One Dark.</strong> Это одна из самых популярных тёмных тем для подсветки кода: она использует тёплый сине-серый фон (<code>#282c34</code>) и мягкие, хорошо различимые цвета для синтаксических элементов — фиолетовый для ключевых слов, зелёный для строк, голубой для функций. Такая палитра снижает нагрузку на глаза при длительном чтении кода и обеспечивает высокий контраст, достаточный для уверенного различения структуры даже на небольших экранах.</p>
 
 <p>Далее для подсветки недостающих языков по адресу <code>/home/user/Desktop/CyberSecurityAndSocialEngineering-working/assets/js/highlight-init.js</code> был создан скрипт с регистрацией недостающих языков и инициацией библиотеки:</p>
 
@@ -3040,7 +3043,23 @@ table inet filter { # Открытие листа правил
 
 </section> <!-- /Конец подсекции 3.8 -->
 
+<details style="margin: 1.5rem 0; padding: 0.5rem; background: #f5f5f0; border-radius: 4px;">
+<summary style="cursor: pointer; font-weight: bold; padding: 0.5rem;">📋 TL;DR — Общий итог главы 3</summary>
+<ul>
+<li><strong>3.1.</strong> Инлайн-стили и скрипты (до 300+ строк) замедляли индексацию в Google Search Console. После выноса в отдельные файлы (10–20 строк подключений) все 67 страниц проиндексировались за два обхода (~2 недели). Вывод: выносите стили и скрипты в файлы.</li>
+<li><strong>3.2.</strong> Алиасы ускоряют переход в папку, push и бэкап. Оффлайн-валидатор vnu.jar проверяет HTML и CSS до push, позволяя не отправлять на сайт файлы с ошибками. Скрипт обновляет зеркальную и резервную копии репозитория.</li>
+<li><strong>3.3.</strong> Три скрипта вставки: «до», «после», «вместо» якоря. Все идемпотентны, не трогают файлы без якоря, требуют уникальности якоря. Настройки — в блоке <code>CONFIG</code>. Протестированы, сбоев не дали.</li>
+<li><strong>3.4.</strong> Длинный текст без секций ИИ не видит дальше первых глав. Решение — обернуть каждую главу в <code>&lt;section&gt;</code> с уникальным якорем, оглавление — в <code>&lt;nav&gt;</code>, TL;DR — в <code>&lt;details&gt;</code>. Структура понятна человеку, ИИ и поисковикам.</li>
+<li><strong>3.5.</strong> Локальный Git-хук <code>pre-commit</code> автоматически вставляет актуальную дату в <code>dateModified</code> между якорями <code>DATE_START</code>/<code>DATE_END</code>. Идемпотентен: если дата уже актуальна — файл пропускается. Работает в <code>.git/hooks/pre-commit</code>, не версионируется.</li>
+<li><strong>3.6.</strong> Pagefind — локальный поисковик. Подключается двумя строками в <code>&lt;head&gt;</code> и двумя в <code>&lt;/body&gt;</code>; контент оборачивается в <code>&lt;main data-pagefind-body&gt;</code>. Индекс создаётся в <code>deploy.yml</code> через <code>npx pagefind</code>. Требует переключения Source на GitHub Actions.</li>
+<li><strong>3.7.</strong> IndexNow — протокол мгновенного уведомления поисковиков об изменениях. Workflow <code>indexnow.yml</code> при пуше HTML собирает изменённые URL и отправляет их в <code>api.indexnow.org</code>. Ответ <code>200</code> — успех. Поддерживают Bing, Yandex, Naver, Seznam, Yep, Internet Archive, Amazonbot.</li>
+<li><strong>3.8.</strong> highlight.js не поддерживает nftables «из коробки». Решение — регистрация языков (<code>nftables</code>, <code>bash</code>, <code>sysctl</code>) через <code>hljs.registerLanguage</code> в <code>highlight-init.js</code>. Библиотека и тема Atom One Dark подключены локально. Код оборачивается в <code>&lt;div class="code-block"&gt;</code>.</li>
+</ul>
+</details>
+
 </section> <!-- /Конец главы 3 -->
+
+<hr class="divider--major">
 
 <!-- Начало блока перекрестных ссылок для статьи "Технические задачи" -->
 <hr>

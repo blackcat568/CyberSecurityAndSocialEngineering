@@ -177,7 +177,8 @@
     }
 
     /* === Semantic content blocks === */
-    .historical-fact {
+    .historical-fact,
+    .code-block {
         margin: 1.8em 0;
         padding: 1.4em 1.6em;
         background: linear-gradient(135deg, #f8f9fa 0%, #f1f3f5 100%);
@@ -187,18 +188,18 @@
         line-height: 1.5;
         border-radius: 0 6px 6px 0;
         box-shadow: 0 2px 4px rgba(0,0,0,0.04);
-        /* ✅ ДОБАВЛЕНО ИЗ ОБРАЗЦА 2: защита от переполнения */
         overflow-x: auto;
         word-wrap: break-word;
     }
 
-    .historical-fact p {
+    .historical-fact p,
+    .code-block p {
         margin: 0;
         font-style: normal;
     }
 
-    /* ✅ ДОБАВЛЕНО ИЗ ОБРАЗЦА 2: блоки кода внутри historical-fact */
-    .historical-fact pre {
+    .historical-fact pre,
+    .code-block pre {
         max-height: 350px;
         overflow-y: auto;
         margin-top: 0.8rem;
@@ -211,7 +212,8 @@
         word-wrap: break-word;
     }
 
-    .historical-fact code {
+    .historical-fact code,
+    .code-block code {
         color: #d4d4d4;
         background: none;
         padding: 0;

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Аварии на Kali Linux: диагностика и восстановление</title>
+  
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <!-- JSON-LD структурированные данные -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "name": "Аварии на Kali Linux: диагностика и восстановление",
+    "url": "https://blackcat568.github.io/CyberSecurityAndSocialEngineering/kali-linux-crashes-rus.html",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "isAccessibleForFree": true,
+    "description": "Разбор инцидентов на Kali Linux: диагностика сбоев загрузки, восстановление GRUB, спасение данных, анализ логов и методы предотвращения повторных аварий.",
+    "datePublished": "2026-12-07",
+    "dateModified": "<!-- DATE_START -->2026-12-07<!-- DATE_END -->",
+    "author": {
+      "@type": "Person",
+      "name": "blackcat568",
+      "url": "https://github.com/blackcat568"
+    }
+  }
+  </script>
+
+  <!-- Мета-теги для страницы: Аварии на Kali Linux: диагностика и восстановление -->
+  <meta name="description" content="Разбор инцидентов на Kali Linux: диагностика сбоев загрузки, восстановление GRUB, спасение данных, анализ логов и методы предотвращения повторных аварий.">
+  <meta name="keywords" content="Kali Linux, аварии Kali Linux, восстановление Kali Linux, сбой загрузки, восстановление GRUB, спасение данных, диагностика Linux, анализ логов, chroot, Live USB, системное администрирование">
+  <meta name="author" content="blackcat568">
+  <meta name="license" content="CC0 1.0 Universal (Public Domain Dedication)">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta property="og:title" content="Аварии на Kali Linux: диагностика и восстановление - CyberSecurity & Social Engineering">
+  <meta property="og:description" content="Разбор инцидентов на Kali Linux: диагностика сбоев загрузки, восстановление GRUB, спасение данных, анализ логов и методы предотвращения повторных аварий.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/kali-linux-crashes-og.png">
+  <meta property="og:url" content="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/kali-linux-crashes-rus.html">
+  
+  <!-- ✅ CANONICAL ССЫЛКА (ставим сюда) -->
+  <link rel="canonical" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/kali-linux-crashes-rus.html">
+  
+  <!-- ✅ Hreflang (связь между языковыми версиями) -->
+  <link rel="alternate" hreflang="en" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/kali-linux-crashes.html">
+  <link rel="alternate" hreflang="ru" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/kali-linux-crashes-rus.html">
+  <link rel="alternate" hreflang="x-default" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/kali-linux-crashes.html">
+  
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+  <!-- НАЧАЛО ПОДКЛЮЧЕНИЯ БИБЛИОТЕК ПОДСВЕТКИ КОДА -->
+
+    <!-- 1. Подключаем CSS-тему оформления (тёмная тема) -->
+    <link rel="stylesheet" href="assets/css/atom-one-dark.min.css">
+
+    <!-- 2. Подключаем саму библиотеку Highlight.js -->
+    <script src="assets/js/highlight.min.js" defer></script>
+    
+    <!-- 3. Регистрация языков и инициализация -->
+    <script src="assets/js/highlight-init.js" defer></script>
+    
+  <!-- КОНЕЦ ПОДКЛЮЧЕНИЯ БИБЛИОТЕК ПОДСВЕТКИ КОДА -->
+
+
+<!-- подключение основных стилей страницы -->
+<link rel="stylesheet" href="assets/css/style-main.css">
+
+<!-- вставка стилей выпадающей панели -->
+<link rel="stylesheet" href="assets/css/panel.css">
+
+  <!-- стили оглавления -->
+  <link rel="stylesheet" href="assets/css/table-of-contents.css">
+
+
+<!-- Строка 1: Подключение стилей для компонентов Pagefind (кнопка, модальное окно, поле ввода) -->
+<link href="/CyberSecurityAndSocialEngineering/pagefind/pagefind-component-ui.css" rel="stylesheet">
+
+<!-- Строка 2: Подключение скрипта, который "оживляет" компоненты Pagefind -->
+<script src="/CyberSecurityAndSocialEngineering/pagefind/pagefind-component-ui.js" type="module"></script>
+</head>
+
+<body>
+
+<!-- Кнопка слева, не перекрывает контент -->
+<button id="panel-toggle">📚 Статьи</button>
+
+<!-- Панель выезжает слева -->
+<div id="article-panel"></div>
+
+
+<!-- подключение скриптов панели статей -->
+<script src="assets/js/articles-list-rus.js"></script>
+<script src="assets/js/render-panel.js"></script>
+<script src="assets/js/panel-init.js"></script>
+
+<header>
+  <!-- Главная навигация сайта -->
+  <nav aria-label="Main navigation" style="max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+    <a href="/CyberSecurityAndSocialEngineering/index-rus.html" rel="prev" style="font-weight:700;color:#0366d6;text-decoration:none;font-size:1rem;">
+      ← Вернуться на главную
+    </a>
+    <div style="color:#444;font-size:0.95rem;">
+      CyberSecurity &amp; Social Engineering — главная страница
+    </div>
+    
+    <!-- Кнопка поиска, прижатая вправо -->
+    <pagefind-modal-trigger compact style="margin-left:auto;"></pagefind-modal-trigger>
+  </nav>
+  
+  <!-- Языковая навигация -->
+  <nav aria-label="Language alternation" style="max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px;">
+    <a href="/CyberSecurityAndSocialEngineering/kali-linux-crashes.html" hreflang="en" rel="alternate" style="font-weight:700;color:#0366d6;text-decoration:none;font-size:1rem;">
+      ← English version
+    </a>
+  </nav>
+</header>
+
+<main data-pagefind-body>
+	
+<article>
+
+<!-- TODO: что нужно сделать по статье «Аварии на Kali Linux: диагностика и восстановление» -->
+<div class="historical-fact">
+  <p><strong>Что нужно от автора:</strong></p>
+  <ul>
+    <li><strong>Заменить <code>og:image</code></strong> — сейчас стоит заглушка <code>kali-linux-crashes-og.png</code>. Положите реальную картинку в <code>pictures/</code> и обновите путь (или оставьте заглушку, если картинки пока нет).</li>
+    <li><strong>Заполнить <code>&lt;article&gt;</code></strong> — вместо <code>&lt;p&gt;Текст статьи&lt;/p&gt;</code> вставить реальный текст (главы, подглавы, TL;DR).</li>
+    <li><strong>Заполнить блок перекрёстных ссылок</strong> — вместо <code>&lt;li&gt;Ссылки на связанные страницы&lt;/li&gt;</code> вставить реальные ссылки (например, на «Технические задачи», «Хроники хардеринга системы» и т.д.).</li>
+    <li><strong>Создать английскую версию</strong> (<code>kali-linux-crashes.html</code>) — по тому же образцу, с <code>lang="en"</code>, <code>hreflang</code> и переводами.</li>
+  </ul>
+</div>
+<!-- /TODO -->
+
+<!-- Начало блока перекрестных ссылок для статьи "Аварии на Kali Linux: диагностика и восстановление" -->
+<hr>
+<aside aria-label="Связанные материалы">
+<p>Связанные страницы:</p>
+
+<ul>
+
+<li>Ссылки на связанные страницы</li>
+
+</ul>
+</aside>
+<!-- Конец блока -->
+
+</article>
+
+  <footer>
+    <!-- Смысловой манифест и дисклеймер безопасности -->
+    <section aria-label="О целях контента и безопасности">
+      <p style="margin-bottom: 1rem;">Материалы сайта посвящены анализу проблем кибернетической, социальной и психологической безопасности, противодействию тоталитарным режимам, деструктивным сектам и псевдонаучным культам, а также противодействию механизмам индивидуальных манипуляций. Отдельное внимание уделяется вопросам психологии, философии и устойчивого развития личности, способной осознанно и эффективно противостоять данным угрозам.</p>
+      <p style="margin-bottom: 1rem;">Контент распространяется свободно и предназначен исключительно для обучения, защитных исследований и осмысленного практического использования. Автор придерживается принципов научной добросовестности и критического мышления.</p>
+    </section>
+
+    <!-- Метаданные и лицензия CC0 -->
+    <p>Автор: <strong>blackcat568</strong>. Дата составления: <time datetime="2026-05-01">01.05.2026</time>.</p>
+    <p>Лицензия: <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener external" target="_blank">CC0 1.0 Universal (Public Domain)</a></p>
+  </footer>
+
+
+</main>
+
+
+<!-- Модальное окно поиска. Связывается с кнопкой автоматически, если у обоих не указан атрибут instance -->
+<pagefind-config bundle-path="/CyberSecurityAndSocialEngineering/pagefind/"></pagefind-config>
+<pagefind-modal></pagefind-modal>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Kali Linux Crashes: Diagnostics and Recovery</title>
+  
+  <link rel="icon" type="image/png" href="favicon.png">
+  
+  <!-- JSON-LD structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "name": "Kali Linux Crashes: Diagnostics and Recovery",
+    "url": "https://blackcat568.github.io/CyberSecurityAndSocialEngineering/kali-linux-crashes.html",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "isAccessibleForFree": true,
+    "description": "Analysis of incidents on Kali Linux: diagnosing boot failures, restoring GRUB, rescuing data, analyzing logs, and methods for preventing recurring crashes.",
+    "datePublished": "2026-12-07",
+    "dateModified": "<!-- DATE_START -->2026-12-07<!-- DATE_END -->",
+    "author": {
+      "@type": "Person",
+      "name": "blackcat568",
+      "url": "https://github.com/blackcat568"
+    }
+  }
+  </script>
+
+  <!-- Meta tags for: Kali Linux Crashes: Diagnostics and Recovery -->
+  <meta name="description" content="Analysis of incidents on Kali Linux: diagnosing boot failures, restoring GRUB, rescuing data, analyzing logs, and methods for preventing recurring crashes.">
+  <meta name="keywords" content="Kali Linux, Kali Linux crashes, Kali Linux recovery, boot failure, GRUB recovery, data rescue, Linux diagnostics, log analysis, chroot, Live USB, system administration">
+  <meta name="author" content="blackcat568">
+  <meta name="license" content="CC0 1.0 Universal (Public Domain Dedication)">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta property="og:title" content="Kali Linux Crashes: Diagnostics and Recovery - CyberSecurity & Social Engineering">
+  <meta property="og:description" content="Analysis of incidents on Kali Linux: diagnosing boot failures, restoring GRUB, rescuing data, analyzing logs, and methods for preventing recurring crashes.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/kali-linux-crashes-og.png">
+  <meta property="og:url" content="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/kali-linux-crashes.html">
+  
+  <!-- ✅ CANONICAL LINK (placed here) -->
+  <link rel="canonical" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/kali-linux-crashes.html">
+  
+  <!-- ✅ Hreflang (link between language versions) -->
+  <link rel="alternate" hreflang="en" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/kali-linux-crashes.html">
+  <link rel="alternate" hreflang="ru" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/kali-linux-crashes-rus.html">
+  <link rel="alternate" hreflang="x-default" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/kali-linux-crashes.html">
+  
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+  <!-- BEGIN CODE HIGHLIGHTING LIBRARIES CONNECTION -->
+
+    <!-- 1. Link the CSS theme (dark theme) -->
+    <link rel="stylesheet" href="assets/css/atom-one-dark.min.css">
+
+    <!-- 2. Link the Highlight.js library itself -->
+    <script src="assets/js/highlight.min.js" defer></script>
+    
+    <!-- 3. Language registration and initialization -->
+    <script src="assets/js/highlight-init.js" defer></script>
+    
+  <!-- END CODE HIGHLIGHTING LIBRARIES CONNECTION -->
+  
+
+<!-- main page styles connection -->
+<link rel="stylesheet" href="assets/css/style-main.css">
+
+<!-- drop-down panel styles insertion -->
+<link rel="stylesheet" href="assets/css/panel.css">
+
+  <!-- table of contents styles -->
+  <link rel="stylesheet" href="assets/css/table-of-contents.css">
+
+
+<!-- Line 1: Linking styles for Pagefind components (button, modal window, input field) -->
+<link href="/CyberSecurityAndSocialEngineering/pagefind/pagefind-component-ui.css" rel="stylesheet">
+
+<!-- Line 2: Linking the script that "brings to life" the Pagefind components -->
+<script src="/CyberSecurityAndSocialEngineering/pagefind/pagefind-component-ui.js" type="module"></script>
+</head>
+
+<body>
+	
+<!-- Button on the left, does not overlap content -->
+<button id="panel-toggle">📚 Articles</button>
+
+<!-- Panel slides out from the left -->
+<div id="article-panel"></div>
+
+
+<!-- article panel scripts connection -->
+<script src="assets/js/articles-list.js"></script>
+<script src="assets/js/render-panel.js"></script>
+<script src="assets/js/panel-init.js"></script>
+
+<header>
+  <!-- Site main navigation -->
+  <nav aria-label="Main navigation" style="max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+    <a href="/CyberSecurityAndSocialEngineering/index.html" rel="prev" style="font-weight:700;color:#0366d6;text-decoration:none;font-size:1rem;">
+      ← Back to main page
+    </a>
+    <div style="color:#444;font-size:0.95rem;">
+      CyberSecurity &amp; Social Engineering — main page
+    </div>
+    
+    <!-- Search button, aligned right -->
+    <pagefind-modal-trigger compact style="margin-left:auto;"></pagefind-modal-trigger>
+  </nav>
+  
+  <!-- Language navigation -->
+  <nav aria-label="Language alternation" style="max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px;">
+    <a href="/CyberSecurityAndSocialEngineering/kali-linux-crashes-rus.html" hreflang="ru" rel="alternate" style="font-weight:700;color:#0366d6;text-decoration:none;font-size:1rem;">
+      ← Русская версия
+    </a>
+  </nav>
+</header>
+
+<main data-pagefind-body>
+	
+<article>
+
+<!-- TODO: что нужно сделать по статье «Аварии на Kali Linux: диагностика и восстановление» -->
+<div class="historical-fact">
+  <p><strong>Что нужно от автора:</strong></p>
+  <ul>
+    <li><strong>Заменить <code>og:image</code></strong> — сейчас стоит заглушка <code>kali-linux-crashes-og.png</code>. Положите реальную картинку в <code>pictures/</code> и обновите путь (или оставьте заглушку, если картинки пока нет).</li>
+    <li><strong>Заполнить <code>&lt;article&gt;</code></strong> — вместо <code>&lt;p&gt;Текст статьи&lt;/p&gt;</code> вставить реальный текст (главы, подглавы, TL;DR).</li>
+    <li><strong>Заполнить блок перекрёстных ссылок</strong> — вместо <code>&lt;li&gt;Ссылки на связанные страницы&lt;/li&gt;</code> вставить реальные ссылки (например, на «Технические задачи», «Хроники хардеринга системы» и т.д.).</li>
+    <li><strong>Создать английскую версию</strong> (<code>kali-linux-crashes.html</code>) — по тому же образцу, с <code>lang="en"</code>, <code>hreflang</code> и переводами.</li>
+  </ul>
+</div>
+<!-- /TODO -->
+
+<!-- Start of cross-reference block for "Kali Linux Crashes: Diagnostics and Recovery" -->
+<hr>
+<aside aria-label="Related materials">
+<p>Related pages:</p>
+
+<ul>
+
+<li>links to related pages</li>
+
+</ul>
+</aside>
+<!-- End of block -->
+
+</article>
+
+  <footer>
+    <!-- Intent and safety manifesto -->
+    <section aria-label="Content purpose and safety disclaimer">
+      <p style="margin-bottom: 1rem;">The materials on this website are dedicated to the analysis of cyber, social, and psychological security issues, countering totalitarian regimes, destructive sects, and pseudoscientific cults, as well as resisting individual manipulation mechanisms. Special attention is given to psychology, philosophy, and the sustainable development of individuals capable of consciously and effectively confronting these threats.</p>
+      <p style="margin-bottom: 1rem;">The content is distributed freely and is intended exclusively for educational, defensive research, and conscious practical application. The author adheres to the principles of scientific integrity and critical thinking.</p>
+    </section>
+
+    <!-- Metadata and CC0 license -->
+    <p>Author: <strong>blackcat568</strong>. Date of creation: <time datetime="2026-05-01">01.05.2026</time>.</p>
+    <p>License: <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener external" target="_blank">CC0 1.0 Universal (Public Domain)</a></p>
+  </footer>
+
+
+</main>
+
+
+<!-- Модальное окно поиска. Связывается с кнопкой автоматически, если у обоих не указан атрибут instance -->
+<pagefind-config bundle-path="/CyberSecurityAndSocialEngineering/pagefind/"></pagefind-config>
+<pagefind-modal></pagefind-modal>
+</body>
+</html>

@@ -7,8 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Создаём кнопку
     const btn = document.createElement('button');
     btn.className = 'copy-code-btn';
-    btn.textContent = 'Копировать';
-    btn.setAttribute('aria-label', 'Копировать код в буфер обмена');
+    btn.textContent = 'Copy';
+    btn.setAttribute('aria-label', 'Copy code to clipboard');
     btn.type = 'button';
 
     // Обработчик клика
@@ -24,12 +24,12 @@ document.addEventListener('DOMContentLoaded', () => {
         // Копируем в буфер обмена
         await navigator.clipboard.writeText(text);
 
-        // Меняем текст кнопки на «Скопировано!» на 2 секунды
-        btn.textContent = 'Скопировано!';
+        // Меняем текст кнопки на «Copied!» на 2 секунды
+        btn.textContent = 'Copied!';
         btn.classList.add('copied');
 
         setTimeout(() => {
-          btn.textContent = 'Копировать';
+          btn.textContent = 'Copy';
           btn.classList.remove('copied');
         }, 2000);
       } catch (err) {
@@ -42,15 +42,15 @@ document.addEventListener('DOMContentLoaded', () => {
         textarea.select();
         try {
           document.execCommand('copy');
-          btn.textContent = 'Скопировано!';
+          btn.textContent = 'Copied!';
           btn.classList.add('copied');
           setTimeout(() => {
-            btn.textContent = 'Копировать';
+            btn.textContent = 'Copy';
             btn.classList.remove('copied');
           }, 2000);
         } catch (e) {
-          btn.textContent = 'Ошибка';
-          setTimeout(() => { btn.textContent = 'Копировать'; }, 2000);
+          btn.textContent = 'Error';
+          setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
         }
         document.body.removeChild(textarea);
       }

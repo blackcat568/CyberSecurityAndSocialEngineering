@@ -67,7 +67,8 @@ const articlesGroups = [
   {
     group: "Прочие статьи",
     articles: [
-      { title: "Технические задачи", url: "technical-tasks-rus.html" }
+      { title: "Технические задачи", url: "technical-tasks-rus.html" },
+      { title: "Аварии на Kali Linux: диагностика и восстановление", url: "kali-linux-crashes-rus.html" }
     ]
   }
 ];

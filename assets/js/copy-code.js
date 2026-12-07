@@ -1,7 +1,7 @@
 // assets/js/copy-code.js
 document.addEventListener('DOMContentLoaded', () => {
-  // Находим все блоки кода (можно добавить и .historical-fact, если ещё не переименовали)
-  const blocks = document.querySelectorAll('.code-block');
+  // Находим все блоки кода по CSS-классам: .code-block (новые) и .historical-fact (старые, обратная совместимость)
+  const blocks = document.querySelectorAll('.code-block, .historical-fact');
 
   blocks.forEach((block) => {
     // Создаём кнопку

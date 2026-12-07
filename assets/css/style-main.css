@@ -309,6 +309,39 @@
         max-width: 100%;
     }
 
+    /* Кнопка копирования кода */
+    .code-block {
+        position: relative;  /* чтобы кнопка позиционировалась относительно блока */
+    }
+
+    .code-block .copy-code-btn {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        padding: 0.3rem 0.6rem;
+        font-size: 0.75rem;
+        font-family: inherit;
+        background: #3a3a3a;
+        color: #d4d4d4;
+        border: 1px solid #555;
+        border-radius: 4px;
+        cursor: pointer;
+        opacity: 0.7;
+        transition: opacity 0.2s ease, background 0.2s ease;
+        z-index: 10;
+    }
+
+    .code-block .copy-code-btn:hover {
+        opacity: 1;
+        background: #4a4a4a;
+    }
+
+    .code-block .copy-code-btn.copied {
+        background: #2d6a2d;
+        border-color: #3a8a3a;
+        color: #e0ffe0;
+    }
+
     /* ============================================================
        МОБИЛЬНАЯ АДАПТАЦИЯ
        ============================================================ */

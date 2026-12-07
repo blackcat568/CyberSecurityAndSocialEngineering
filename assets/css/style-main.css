@@ -310,10 +310,12 @@
     }
 
     /* Кнопка копирования кода */
+    .historical-fact,
     .code-block {
         position: relative;  /* чтобы кнопка позиционировалась относительно блока */
     }
-
+    
+    .historical-fact .copy-code-btn,
     .code-block .copy-code-btn {
         position: absolute;
         top: 0.5rem;
@@ -330,12 +332,14 @@
         transition: opacity 0.2s ease, background 0.2s ease;
         z-index: 10;
     }
-
+    
+    .historical-fact .copy-code-btn:hover,
     .code-block .copy-code-btn:hover {
         opacity: 1;
         background: #4a4a4a;
     }
 
+    .historical-fact .copy-code-btn.copied,
     .code-block .copy-code-btn.copied {
         background: #2d6a2d;
         border-color: #3a8a3a;

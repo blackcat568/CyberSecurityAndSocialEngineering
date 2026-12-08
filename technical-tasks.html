@@ -17,7 +17,7 @@
     "isAccessibleForFree": true,
     "description": "Practical cases on configuring software and hardware: analyses of complex configuration tasks, non-standard situations, and solutions that fall outside the scope of the site's overview materials.",
     "datePublished": "2026-11-16",
-    "dateModified": "<!-- DATE_START -->2026-12-07<!-- DATE_END -->",
+    "dateModified": "<!-- DATE_START -->2026-12-08<!-- DATE_END -->",
     "author": {
       "@type": "Person",
       "name": "blackcat568",
@@ -164,6 +164,22 @@
         </li>
         <li>
             <a href="#section2">2. Upgrade of a system unit built on the BIOSTAR N68S3B motherboard</a>
+        </li>
+        <li>
+            <a href="#section3">3. GitHub and GitHub Pages life hacks</a>
+            <ul>
+                <li><a href="#section3-1">3.1. Problems with page indexing in Google Search Console due to irrational page architecture</a></li>
+                <li><a href="#section3-2">3.2. Using aliases and an offline HTML and CSS validator</a></li>
+                <li><a href="#section3-3">3.3. Using insertion scripts</a></li>
+                <li><a href="#section3-4">3.4. Rational structure of article text</a></li>
+                <li><a href="#section3-5">3.5. Inserting the current date into the dateModified field using local automation</a></li>
+                <li><a href="#section3-6">3.6. Connecting the local Pagefind search engine</a></li>
+                <li><a href="#section3-7">3.7. Automatic IndexNow notification about article publication and changes made to them</a></li>
+                <li><a href="#section3-8">3.8. Highlighting nftables and other languages not included in highlight.js</a></li>
+            </ul>
+        </li>
+        <li>
+            <a href="#section4">4. Speeding up the system with nftables settings</a>
         </li>
     </ul>
 </nav>
@@ -3041,6 +3057,92 @@ table inet filter { # Opening the ruleset
 
 </section> <!-- /End of chapter 3 -->
 
+
+<hr class="divider--major">
+
+<hr>
+
+<!-- CHAPTER 4 (H2) -->
+<section id="nftables-performance" aria-label="4. Speeding up the system with nftables settings">
+<h2 id="section4">4. Speeding up the system with nftables settings</h2>
+
+<p>Strange as it may seem, the nftables firewall (or any other firewall with similar functions) can serve not only as a means of protection, but also as a means of software acceleration of the system.</p>
+
+<p>The author, having once made another round of changes to nftables, suddenly discovered that the system began to run faster — by his subjective estimate, roughly 2–2.5 times faster.</p>
+
+<p>Naturally, the author was surprised by such an effect and discussed what had happened with AI, trying to find out what this was connected with.</p>
+
+<p>Everything turned out to be quite simple.</p>
+
+<p>The author applied a rule limiting incoming connections:</p>
+
+<div class="code-block">
+<pre><code class="language-nftables">
+# == 🔒 Protection against aggressive incoming traffic (anti-DDoS) ==
+# We do NOT allow traffic, we only destroy on the fly what exceeds the limit.
+# If the rate exceeds 100 per second, the packet is logged and dropped right here.
+# If the rate is normal — the packet goes further down, where a reliable default DROP will meet it.
+ip saddr 0.0.0.0/0 ct state new limit rate over 100/second burst 200 packets log prefix "🔥 BAN: too many conn " flags all drop
+</code></pre>
+</div>
+
+<p>This rule was applied together with <code>policy drop</code> and became the cause of this effect.</p>
+
+<p>Here is a more complete fragment of the input chain:</p>
+
+<div class="code-block">
+<pre><code class="language-nftables">
+ # ============================================
+  # START OF INPUT CHAIN
+  # ============================================
+  
+  # = Main chain policy =
+  chain input {
+    type filter hook input priority 0;
+    policy drop;
+
+    # = Set of general rules =
+    # 🌀 Allow loopback interface (internal processes)
+    iif "lo" accept
+
+    # == 🔁 Allow established and related connections ==
+    ct state established,related accept
+    
+    # == 🔒 Proper protection against aggressive incoming traffic (anti-DDoS) ==
+    # We do NOT allow traffic, we only destroy on the fly what exceeds the limit.
+    # If the rate exceeds 100 per second, the packet is logged and dropped right here.
+    # If the rate is normal — the packet goes further down, where a reliable default DROP will meet it.
+    ip saddr 0.0.0.0/0 ct state new limit rate over 100/second burst 200 packets log prefix "🔥 BAN: too many conn " flags all drop
+</code></pre>
+</div>
+
+<p>This fragment causes a huge amount of spam coming into the system to be cut off at the <strong>netfilter</strong> level and not reach user-space processes, which would otherwise be forced to react to it in some way — even by applying the default <code>drop</code>. The fact is that even applying the default <code>drop</code> in response to a stream of junk requests is also a load on the system, which must, in response to 10,000 or 100,000 requests per second, recognize them as junk and reply <code>drop</code> to each one.</p>
+
+<p>If necessary, the limit can be adjusted, for example:</p>
+
+<div class="code-block">
+<pre><code class="language-nftables">
+ip saddr 0.0.0.0/0 ct state new limit rate over 150/second burst 300 packets log prefix "🔥 BAN: too many conn " flags all drop
+</code></pre>
+</div>
+
+<p>This will still be many times less than processing spam at a rate of 10,000 requests per second or more.</p>
+
+<p><strong>A simple everyday example.</strong> Imagine you need to prepare a scientific report. You are sitting at a desk by a window, and below the window your friends are persistently inviting you to a party, constantly shouting: "Friend, come out, at the party there's plenty of good whiskey and beautiful girls waiting for you."</p>
+
+<p>Of course, you can ignore them, but doing the report under their endless shouting will still be quite difficult.</p>
+
+<p>And so you buy a triple-glazed window that muffles these shouts and install it in place of the old wooden frame.</p>
+
+<p>After that, the shouters will either be completely inaudible or muffled so much that they will not cause any particular discomfort to the formation of your report.</p>
+
+<p><strong>Conclusion:</strong> fine-tuning nftables (or another firewall) can serve not only as a means of protection, but also as a means of speeding up the system. This is a positive side effect of a reasonable approach to system security settings.</p>
+
+<p style="text-align: center; margin-top: 2rem;">
+  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+</p>
+
+</section> <!-- /End of chapter 4 -->
 
 <hr class="divider--major">
 

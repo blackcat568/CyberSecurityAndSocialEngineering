@@ -182,7 +182,7 @@
             <a href="#section4">4. Speeding up the system with nftables settings</a>
         </li>
         <li>
-            <a href="#section5">5. </a>
+            <a href="#section5">5. Setting up YubiKey for Kali Linux login and sudo</a>
         </li>
     </ul>
 </nav>
@@ -3148,6 +3148,284 @@ ip saddr 0.0.0.0/0 ct state new limit rate over 150/second burst 300 packets log
 </section> <!-- /End of chapter 4 -->
 
 <hr class="divider--major">
+
+<!-- CHAPTER 5 (H2) -->
+<section id="yubikey-kali" aria-label="5. Setting up YubiKey for Kali Linux login and sudo">
+<h2 id="section5">5. Setting up YubiKey for Kali Linux login and sudo</h2>
+
+<p><strong>Working with various Linux distributions (Ubuntu, Mageia, Debian, Kali Linux), the author has always used sufficiently long and complex passwords for logging into the system — at least 16 characters, with letters of different cases, digits, and special symbols. Typing such passwords at login was cumbersome, so it was decided to purchase a hardware access key — a YubiKey. The author emphasizes that he is not advertising a specific commercial brand, but simply uses a widespread brand as an example for educational purposes.</strong></p>
+
+<figure style="margin: 1.5rem 0; text-align: center;">
+  <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/Yubi-Key-5C-photo.jpg"
+       alt="YubiKey 5C NFC hardware security key with firmware 5.4.3"
+       width="500"
+       loading="lazy"
+       data-zoom
+       style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+  <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+    <strong>YubiKey 5C NFC</strong> — a hardware security key with firmware <strong>5.4.3</strong> (August 2026). Supports FIDO2/WebAuthn, U2F, Challenge-Response, PIV, and OpenPGP.
+  </figcaption>
+</figure>
+
+<p>Moreover, a password is something that can be spied on, guessed, intercepted, or obtained through social engineering. A YubiKey hardware key (FIDO2/U2F) is something you must <strong>physically have</strong> with you and <strong>touch</strong> at the moment of authentication. This chapter describes how to set up Kali Linux login and <code>sudo</code> execution via YubiKey while keeping the password as a fallback method — so that losing or breaking the key does not lock you out of the system.</p>
+
+<p><strong>Task:</strong> set up passwordless login to the graphical shell (LightDM) and authentication for <code>sudo</code> via YubiKey, <strong>without disabling the password</strong> as a fallback method.</p>
+
+<p><strong>Initial conditions:</strong> Kali Linux, user in the <code>sudo</code> group, YubiKey with FIDO2/U2F support. The scheme used is "<strong>either password or key</strong>": if the key is present, a touch is enough; if not, the usual password entry applies.</p>
+
+<hr>
+
+<p><strong><i><u>A. Installing the components</u></i></strong></p>
+
+<p>Install the U2F/FIDO2 PAM module and the key configuration generation utility:</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+sudo apt install libpam-u2f pamu2fcfg
+</code></pre>
+</div>
+
+<ul>
+<li><code>libpam-u2f</code> — the <code>pam_u2f.so</code> PAM module, which allows using a U2F/FIDO2 key for authentication;</li>
+<li><code>pamu2fcfg</code> — a utility for generating the key configuration (binding the key to the user).</li>
+</ul>
+
+<p>As of 09.12.2026, the author has installed:</p>
+
+<div class="code-block">
+<pre><code class="language-plaintext">
+libpam-u2f is already the newest version (1.4.0-3+b2).
+pamu2fcfg is already the newest version (1.4.0-3+b2).
+</code></pre>
+</div>
+
+<p>Check that the module is installed:</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+ls -l /usr/lib/x86_64-linux-gnu/security/pam_u2f.so
+</code></pre>
+</div>
+
+<p>Output:</p>
+
+<div class="code-block">
+<pre><code class="language-plaintext">
+-rw-r--r-- 1 root root 59232 Apr 29  2026 /usr/lib/x86_64-linux-gnu/security/pam_u2f.so
+</code></pre>
+</div>
+
+<figure style="margin: 1.5rem 0; text-align: center;">
+  <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/Yubi-Key-Manager-Home.png"
+       alt="YubiKey Manager home page with information about the connected YubiKey 5C"
+       width="500"
+       loading="lazy"
+       data-zoom
+       style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+  <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+    <strong>YubiKey Manager</strong> — the home page of the utility for configuring the hardware key. The screenshot shows information about the connected <strong>YubiKey 5C</strong> key with firmware <strong>5.4.3</strong>: serial number and firmware version.
+  </figcaption>
+</figure>
+
+<hr>
+
+<p><strong><i><u>B. Registering and placing the key</u></i></strong></p>
+
+<p>Register the key for the current user and save the configuration:</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+pamu2fcfg -u $USER > ~/.config/Yubico/u2f_keys
+</code></pre>
+</div>
+
+<p>Then move the file to the system directory so that it is available to the PAM module:</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+sudo mkdir -p /etc/Yubico
+sudo cp ~/.config/Yubico/u2f_keys /etc/Yubico/u2f_keys
+sudo chmod 644 /etc/Yubico/u2f_keys
+</code></pre>
+</div>
+
+<p>When <code>pamu2fcfg</code> is executed, the system will ask you to <strong>touch the key</strong> — that is the registration. The <code>u2f_keys</code> file contains the binding of the key to the user; permissions <code>644</code> allow the PAM module to read it but not modify it.</p>
+
+<p>Check the permissions on the file:</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+ls -l /etc/Yubico/u2f_keys
+</code></pre>
+</div>
+
+<p>Output:</p>
+
+<div class="code-block">
+<pre><code class="language-plaintext">
+-rw-r--r-- 1 root root 399 Oct 22 01:45 /etc/Yubico/u2f_keys
+</code></pre>
+</div>
+
+<p>Contents of the <code>/etc/Yubico/u2f_keys</code> file (anonymized example):</p>
+
+<div class="code-block">
+<pre><code class="language-plaintext">
+user:Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk1Ll2Mm3Nn4Oo5Pp6Qq7Rr8Ss9Tt0Uu1Vv2Ww3Xx4Yy5Zz6==,Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk1Ll2Mm3Nn4Oo5Pp6Qq7Rr8Ss9Tt0Uu1Vv2Ww3Xx4Yy5Zz6==,es256,+presence
+user2:Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk1Ll2Mm3Nn4Oo5Pp6Qq7Rr8Ss9Tt0Uu1Vv2Ww3Xx4Yy5Zz6Aa1==,Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk1Ll2Mm3Nn4Oo5Pp6Qq7Rr8Ss9Tt0Uu1Vv2Ww3Xx4Yy5Zz6Aa1Bb2==,es256,+presence
+</code></pre>
+</div>
+
+<hr>
+
+<p><strong><i><u>C. Configuring login to the graphical shell (LightDM)</u></i></strong></p>
+
+<p>Edit the <code>/etc/pam.d/lightdm</code> file and add the following line to the <code>auth</code> section:</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+auth sufficient pam_u2f.so authfile=/etc/Yubico/u2f_keys cue origin=pam://kali appid=pam://kali
+</code></pre>
+</div>
+
+<ul>
+<li><code>sufficient</code> — if the key works, authentication is <strong>successful</strong> (no password requested); if the key is unavailable, control passes to the next module (<code>pam_unix.so</code>), and a password is requested. This is the "either key or password" scheme;</li>
+<li><code>authfile=/etc/Yubico/u2f_keys</code> — path to the file with the key binding;</li>
+<li><code>cue</code> — a prompt (e.g., "touch the key");</li>
+<li><code>origin=pam://kali</code> and <code>appid=pam://kali</code> — application identifiers for PAM (must match what was used when registering the key).</li>
+</ul>
+
+<p>The <code>/etc/pam.d/lightdm</code> file after editing (fragment, the <code>pam_u2f.so</code> line highlighted in context):</p>
+
+<div class="code-block">
+<pre><code class="language-plaintext">
+#%PAM-1.0
+
+# Block login if they are globally disabled
+auth      requisite pam_nologin.so
+
+# YubiKey authentication (sufficient: if key is touched, login succeeds; otherwise falls back to common-auth)
+auth sufficient pam_u2f.so authfile=/etc/Yubico/u2f_keys cue origin=pam://kali appid=pam://kali
+
+# Load environment from /etc/environment and ~/.pam_environment
+session      required pam_env.so readenv=1
+session      required pam_env.so readenv=1 envfile=/etc/default/locale
+
+@include common-auth
+-auth  optional pam_gnome_keyring.so
+
+@include common-account
+
+# SELinux needs to be the first session rule. This ensures that any
+# lingering context has been cleared. Without out this it is possible
+# that a module could execute code in the wrong domain.
+# When the module is present, "required" would be sufficient (When SELinux
+# is disabled, this returns success.)
+session  [success=ok ignore=ignore module_unknown=ignore default=bad] pam_selinux.so close
+
+session  required        pam_limits.so
+session  required        pam_loginuid.so
+@include common-session
+
+# SELinux needs to intervene at login time to ensure that the process
+# starts in the proper default security context. Only sessions which are
+# intended to run in the user's context should be run after this.
+session [success=ok ignore=ignore module_unknown=ignore default=bad] pam_selinux.so open
+# When the module is present, "required" would be sufficient (When SELinux
+# is disabled, this returns success.)
+
+-session optional        pam_gnome_keyring.so auto_start
+
+@include common-password
+</code></pre>
+</div>
+
+<p>The line <code>auth sufficient pam_u2f.so …</code> is added <strong>before</strong> <code>@include common-auth</code> — so that if the key is present, authentication succeeds (without a password prompt), and if it is absent, control passes to <code>common-auth</code> (password).</p>
+
+<p><strong>Result:</strong> at login, a YubiKey touch is requested; if it is absent, a fallback to password entry occurs.</p>
+
+<figure style="margin: 1.5rem 0; text-align: center;">
+  <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/lightdm-login-yubikey.png"
+       alt="LightDM login screen with a password prompt and an alternative method — a YubiKey hardware key touch"
+       width="500"
+       loading="lazy"
+       data-zoom
+       style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+  <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+    <strong>LightDM login screen</strong> — a password prompt and an alternative method: a YubiKey hardware key touch.
+  </figcaption>
+</figure>
+
+<hr>
+
+<p><strong><i><u>D. Configuring authentication for sudo</u></i></strong></p>
+
+<p>Edit the <code>/etc/pam.d/sudo</code> file and add the following line to the <code>auth</code> section <strong>before</strong> <code>@include common-auth</code>:</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+auth       sufficient  pam_u2f.so cue origin=pam://kali appid=pam://kali
+</code></pre>
+</div>
+
+<ul>
+<li><code>sufficient</code> — if the key works, <code>sudo</code> runs <strong>without a password</strong>; if the key is unavailable, control passes to <code>common-auth</code> (password);</li>
+<li><code>cue</code> — a "touch the key" prompt;</li>
+<li><code>origin</code> / <code>appid</code> — the same as for LightDM (must match the registration).</li>
+</ul>
+
+<p><strong>Result:</strong> <code>sudo</code> commands request a YubiKey touch, with session caching (a repeated touch is not required during the <code>sudo</code> session).</p>
+
+<hr>
+
+<p><strong><i><u>E. A quick alias for switching to root</u></i></strong></p>
+
+<p>For convenience, you can add an alias to <code>~/.bashrc</code>:</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+alias root='sudo whoami && sudo -i'
+</code></pre>
+</div>
+
+<ul>
+<li><code>sudo whoami</code> — triggers authentication via YubiKey (touch);</li>
+<li><code>sudo -i</code> — opens a root shell (re-authentication is not required if the <code>sudo</code> session is still active).</li>
+</ul>
+
+<p><strong>Result:</strong> with the short command <code>root</code>, the system requests a key touch and switches the user to the root shell.</p>
+
+<hr>
+
+<p><strong><i><u>F. Verification and important notes</u></i></strong></p>
+
+<p><strong>Verification:</strong></p>
+
+<ul>
+<li><strong>LightDM login</strong> — if the key is present, a touch is enough; if not, a password is requested.</li>
+<li><strong><code>sudo</code></strong> — if the key is present, a touch is enough; if not, a password is requested.</li>
+<li><strong>Without the key</strong> — the system is <strong>not locked</strong>; the password works as a fallback method.</li>
+</ul>
+
+<p><strong>Important notes:</strong></p>
+
+<ul>
+<li><strong>A fallback password is mandatory.</strong> The "either key or password" scheme (<code>sufficient</code>) guarantees that losing or breaking the key will <strong>not lock</strong> you out. If you configure "key only" (<code>required</code>), losing the key will leave you without access.</li>
+<li><strong>The <code>u2f_keys</code> file</strong> contains the binding of the key to the user. You can <strong>back it up</strong> (e.g., save an anonymized copy), but do <strong>not publish</strong> it publicly — these are sensitive data.</li>
+<li><strong>A second key.</strong> For reliability, you can register a <strong>second YubiKey</strong> (backup) and add it to <code>u2f_keys</code> — then losing one key will not leave you without access.</li>
+<li><strong><code>origin</code> / <code>appid</code></strong> must <strong>match</strong> between key registration and the PAM configuration. If they differ, the key will not work.</li>
+</ul>
+
+<p><strong>Conclusion:</strong> YubiKey together with <code>pam_u2f</code> provides passwordless login and <code>sudo</code> by touch, while the password remains a fallback method. This increases security (the key cannot be guessed or spied on) and preserves accessibility (losing the key does not lock the system).</p>
+
+<p style="text-align: center; margin-top: 2rem;">
+  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+</p>
+
+</section> <!-- /End of chapter 5 -->
+
+<hr class="divider--major">
+
 
 <!-- Start of cross-reference block for "Technical tasks" -->
 <hr>

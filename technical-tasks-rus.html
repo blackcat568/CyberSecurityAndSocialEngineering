@@ -181,7 +181,7 @@
             <a href="#section4">4. Ускорение работы системы при помощи настроек nftables</a>
         </li>
         <li>
-            <a href="#section5">5. </a>
+            <a href="#section5">5. Настройка YubiKey для входа в Kali Linux и sudo</a>
         </li>
     </ul>
 </nav>
@@ -3148,6 +3148,283 @@ ip saddr 0.0.0.0/0 ct state new limit rate over 150/second burst 300 packets log
 </p>
 
 </section> <!-- /Конец главы 4 -->
+
+<hr class="divider--major">
+
+<!-- ГЛАВА 5 (H2) -->
+<section id="yubikey-kali" aria-label="5. Настройка YubiKey для входа в Kali Linux и sudo">
+<h2 id="section5">5. Настройка YubiKey для входа в Kali Linux и sudo</h2>
+
+<p><strong>Работая с различными дистрибутивами Linux (Ubuntu, Mageia, Debian, Kali Linux), автор всегда применял для входа в систему достаточно длинные и сложные пароли — минимум 16 знаков, с буквами разных регистров, цифрами и спецсимволами. Набирать такие пароли при входе в систему было затруднительно, поэтому было решено приобрести аппаратный ключ доступа — YubiKey. Автор подчёркивает, что не занимается рекламой конкретного коммерческого бренда, а просто использует распространённый бренд как пример для образовательных целей.</strong></p>
+
+<figure style="margin: 1.5rem 0; text-align: center;">
+  <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/Yubi-Key-5C-photo.jpg"
+       alt="Аппаратный ключ безопасности YubiKey 5C NFC с прошивкой 5.4.3"
+       width="500"
+       loading="lazy"
+       data-zoom
+       style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+  <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+    <strong>YubiKey 5C NFC</strong> — аппаратный ключ безопасности с прошивкой <strong>5.4.3</strong> (август 2026). Поддерживает FIDO2/WebAuthn, U2F, Challenge-Response, PIV и OpenPGP.
+  </figcaption>
+</figure>
+
+<p>Кроме того, пароль — это то, что можно подсмотреть, подобрать, перехватить или выманить социальной инженерией. Аппаратный ключ YubiKey (FIDO2/U2F) — это то, что нужно <strong>физически иметь</strong> при себе и <strong>коснуться</strong> в момент аутентификации. В этой главе описано, как настроить вход в Kali Linux и выполнение <code>sudo</code> через YubiKey, сохранив при этом пароль как резервный метод — чтобы потеря или поломка ключа не заблокировала доступ к системе.</p>
+
+<p><strong>Задача:</strong> настроить безпарольный вход в графическую оболочку (LightDM) и аутентификацию для <code>sudo</code> через YubiKey, <strong>не отключая пароль</strong> как резервный способ.</p>
+
+<p><strong>Исходные условия:</strong> Kali Linux, пользователь в группе <code>sudo</code>, YubiKey с поддержкой FIDO2/U2F. Используется схема «<strong>либо пароль, либо ключ</strong>»: при наличии ключа достаточно касания, при его отсутствии — обычный ввод пароля.</p>
+
+<hr>
+
+<p><strong><i><u>A. Установка компонентов</u></i></strong></p>
+
+<p>Устанавливаем PAM-модуль U2F/FIDO2 и утилиту генерации конфигурации ключа:</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+sudo apt install libpam-u2f pamu2fcfg
+</code></pre>
+</div>
+
+<ul>
+<li><code>libpam-u2f</code> — PAM-модуль <code>pam_u2f.so</code>, который позволяет использовать U2F/FIDO2-ключ для аутентификации;</li>
+<li><code>pamu2fcfg</code> — утилита для генерации конфигурации ключа (привязки ключа к пользователю).</li>
+</ul>
+
+<p>На момент 09.12.2026 у автора установлены:</p>
+
+<div class="code-block">
+<pre><code class="language-plaintext">
+libpam-u2f is already the newest version (1.4.0-3+b2).
+pamu2fcfg is already the newest version (1.4.0-3+b2).
+</code></pre>
+</div>
+
+<p>Проверяем, что модуль установлен:</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+ls -l /usr/lib/x86_64-linux-gnu/security/pam_u2f.so
+</code></pre>
+</div>
+
+<p>Вывод:</p>
+
+<div class="code-block">
+<pre><code class="language-plaintext">
+-rw-r--r-- 1 root root 59232 Apr 29  2026 /usr/lib/x86_64-linux-gnu/security/pam_u2f.so
+</code></pre>
+</div>
+
+<figure style="margin: 1.5rem 0; text-align: center;">
+  <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/Yubi-Key-Manager-Home.png"
+       alt="Домашняя страница YubiKey Manager с информацией о подключённом ключе YubiKey 5C"
+       width="500"
+       loading="lazy"
+       data-zoom
+       style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+  <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+    <strong>YubiKey Manager</strong> — домашняя страница утилиты для настройки аппаратного ключа. На скриншоте отображена информация о подключённом ключе <strong>YubiKey 5C</strong> с прошивкой <strong>5.4.3</strong>: серийный номер и версия прошивки.
+  </figcaption>
+</figure>
+
+<hr>
+
+<p><strong><i><u>B. Регистрация и размещение ключа</u></i></strong></p>
+
+<p>Регистрируем ключ для текущего пользователя и сохраняем конфигурацию:</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+pamu2fcfg -u $USER > ~/.config/Yubico/u2f_keys
+</code></pre>
+</div>
+
+<p>Затем переносим файл в системный каталог, чтобы он был доступен PAM-модулю:</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+sudo mkdir -p /etc/Yubico
+sudo cp ~/.config/Yubico/u2f_keys /etc/Yubico/u2f_keys
+sudo chmod 644 /etc/Yubico/u2f_keys
+</code></pre>
+</div>
+
+<p>В момент выполнения <code>pamu2fcfg</code> система попросит <strong>коснуться ключа</strong> — это и есть регистрация. Файл <code>u2f_keys</code> содержит привязку ключа к пользователю; права <code>644</code> позволяют PAM-модулю прочитать его, но не изменить.</p>
+
+<p>Проверяем права на файл:</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+ls -l /etc/Yubico/u2f_keys
+</code></pre>
+</div>
+
+<p>Вывод:</p>
+
+<div class="code-block">
+<pre><code class="language-plaintext">
+-rw-r--r-- 1 root root 399 Oct 22 01:45 /etc/Yubico/u2f_keys
+</code></pre>
+</div>
+
+<p>Содержимое файла <code>/etc/Yubico/u2f_keys</code> (анонимизированный пример):</p>
+
+<div class="code-block">
+<pre><code class="language-plaintext">
+user:Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk1Ll2Mm3Nn4Oo5Pp6Qq7Rr8Ss9Tt0Uu1Vv2Ww3Xx4Yy5Zz6==,Aa1Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk1Ll2Mm3Nn4Oo5Pp6Qq7Rr8Ss9Tt0Uu1Vv2Ww3Xx4Yy5Zz6==,es256,+presence
+user2:Bb2Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk1Ll2Mm3Nn4Oo5Pp6Qq7Rr8Ss9Tt0Uu1Vv2Ww3Xx4Yy5Zz6Aa1==,Cc3Dd4Ee5Ff6Gg7Hh8Ii9Jj0Kk1Ll2Mm3Nn4Oo5Pp6Qq7Rr8Ss9Tt0Uu1Vv2Ww3Xx4Yy5Zz6Aa1Bb2==,es256,+presence
+</code></pre>
+</div>
+
+<hr>
+
+<p><strong><i><u>C. Настройка входа в графическую оболочку (LightDM)</u></i></strong></p>
+
+<p>Редактируем файл <code>/etc/pam.d/lightdm</code> и добавляем в секцию <code>auth</code> строку:</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+auth sufficient pam_u2f.so authfile=/etc/Yubico/u2f_keys cue origin=pam://kali appid=pam://kali
+</code></pre>
+</div>
+
+<ul>
+<li><code>sufficient</code> — если ключ сработал, аутентификация <strong>успешна</strong> (пароль не запрашивается); если ключ недоступен — управление переходит к следующему модулю (<code>pam_unix.so</code>), и запрашивается пароль. Это и есть схема «либо ключ, либо пароль»;</li>
+<li><code>authfile=/etc/Yubico/u2f_keys</code> — путь к файлу с привязкой ключа;</li>
+<li><code>cue</code> — подсказка (например, «коснитесь ключа»);</li>
+<li><code>origin=pam://kali</code> и <code>appid=pam://kali</code> — идентификаторы приложения для PAM (должны совпадать с тем, что было при регистрации ключа).</li>
+</ul>
+
+<p>Файл <code>/etc/pam.d/lightdm</code> после правки (фрагмент, строка <code>pam_u2f.so</code> выделена контекстом):</p>
+
+<div class="code-block">
+<pre><code class="language-plaintext">
+#%PAM-1.0
+
+# Block login if they are globally disabled
+auth      requisite pam_nologin.so
+
+# YubiKey authentication (sufficient: if key is touched, login succeeds; otherwise falls back to common-auth)
+auth sufficient pam_u2f.so authfile=/etc/Yubico/u2f_keys cue origin=pam://kali appid=pam://kali
+
+# Load environment from /etc/environment and ~/.pam_environment
+session      required pam_env.so readenv=1
+session      required pam_env.so readenv=1 envfile=/etc/default/locale
+
+@include common-auth
+-auth  optional pam_gnome_keyring.so
+
+@include common-account
+
+# SELinux needs to be the first session rule. This ensures that any
+# lingering context has been cleared. Without out this it is possible
+# that a module could execute code in the wrong domain.
+# When the module is present, "required" would be sufficient (When SELinux
+# is disabled, this returns success.)
+session  [success=ok ignore=ignore module_unknown=ignore default=bad] pam_selinux.so close
+
+session  required        pam_limits.so
+session  required        pam_loginuid.so
+@include common-session
+
+# SELinux needs to intervene at login time to ensure that the process
+# starts in the proper default security context. Only sessions which are
+# intended to run in the user's context should be run after this.
+session [success=ok ignore=ignore module_unknown=ignore default=bad] pam_selinux.so open
+# When the module is present, "required" would be sufficient (When SELinux
+# is disabled, this returns success.)
+
+-session optional        pam_gnome_keyring.so auto_start
+
+@include common-password
+</code></pre>
+</div>
+
+<p>Строка <code>auth sufficient pam_u2f.so …</code> добавлена <strong>перед</strong> <code>@include common-auth</code> — чтобы при наличии ключа аутентификация завершалась успешно (без запроса пароля), а при его отсутствии управление переходило к <code>common-auth</code> (пароль).</p>
+
+<p><strong>Результат:</strong> при входе в систему запрашивается касание YubiKey; при его отсутствии происходит fallback на ввод пароля.</p>
+
+<figure style="margin: 1.5rem 0; text-align: center;">
+  <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/lightdm-login-yubikey.png"
+       alt="Экран входа в LightDM с запросом пароля и альтернативным способом — касанием аппаратного ключа YubiKey"
+       width="500"
+       loading="lazy"
+       data-zoom
+       style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+  <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+    <strong>Экран входа в LightDM</strong> — запрос пароля и альтернативный способ: касание аппаратного ключа YubiKey.
+  </figcaption>
+</figure>
+
+<hr>
+
+<p><strong><i><u>D. Настройка аутентификации для sudo</u></i></strong></p>
+
+<p>Редактируем файл <code>/etc/pam.d/sudo</code> и добавляем в секцию <code>auth</code> строку <strong>перед</strong> <code>@include common-auth</code>:</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+auth       sufficient  pam_u2f.so cue origin=pam://kali appid=pam://kali
+</code></pre>
+</div>
+
+<ul>
+<li><code>sufficient</code> — если ключ сработал, <code>sudo</code> выполняется <strong>без пароля</strong>; если ключ недоступен — управление переходит к <code>common-auth</code> (пароль);</li>
+<li><code>cue</code> — подсказка «коснитесь ключа»;</li>
+<li><code>origin</code> / <code>appid</code> — те же, что для LightDM (должны совпадать с регистрацией).</li>
+</ul>
+
+<p><strong>Результат:</strong> команды <code>sudo</code> запрашивают касание YubiKey, с кэшированием сессии (повторно касание не требуется в течение сессии <code>sudo</code>).</p>
+
+<hr>
+
+<p><strong><i><u>E. Быстрый алиас для перехода в root</u></i></strong></p>
+
+<p>Для удобства можно добавить алиас в <code>~/.bashrc</code>:</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+alias root='sudo whoami && sudo -i'
+</code></pre>
+</div>
+
+<ul>
+<li><code>sudo whoami</code> — триггерит аутентификацию через YubiKey (касание);</li>
+<li><code>sudo -i</code> — открывает root-оболочку (повторная аутентификация не требуется, если сессия <code>sudo</code> ещё активна).</li>
+</ul>
+
+<p><strong>Результат:</strong> по короткой команде <code>root</code> система запрашивает касание ключа и переводит пользователя в оболочку root.</p>
+
+<hr>
+
+<p><strong><i><u>F. Проверка и важные замечания</u></i></strong></p>
+
+<p><strong>Проверка:</strong></p>
+
+<ul>
+<li><strong>Вход в LightDM</strong> — при наличии ключа достаточно касания; при отсутствии — запрашивается пароль.</li>
+<li><strong><code>sudo</code></strong> — при наличии ключа достаточно касания; при отсутствии — запрашивается пароль.</li>
+<li><strong>Без ключа</strong> — система <strong>не блокируется</strong>, пароль работает как резервный метод.</li>
+</ul>
+
+<p><strong>Важные замечания:</strong></p>
+
+<ul>
+<li><strong>Резервный пароль обязателен.</strong> Схема «либо ключ, либо пароль» (<code>sufficient</code>) гарантирует, что потеря или поломка ключа <strong>не заблокирует</strong> доступ. Если настроить «только ключ» (<code>required</code>), при потере ключа вы останетесь без доступа.</li>
+<li><strong>Файл <code>u2f_keys</code></strong> содержит привязку ключа к пользователю. Его можно <strong>зарезервировать</strong> (например, сохранить анонимизированную копию), но <strong>не публиковать</strong> в открытом доступе — это чувствительные данные.</li>
+<li><strong>Второй ключ.</strong> Для надёжности можно зарегистрировать <strong>второй YubiKey</strong> (резервный) и добавить его в <code>u2f_keys</code> — тогда потеря одного ключа не оставит вас без доступа.</li>
+<li><strong><code>origin</code> / <code>appid</code></strong> должны <strong>совпадать</strong> при регистрации ключа и в PAM-конфигурации. Если они разные — ключ не сработает.</li>
+</ul>
+
+<p><strong>Вывод:</strong> YubiKey в связке с <code>pam_u2f</code> даёт безпарольный вход и <code>sudo</code> по касанию, при этом пароль остаётся резервным методом. Это повышает безопасность (ключ нельзя подобрать или подсмотреть) и сохраняет доступность (потеря ключа не блокирует систему).</p>
+
+<p style="text-align: center; margin-top: 2rem;">
+  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+</p>
+
+</section> <!-- /Конец главы 5 -->
 
 <hr class="divider--major">
 

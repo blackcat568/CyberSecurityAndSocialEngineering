@@ -17,7 +17,7 @@
     "isAccessibleForFree": true,
     "description": "Базовое практическое руководство по цифровой, поведенческой и информационной гигиене для пользователей персональных компьютеров. Рассматривает основы кибербезопасности, защиту от социальной инженерии, охрану психического здоровья в сети, этичное использование ИИ, пропаганду свободного ПО, харденинг мобильных устройств и противодействие психологическим манипуляциям. Подробное руководство для осознанного и безопасного использования ПК и интернета. Лицензия CC0 - свободно для использования и распространения.",
     "datePublished": "2026-05-01",
-    "dateModified": "<!-- DATE_START -->2026-12-07<!-- DATE_END -->",
+    "dateModified": "<!-- DATE_START -->2026-12-10<!-- DATE_END -->",
     "author": {
       "@type": "Person",
       "name": "blackcat568",
@@ -194,6 +194,7 @@
                 <li><a href="#section6-8">6.8. Использование валидаторов</a></li>
                 <li><a href="#section6-9">6.9. Беспроводной локальный обмен данными (LocalSend)</a></li>
                 <li><a href="#section6-10">6.10. Технический паспорт системы: недооценённый инструмент пользователя</a></li>
+                <li><a href="#section6-11">6.11. </a></li>
             </ul>
         </li>
 
@@ -2840,6 +2841,110 @@ ________________________________________________________________
 
 <a href="#section0" style="text-decoration: none;"> ↑ К содержанию </a> | 
 <a href="#section6" style="text-decoration: none;"> ↑ К началу главы </a>
+
+<hr>
+
+<!-- ГЛАВА 6.11 (H3) -->
+<section id="account-access-protection" aria-label="6.11. Базовые принципы защиты доступа к интернет-аккаунтам">
+<h3 id="section6-11">6.11. Базовые принципы защиты доступа к интернет-аккаунтам</h3>
+
+<p>Доступ к интернет-аккаунтам — это то, что злоумышленник атакует в первую очередь: через него можно получить почту, облако, банк, соцсети и всё остальное. В этой главе — базовые принципы защиты: менеджер паролей и двухфакторная аутентификация.</p>
+
+<!-- ПОДГЛАВА 6.11.1 (H4) -->
+<section id="password-managers" aria-label="6.11.1. Менеджеры паролей">
+<h4 id="section6-11-1">6.11.1. Менеджеры паролей</h4>
+
+<p>(Содержание подглавы будет создано позже)</p>
+
+<a href="#section0" style="text-decoration: none;"> ↑ К содержанию </a> | 
+<a href="#section6" style="text-decoration: none;"> ↑ К началу главы </a>
+
+</section> <!-- /Конец подглавы 6.11.1 -->
+
+<hr>
+
+<!-- ПОДГЛАВА 6.11.2 (H4) -->
+<section id="two-factor-authentication" aria-label="6.11.2. Двухфакторная аутентификация">
+<h4 id="section6-11-2">6.11.2. Двухфакторная аутентификация</h4>
+
+<p>О важности двухфакторной аутентификации уже вкратце упоминалось в подглаве <a href="#behavioral-hygiene-email">«Поведенческая гигиена и лайфхаки при работе с электронной почтой»</a>; теперь рассмотрим эту тему подробнее.</p>
+
+<p>Автор, подвергавшийся в течение многих лет разного типа хакерским атакам со взломом аккаунтов с чувствительной информацией, настоятельно рекомендует помимо упомянутого в предыдущей подглаве менеджера паролей также защитить аккаунты двухфакторной аутентификацией.</p>
+
+<p>Сам автор использует и рекомендует следующую схему: аккаунты защищены <strong>двумя независимыми системами</strong> двухфакторной аутентификации:</p>
+
+<ul>
+<li><strong>приложение на мобильном (Android) устройстве</strong>, генерирующее одноразовые шестизначные TOTP-коды (в примере автора — Proton Authenticator, <em>не путать с менеджером паролей Proton Pass</em>);</li>
+<li><strong>аппаратный токен</strong> с установленным на него восьмизначным PIN-кодом (в примере автора — YubiKey 5.4.3).</li>
+</ul>
+
+<div class="figure-row">
+  <figure style="text-align: center;">
+    <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/Proton-Authenticator-TOTP-codes-rus.png"
+         alt="Список TOTP-кодов в приложении Proton Authenticator"
+         width="300"
+         loading="lazy"
+         data-zoom
+         style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+    <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+      <strong>Proton Authenticator</strong> — список TOTP-кодов для разных аккаунтов.
+    </figcaption>
+  </figure>
+
+  <figure style="text-align: center;">
+    <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/Yubi-Key-5C-photo.jpg"
+         alt="Аппаратный ключ безопасности YubiKey 5C NFC с прошивкой 5.4.3"
+         width="300"
+         loading="lazy"
+         data-zoom
+         style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+    <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+      <strong>YubiKey 5C NFC</strong> — аппаратный ключ безопасности с прошивкой <strong>5.4.3</strong> (август 2026). Поддерживает FIDO2/WebAuthn, U2F, Challenge-Response, PIV и OpenPGP.
+    </figcaption>
+  </figure>
+</div>
+
+<p>При этом Proton Authenticator установлен как на смартфоне, так и на планшете автора, и на обоих устройствах приложение синхронизировано с Proton-аккаунтом автора. То есть при поломке или потере одного из устройств сохраняется второе.</p>
+
+<div class="figure-row">
+  <figure style="text-align: center;">
+    <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/Proton-Authenticator-Smartphone-rus.png"
+         alt="Синхронизация Proton Authenticator на смартфоне с аккаунтом автора"
+         width="300"
+         loading="lazy"
+         data-zoom
+         style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+    <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+      Синхронизация Proton Authenticator на <strong>смартфоне</strong> с аккаунтом автора.
+    </figcaption>
+  </figure>
+
+  <figure style="text-align: center;">
+    <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/Proton-Authenticator-Tablet-rus.png"
+         alt="Синхронизация Proton Authenticator на планшете с аккаунтом автора"
+         width="300"
+         loading="lazy"
+         data-zoom
+         style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+    <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+      Синхронизация Proton Authenticator на <strong>планшете</strong> с аккаунтом автора.
+    </figcaption>
+  </figure>
+</div>
+
+<p>Но даже если будут потеряны или сломаны оба устройства — в критически важные аккаунты, <strong>где был зарегистрирован аппаратный токен</strong>, можно будет войти с помощью YubiKey.</p>
+
+<p>То есть система резервирования двухфакторной аутентификации такова, что для потери второго фактора автору необходимо лишиться сразу всех трёх устройств — смартфона, планшета и аппаратного токена, — что крайне маловероятно.</p>
+
+<p>На самом деле схема сложнее: автор также хранит <strong>ключи настройки TOTP (setup keys, они же shared secrets)</strong> — длинные буквенно-цифровые коды, которые можно ввести в аутентификатор вручную, — в поле <strong>«Authenticator key»</strong> записи в менеджере паролей Bitwarden, как уже сказано в предыдущей подглаве.</p>
+
+<a href="#section0" style="text-decoration: none;"> ↑ К содержанию </a> | 
+<a href="#section6" style="text-decoration: none;"> ↑ К началу главы </a>
+
+</section> <!-- /Конец подглавы 6.11.2 -->
+
+</section> <!-- /Конец главы 6.11 -->
+
 	  
   </section> <!-- /Конец основной главы H3 -->
   

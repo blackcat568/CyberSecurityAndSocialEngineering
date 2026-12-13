@@ -176,7 +176,7 @@
         font-style: italic;
     }
     
-        /* ===== Historical note (старая газета) ===== */
+    /* ===== Historical note (старая газета) ===== */
     .historical-note {
         margin: 1.5rem 0 1.5rem -0.5rem;      /* сдвиг чуть влево */
         padding: 1.2rem 1.4rem;
@@ -191,9 +191,9 @@
             );                                 /* лёгкая «текстура» бумаги */
         border-left: 4px solid #8b6f47;        /* коричневая полоса слева */
         border-radius: 0 4px 4px 0;
-        font-family: "Georgia", "Times New Roman", "PT Serif", serif; /* старый шрифт */
-        font-style: italic;
-        font-size: 0.95rem;
+        font-family: "PT Serif", "Georgia", "Times New Roman", serif; /* газетная антиква */
+        font-style: normal;                    /* без курсива */
+        font-size: 1.05rem;                    /* крупнее */
         line-height: 1.55;
         color: #4a3b2a;                        /* тёмно-коричневый текст */
         box-shadow: 0 1px 3px rgba(90, 60, 20, 0.12);

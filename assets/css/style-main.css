@@ -175,6 +175,49 @@
         margin-top: 0.5rem;
         font-style: italic;
     }
+    
+        /* ===== Historical note (старая газета) ===== */
+    .historical-note {
+        margin: 1.5rem 0 1.5rem -0.5rem;      /* сдвиг чуть влево */
+        padding: 1.2rem 1.4rem;
+        background: #f7f1e3;                   /* желтоватая «старая бумага» */
+        background-image:
+            repeating-linear-gradient(
+                0deg,
+                rgba(120, 90, 40, 0.03) 0px,
+                rgba(120, 90, 40, 0.03) 1px,
+                transparent 1px,
+                transparent 3px
+            );                                 /* лёгкая «текстура» бумаги */
+        border-left: 4px solid #8b6f47;        /* коричневая полоса слева */
+        border-radius: 0 4px 4px 0;
+        font-family: "Georgia", "Times New Roman", "PT Serif", serif; /* старый шрифт */
+        font-style: italic;
+        font-size: 0.95rem;
+        line-height: 1.55;
+        color: #4a3b2a;                        /* тёмно-коричневый текст */
+        box-shadow: 0 1px 3px rgba(90, 60, 20, 0.12);
+        position: relative;
+        overflow: visible;                     /* без прокрутки */
+    }
+
+    .historical-note p {
+        margin: 0;
+    }
+
+    /* Небольшой «загнутый угол» — для эффекта старой бумаги (опционально) */
+    .historical-note::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 18px;
+        height: 18px;
+        background: linear-gradient(135deg, transparent 50%, #e8dcc0 50%);
+        border-radius: 0 0 4px 0;
+        pointer-events: none;
+    }
+    /* ===== END Historical note ===== */
 
     /* === Semantic content blocks === */
     .historical-fact,

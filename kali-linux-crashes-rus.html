@@ -17,7 +17,7 @@
     "isAccessibleForFree": true,
     "description": "Разбор инцидентов на Kali Linux: диагностика сбоев загрузки, восстановление GRUB, спасение данных, анализ логов и методы предотвращения повторных аварий.",
     "datePublished": "2026-12-07",
-    "dateModified": "<!-- DATE_START -->2026-12-08<!-- DATE_END -->",
+    "dateModified": "<!-- DATE_START -->2026-12-13<!-- DATE_END -->",
     "author": {
       "@type": "Person",
       "name": "blackcat568",
@@ -119,17 +119,169 @@
 	
 <article>
 
-<!-- TODO: что нужно сделать по статье «Аварии на Kali Linux: диагностика и восстановление» -->
-<div class="historical-fact">
-  <p><strong>Что нужно от автора:</strong></p>
-  <ul>
-    <li><strong>Заменить <code>og:image</code></strong> — сейчас стоит заглушка <code>kali-linux-crashes-og.png</code>. Положите реальную картинку в <code>pictures/</code> и обновите путь (или оставьте заглушку, если картинки пока нет).</li>
-    <li><strong>Заполнить <code>&lt;article&gt;</code></strong> — вместо <code>&lt;p&gt;Текст статьи&lt;/p&gt;</code> вставить реальный текст (главы, подглавы, TL;DR).</li>
-    <li><strong>Заполнить блок перекрёстных ссылок</strong> — вместо <code>&lt;li&gt;Ссылки на связанные страницы&lt;/li&gt;</code> вставить реальные ссылки (например, на «Технические задачи», «Хроники хардеринга системы» и т.д.).</li>
-    <li><strong>Заполнить английскую версию</strong> (<code>kali-linux-crashes.html</code>) — по тому же образцу, с <code>lang="en"</code>, <code>hreflang</code> и переводами.</li>
-  </ul>
+<h1>Аварии на Kali Linux: диагностика и восстановление</h1>
+
+<!-- ИНТЕРАКТИВНОЕ ОГЛАВЛЕНИЕ (начало) -->
+<nav id="table-of-contents" aria-labelledby="section0">
+    <h2 id="section0">Содержание</h2>
+    <ul>
+        <li><a href="#section1">1. Восстановление загрузки Kali Linux (18–19.10.2026)</a></li>
+    </ul>
+</nav>
+<!-- ИНТЕРАКТИВНОЕ ОГЛАВЛЕНИЕ (конец) -->
+
+<hr>
+
+<!-- ГЛАВА 1 (H2) -->
+<section id="kali-boot-recovery" aria-label="1. Восстановление загрузки Kali Linux (18–19.10.2026)">
+<h2 id="section1">1. Восстановление загрузки Kali Linux (18–19.10.2026)</h2>
+
+<p>Эта глава — разбор конкретного инцидента: после правок параметров ядра система перестала загружаться в обычном режиме, работала только консоль, а LightDM находился в состоянии <code>disabled / Active: failed</code>. Ниже — диагностика, изменения и команды, которые вернули графический вход.</p>
+
+<hr>
+
+<p><strong><i><u>A. Проблема</u></i></strong></p>
+
+<p>После правок параметров ядра система перестала загружаться в обычном режиме. Работала только консоль. LightDM находился в статусе <code>disabled / Active: failed</code>. Графика не стартовала. YubiKey на экране входа не подхватывался.</p>
+
+<hr>
+
+<p><strong><i><u>B. Диагностика</u></i></strong></p>
+
+<p>Первым делом — проверка состояния LightDM и его журнала:</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+systemctl status lightdm
+journalctl -u lightdm -b --no-pager -n 50
+</code></pre>
 </div>
-<!-- /TODO -->
+
+<p>Вывод показал: <code>lightdm disabled</code>, <code>Active: failed</code>. То есть служба не была включена в автозагрузку и падала при попытке запуска.</p>
+
+<hr>
+
+<p><strong><i><u>C. Изменённые файлы</u></i></strong></p>
+
+<p><strong>C-1. Отладочная запись в <code>/etc/grub.d/40_custom</code></strong> — специально созданная для отладки запись загрузки. Вот что было добавлено в конец файла (после строки <code>exec tail -n +3 $0</code> и комментария):</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+menuentry "Kali RW Shell (manual)" {
+    linux /boot/vmlinuz-7.1.5+kali-amd64 root=UUID=9cece6bc-916d-4e15-8a34-4d36796d3f71 rw quiet init=/bin/bash
+    initrd /boot/initrd.img-7.1.5+kali-amd64
+}
+</code></pre>
+</div>
+
+<p><strong>Специфика записи:</strong></p>
+
+<ul>
+<li><code>rw</code> — корневая файловая система монтируется <strong>в режиме чтения-записи</strong> (в отличие от штатного <code>ro</code>), что позволяет вносить изменения;</li>
+<li><code>init=/bin/bash</code> — вместо обычной инициализации (systemd) запускается <strong>shell</strong> (<code>/bin/bash</code>) <strong>напрямую</strong>, без графики и служб;</li>
+<li><code>quiet</code> — подавляет большую часть сообщений ядра при загрузке.</li>
+</ul>
+
+<p><strong>Зачем это нужно:</strong> при повреждении системы (сбой LightDM, проблемы с загрузкой ядра, правки конфигов) такая запись даёт <strong>прямой доступ к shell</strong> с правами root и возможностью записи — можно диагностировать и исправлять систему <strong>без</strong> загрузки в обычный режим.</p>
+
+<p>После добавления записи в <code>/etc/grub.d/40_custom</code> была выполнена команда <code>update-grub</code>, которая <strong>включила</strong> эту запись в сгенерированный <code>/boot/grub/grub.cfg</code>.</p>
+
+<p><strong>Варианты загрузки в меню GRUB после правки</strong> (вывод <code>grep -E "^\s*linux\s" /boot/grub/grub.cfg</code>):</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+        linux   /boot/vmlinuz-7.1.5+kali-amd64 root=UUID=9cece6bc-916d-4e15-8a34-4d36796d3f71 ro  quiet splash
+                linux   /boot/vmlinuz-7.1.5+kali-amd64 root=UUID=9cece6bc-916d-4e15-8a34-4d36796d3f71 ro  quiet splash
+                linux   /boot/vmlinuz-7.1.5+kali-amd64 root=UUID=9cece6bc-916d-4e15-8a34-4d36796d3f71 ro single dis_ucode_ldr 
+                linux   /boot/vmlinuz-6.11.2-amd64 root=UUID=9cece6bc-916d-4e15-8a34-4d36796d3f71 ro  quiet splash
+                linux   /boot/vmlinuz-6.11.2-amd64 root=UUID=9cece6bc-916d-4e15-8a34-4d36796d3f71 ro single dis_ucode_ldr 
+    linux /boot/vmlinuz-7.1.5+kali-amd64 root=UUID=9cece6bc-916d-4e15-8a34-4d36796d3f71 rw quiet init=/bin/bash
+</code></pre>
+</div>
+
+<p>Последняя строка — <strong>отладочная запись</strong> из <code>/etc/grub.d/40_custom</code> (<code>rw quiet init=/bin/bash</code>). Остальные строки — штатные записи: обычная загрузка (<code>ro quiet splash</code>), single-режим (<code>ro single dis_ucode_ldr</code>) и варианты для ядра 6.11.2.</p>
+
+<p><strong>После отладки</strong> — отладочную запись <strong>закомментировать</strong> в <code>/etc/grub.d/40_custom</code> (поставить <code>#</code> перед каждой строкой <code>menuentry</code> и её содержимым) и выполнить <code>update-grub</code>, чтобы запись исчезла из меню и не создавала риска случайной загрузки в shell.</p>
+
+<p><strong>C-2. <code>/etc/lightdm/lightdm.conf</code></strong> — добавлена строка:</p>
+
+<div class="code-block">
+<pre><code class="language-ini">
+logind-check-graphical=false
+</code></pre>
+</div>
+
+<p><strong>Причина:</strong> LightDM по умолчанию ждёт подтверждения от <code>systemd-logind</code> о готовности видеодрайвера. На AMD GPU это ожидание приводило к падению LightDM и загрузке только в консоль. Отключение проверки заставило LightDM запускать графику без ожидания.</p>
+
+<p><strong>C-3. <code>/etc/default/grub</code></strong> — изменены параметры:</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+GRUB_TIMEOUT=60
+GRUB_CMDLINE_LINUX_DEFAULT="quiet"
+</code></pre>
+</div>
+
+<p>Убраны проблемные параметры <code>amdgpu.dcdebugmask</code> и <code>single</code>.</p>
+
+<hr>
+
+<p><strong><i><u>D. Выполненные команды</u></i></strong></p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+systemctl enable lightdm
+update-initramfs -u -k all
+update-grub
+reboot -f
+</code></pre>
+</div>
+
+<p><strong>Пояснение:</strong></p>
+
+<ul>
+<li><code>update-initramfs -u -k all</code> — пересборка загрузочных образов для всех ядер, устранила проблемы с загрузкой ядра после повреждений ФС и правок параметров.</li>
+<li><code>update-grub</code> — применила изменения конфига GRUB.</li>
+<li><code>systemctl enable lightdm</code> — включила LightDM в автозагрузку (был <code>disabled</code>).</li>
+</ul>
+
+<hr>
+
+<p><strong><i><u>E. Результат</u></i></strong></p>
+
+<ul>
+<li>Графический сеанс загружается штатно.</li>
+<li>LightDM стартует, экран входа появляется.</li>
+<li>YubiKey подхватывается на экране входа.</li>
+<li>Графических артефактов нет.</li>
+<li>Кратковременный показ консоли при старте — нормальный побочный эффект <code>logind-check-graphical=false</code>, не ошибка.</li>
+</ul>
+
+<hr>
+
+<p><strong><i><u>F. Вывод</u></i></strong></p>
+
+<p>Основная причина незагрузки графики — падение LightDM из-за проверки <code>logind-check-graphical</code> на AMD GPU. Отключение проверки вернуло графический вход. Пересборка <code>initramfs</code> устранила проблемы с загрузкой ядра. Оба изменения оставлены в системе как рабочие.</p>
+
+<hr>
+
+<p>Также <strong>при отказе запуска графической оболочки после сбоя питания</strong> помогло применение команд:</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+update-initramfs -u -k all
+update-grub
+reboot -f
+</code></pre>
+</div>
+
+<p>Но всё же лучше приобрести бесперебойный источник питания (ИБП), компенсирующий кратковременную потерю тока в несколько секунд и при полной потере дающий вам несколько минут на корректное отключение системы.</p>
+
+<p style="text-align: center; margin-top: 2rem;">
+  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+</p>
+
+</section> <!-- /Конец главы 1 -->
 
 <!-- Начало блока перекрестных ссылок для статьи "Аварии на Kali Linux: диагностика и восстановление" -->
 <hr>
@@ -138,7 +290,11 @@
 
 <ul>
 
-<li>Ссылки на связанные страницы</li>
+  <li>
+	  <a href="technical-tasks-rus.html">
+	  Технические задачи
+	  </a> — Практические кейсы по настройке софта и железа.
+  </li>
 
 </ul>
 </aside>

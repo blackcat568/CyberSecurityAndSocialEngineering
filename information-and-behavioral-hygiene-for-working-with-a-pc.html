@@ -17,7 +17,7 @@
     "isAccessibleForFree": true,
     "description": "A foundational practical guide to digital, behavioral, and informational hygiene for personal computer users. Covers cybersecurity basics, social engineering defense, mental health protection online, ethical AI use, free software advocacy, mobile device hardening, and psychological manipulation countermeasures. Detailed manual for conscious and safe PC and internet use. CC0 license - free to use and share.",
     "datePublished": "2026-05-01",
-    "dateModified": "<!-- DATE_START -->2026-12-11<!-- DATE_END -->",
+    "dateModified": "<!-- DATE_START -->2026-12-13<!-- DATE_END -->",
     "author": {
       "@type": "Person",
       "name": "blackcat568",
@@ -195,10 +195,10 @@
                 <li><a href="#section6-8">6.8. Using Validators</a></li>
                 <li><a href="#section6-9">6.9. Wireless Local File Sharing (LocalSend)</a></li>
                 <li><a href="#section6-10">6.10. The Technical Passport of Your System: An Underrated User Tool</a></li>
-                <li><a href="#section6-11">6.11. </a>
+                <li><a href="#section6-11">6.11. Basic principles of protecting access to internet accounts</a>
                     <ul>
-                        <li><a href="#section6-11-1">6.11.1. </a></li>
-                        <li><a href="#section6-11-2">6.11.2. </a></li>
+                        <li><a href="#section6-11-1">6.11.1. Password managers</a></li>
+                        <li><a href="#section6-11-2">6.11.2. Two-factor authentication</a></li>
                     </ul>
                 </li>
             </ul>
@@ -1833,33 +1833,37 @@ Let me know if you need any adjustments to the translation.
 
 <p>And <strong>KeePassXC</strong> and other offline password managers are a reliable way to store and organize access to your accounts. The database is encrypted, access is via a master password, and protection can be enhanced with a key file or a hardware key like YubiKey. Moreover, the risk of data leakage is minimal because the program does not exchange information with a server and works autonomously on your device.</p>
 
-<figure style="margin: 1.5rem 0; text-align: center;">
-  <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/wiki/keepassxc-example.png"
-       alt="Example of KeePassXC interface with a tree structure of groups and entries"
-       width="650"
-       loading="lazy"
-       onclick="this.classList.toggle('zoomed')"
-       style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
-  <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
-    <strong>Example of a KeePassXC database.</strong> The group hierarchy allows you to structurally separate passwords, and for each account you can store the username, password, URL, and notes.
-  </figcaption>
-</figure>
+<div class="figure-row">
+  <figure style="text-align: center;">
+    <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/wiki/keepassxc-example.png"
+         alt="Example of KeePassXC interface with a tree structure of groups and entries"
+         width="350"
+         loading="lazy"
+         data-zoom
+         style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+    <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+      <strong>Example of a KeePassXC database.</strong> The group hierarchy allows you to structurally separate passwords, and for each account you can store the username, password, URL, and notes.
+    </figcaption>
+  </figure>
 
-<figure style="margin: 1.5rem 0; text-align: center;">
-  <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/CherryTree-database-example.png"
-       alt="Example of a CherryTree knowledge base with a hierarchical structure for Debian 13 hardening and administration"
-       width="650"
-       loading="lazy"
-       onclick="this.classList.toggle('zoomed')"
-       style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
-  <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
-    <strong>Example of a CherryTree knowledge base.</strong> The hierarchical structure helps organize documentation for Debian&nbsp;13 configuration, hardening, auditing, and maintenance, providing quick access to commands, configuration files, and reference materials.
-  </figcaption>
-</figure>
+  <figure style="text-align: center;">
+    <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/CherryTree-database-example.png"
+         alt="Example of a CherryTree knowledge base with a hierarchical structure for Debian 13 hardening and administration"
+         width="350"
+         loading="lazy"
+         data-zoom
+         style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+    <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+      <strong>Example of a CherryTree knowledge base.</strong> The hierarchical structure helps organize documentation for Debian&nbsp;13 configuration, hardening, auditing, and maintenance, providing quick access to commands, configuration files, and reference materials.
+    </figcaption>
+  </figure>
+</div>
 
 <p>If you don't need to separate different types of data for privacy and security reasons, it makes sense to create a single database in CherryTree for everything. This will save you time by avoiding unnecessary switching between different database files.</p>
 
 <p>CherryTree provides extensive capabilities for creating databases of any structure and complexity, allowing you to store all your information in one place and quickly find the records you need.</p>
+
+<p>For more details on password managers (using the popular KeePassXC and Bitwarden as examples) — see the chapter <a href="#password-managers">Password managers</a>.</p>
 
 <a href="#section0" style="text-decoration: none;"> ↑ To Table of Contents </a> |
 
@@ -2811,6 +2815,214 @@ Lesson (2026-10-23):
 
 <a href="#section0" style="text-decoration: none;"> ↑ Back to Contents </a> | 
 <a href="#section6" style="text-decoration: none;"> ↑ Back to Chapter Start </a>
+
+<hr>
+
+<!-- CHAPTER 6.11 (H3) -->
+<section id="account-access-protection" aria-label="6.11. Basic principles of protecting access to internet accounts">
+<h3 id="section6-11">6.11. Basic principles of protecting access to internet accounts</h3>
+
+<p>Access to internet accounts is what an attacker targets first: through it one can obtain email, cloud storage, banking, social media, and everything else. This chapter covers the basic principles of protection: the password manager and two-factor authentication.</p>
+
+<!-- SUBSECTION 6.11.1 (H4) -->
+<section id="password-managers" aria-label="6.11.1. Password managers">
+<h4 id="section6-11-1">6.11.1. Password managers</h4>
+
+<p>To say that a password manager is a useful program that absolutely must be used would be too banal. A great deal has already been said about this.</p>
+
+<p>So the author will put it somewhat differently: a password manager is the <strong>first line of defense</strong> for your accounts against unauthorized access of any form. Often even this is enough to thwart an attacker's plans to cause you substantial harm.</p>
+
+<p>The author himself has been in a state of information war with a criminal community actively using hacking methods for many years. In 2020, attackers breached access to an important account of the author's, where the attacker changed the settings so as not to leave obvious traces while at the same time demonstrating his power to the author.</p>
+
+<p>The problem was that, for ease of password entry (the author used manual password entry from a paper medium), a simple short password was used. If a complex password had been used, which moreover:</p>
+
+<ul>
+<li>would have been entered automatically (or at least by copying to the clipboard with its subsequent clearing after 15–30 seconds);</li>
+<li>would have been visually hidden in case the attacker gained access to the desktop,</li>
+</ul>
+
+<p>then the problem could have been avoided.</p>
+
+<p>A password manager can store passwords of virtually any complexity and length, and entering them, as stated above, presents no difficulty.</p>
+
+<p>Of course, after these events the author took measures and ultimately began using two password managers: KeePassXC and a duplicate database in Bitwarden (in case access to one of the databases is lost). Now complex passwords of random characters are generated by the password manager application itself and contain at least 16 characters, some — 20 or more.</p>
+
+<p>If compromise of any password is suspected, the password can be quickly changed by saving the new version in the password manager: a clone of the needed entry is created, changes are made in the clone, and after confirming the old password (required to change the old password to the new one), saving all data in the clone, and verifying that the new password works — the original is moved to the trash, and the clone is assigned the status of the original.</p>
+
+<p>Also, each database contains the master passwords of both databases: both KeePassXC and Bitwarden hold both passwords to the databases themselves (the master passwords of the duplicate database and the original are different), which allows, if necessary, opening one database by obtaining the password from the other. Both master passwords are additionally recorded on a separate protected medium.</p>
+
+<p><em>(The author does not advocate duplicating the password manager database in another service — he merely demonstrates this as an optional variant.)</em></p>
+
+<p>Each variant has its advantages.</p>
+
+<p><strong>KeePassXC</strong> — a local (offline) password manager. It integrates with the browser via an extension when the corresponding add-on is installed and configured. It supports a tree-like folder structure, tags, attachments, and many other useful functions. Everything is free. But you must take care of regular backups of the database file yourself.</p>
+
+<div class="figure-row">
+  <figure style="text-align: center;">
+    <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/KeePassXC-full-vers-locked.png"
+         alt="KeePassXC, desktop version for Linux: vault locked, master password and hardware token requested"
+         width="300"
+         loading="lazy"
+         data-zoom
+         style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+    <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+      <strong>KeePassXC, desktop version (Linux).</strong><br>
+      Vault locked: a master password and hardware token are required for access.
+    </figcaption>
+  </figure>
+
+  <figure style="text-align: center;">
+    <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/KeePassXC-full-vers-unlocked.png"
+         alt="KeePassXC, desktop version for Linux: vault unlocked with password and hardware token, list of groups with entries shown"
+         width="300"
+         loading="lazy"
+         data-zoom
+         style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+    <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+      <strong>KeePassXC, desktop version (Linux).</strong><br>
+      Vault unlocked with password and hardware token: access to saved entries is open.
+    </figcaption>
+  </figure>
+</div>
+
+<p><strong>Bitwarden</strong> — an online password manager. It integrates with the browser via a corresponding extension. It also supports a tree-like folder structure. It is convenient in that, in addition to the basic functionality of the password vault, access can be configured through the browser add-on, where the add-on itself supports a PIN-code login option. Bitwarden also by default supports a special field for storing TOTP setup keys (setup keys, a.k.a. shared secrets) — long Base32 strings that can be entered manually into a two-factor authentication authenticator application to restore its settings; in the premium version Bitwarden also generates TOTP codes (see the next chapter <a href="#two-factor-authentication">6.11.2. Two-factor authentication</a>). Bitwarden offers a limited version for free that does not support nested files and some other options. Although for an ordinary user the limited version may be quite sufficient.</p>
+
+<div class="figure-row">
+  <figure style="text-align: center;">
+    <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/brows-vers-bitwarden-locked.png"
+         alt="Bitwarden browser extension: vault locked, PIN code or master password requested"
+         width="300"
+         loading="lazy"
+         data-zoom
+         style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+    <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+      <strong>Bitwarden, browser extension.</strong><br>
+      Vault locked: a PIN code or master password is required for access.
+    </figcaption>
+  </figure>
+
+  <figure style="text-align: center;">
+    <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/brows-vers-bitwarden-unlocked.png"
+         alt="Bitwarden browser extension: vault unlocked with PIN code, list of folders with entries shown"
+         width="300"
+         loading="lazy"
+         data-zoom
+         style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+    <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+      <strong>Bitwarden, browser extension.</strong><br>
+      Vault unlocked with PIN code: access to saved entries is open.
+    </figcaption>
+  </figure>
+</div>
+
+<p>For details on the trials through which the author arrived at the password manager — see the article <a href="inertness-of-thinking.html">"Inertness of Thinking in System Administration and Cybersecurity"</a>.</p>
+
+<a href="#section0" style="text-decoration: none;"> ↑ Back to contents </a> | 
+<a href="#section6" style="text-decoration: none;"> ↑ Back to chapter start </a>
+
+</section> <!-- /End of subsection 6.11.1 -->
+
+<hr>
+
+<!-- SUBSECTION 6.11.2 (H4) -->
+<section id="two-factor-authentication" aria-label="6.11.2. Two-factor authentication">
+<h4 id="section6-11-2">6.11.2. Two-factor authentication</h4>
+
+<p>The importance of two-factor authentication was already briefly mentioned in the subsection <a href="#behavioral-hygiene-email">"Behavioral Hygiene and Lifehacks for Working with Email"</a>; now we will examine this topic in more detail.</p>
+
+<p>The author, who has for many years been subjected to various types of hacking attacks involving the compromise of accounts with sensitive information, strongly recommends, in addition to the password manager mentioned in the previous subsection, also protecting accounts with two-factor authentication.</p>
+
+<p>The author himself uses and recommends the following scheme: accounts are protected by <strong>two independent systems</strong> of two-factor authentication:</p>
+
+<ul>
+<li><strong>an application on a mobile (Android) device</strong> that generates one-time six-digit TOTP codes (in the author's example — Proton Authenticator, <em>not to be confused with the Proton Pass password manager</em>);</li>
+<li><strong>a hardware token</strong> with an eight-digit PIN code set on it (in the author's example — YubiKey 5.4.3).</li>
+</ul>
+
+<div class="figure-row">
+  <figure style="text-align: center;">
+    <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/Proton-Authenticator-TOTP-codes-rus.png"
+         alt="List of TOTP codes in the Proton Authenticator application"
+         width="200"
+         loading="lazy"
+         data-zoom
+         style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+    <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+      <strong>Proton Authenticator</strong> — a list of TOTP codes for different accounts.
+    </figcaption>
+  </figure>
+
+  <figure style="text-align: center;">
+    <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/Yubi-Key-5C-photo.jpg"
+         alt="YubiKey 5C NFC hardware security key with firmware 5.4.3"
+         width="300"
+         loading="lazy"
+         data-zoom
+         style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+    <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+      <strong>YubiKey 5C NFC</strong> — a hardware security key with firmware <strong>5.4.3</strong> (August 2026). Supports FIDO2/WebAuthn, U2F, Challenge-Response, PIV, and OpenPGP.
+    </figcaption>
+  </figure>
+</div>
+
+<p>At the same time, Proton Authenticator is installed both on the author's smartphone and on his tablet, and on both devices the application is synchronized with the author's Proton account. That is, if one of the devices is broken or lost, the second one remains.</p>
+
+<div class="figure-row">
+  <figure style="text-align: center;">
+    <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/Proton-Authenticator-Smartphone-rus.png"
+         alt="Synchronization of Proton Authenticator on the smartphone with the author's account"
+         width="200"
+         loading="lazy"
+         data-zoom
+         style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+    <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+      Synchronization of Proton Authenticator on the <strong>smartphone</strong> with the author's account.
+    </figcaption>
+  </figure>
+
+  <figure style="text-align: center;">
+    <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/Proton-Authenticator-Tablet-rus.png"
+         alt="Synchronization of Proton Authenticator on the tablet with the author's account"
+         width="200"
+         loading="lazy"
+         data-zoom
+         style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+    <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+      Synchronization of Proton Authenticator on the <strong>tablet</strong> with the author's account.
+    </figcaption>
+  </figure>
+</div>
+
+<p>But even if both devices are lost or broken — critical accounts <strong>where the hardware token was registered</strong> can still be accessed using the YubiKey.</p>
+
+<p>That is, the two-factor authentication backup system is such that, to lose the second factor, the author would have to lose all three devices at once — the smartphone, the tablet, and the hardware token — which is extremely unlikely.</p>
+
+<p>In fact, the scheme is more complex: the author also stores TOTP setup keys (setup keys, a.k.a. shared secrets) — long Base32 strings that can be entered into the authenticator manually — in the <strong>"Authenticator key"</strong> field of the entry in the Bitwarden password manager, as already stated in the previous subsection.</p>
+
+<p>A hardware token with FIDO2 support and a set PIN code is a very strong and widely available means of protecting account access (the price of such keys for a private user often does not exceed the cost of a budget smartphone — if we take ordinary USB keys as an example).</p>
+
+<p>At the same time, a hardware token offers enormous possibilities: once you have created a token and set a PIN code, you can use it as a second factor (FIDO2/U2F) for an unlimited number of accounts that support hardware token binding. (The limit on the number of slots applies only to passkeys — passwordless login, where credentials are stored in the token's memory.) A hardware token is quite difficult to hack. If it is stolen or lost, the data on the token is protected by the PIN code (for FIDO2). PIN entry attempts are limited (in the author's key — 8 attempts), after which the FIDO2 application is blocked and requires a reset — which, incidentally, also deletes all credentials stored on the token.</p>
+
+<p>At the same time, the hardware token is mainly used by specialists or corporate clients, not finding sufficiently mass distribution among the general population. According to FIDO Alliance data, activation of hardware (device-bound) passkeys in consumer banking remains below 5% even months after launch. At the same time, according to Yubico data, device-bound passkeys for personal accounts are used by only about 14% of users.</p>
+
+<p>And many ordinary attackers prefer to target first and foremost not corporations and specialists, where they risk falling under the counterattack of complex defense systems and being deanonymized, but mass users.</p>
+
+<p>They prefer to attack minimally protected people. Therefore, two-factor authentication — both via a mobile application and via a hardware token — will be a substantial obstacle for the attacker, increasing the cost of the attack many times over.</p>
+
+<p>Acting remotely (as the overwhelming majority of attacks do), an attacker who has intercepted access to the user session will not be able to see your passwords: they are entered programmatically, do not require key presses, and are not displayed on the screen (only a row of dots is visible instead of the password characters). He will be hampered in intercepting them and certainly will not be able to influence authentication via the hardware token in any way. The password manager immediately enters the visually hidden password into the password field; if it holds the password in the clipboard, then only for a short period of time set by the password manager's own settings (for example, 15–30 seconds). And against the hardware token it is almost powerless.</p>
+
+<p>This is the great usefulness of the hardware token: even if the user session is intercepted, an attacker monitoring your activity on the entire desktop or selectively in the browser may see what you are doing in the account, but will not gain access to the account itself — since when authenticating via the hardware token you only enter the token's own PIN code and touch the key, and this yields no data that could be used for repeated login to your internet accounts.</p>
+
+<p>That is, when the attacker's remote access to your PC is cut off, even in the worst-case scenario — if he managed to observe your activity in the browser — he will receive only a negligible fraction of the information compared to what he would have received by fully seizing access to the account and logging into it.</p>
+
+<p>For details on other ways of using the hardware token — see the chapter <a href="technical-tasks.html#section5">"Setting up YubiKey for Kali Linux login and sudo"</a> (the article "Technical tasks").</p>
+
+<a href="#section0" style="text-decoration: none;"> ↑ Back to contents </a> | 
+<a href="#section6" style="text-decoration: none;"> ↑ Back to chapter start </a>
+
+</section> <!-- /End of subsection 6.11.2 -->
+
+</section> <!-- /End of chapter 6.11 -->
 
 </section> <!-- /End of main chapter H3 -->
 

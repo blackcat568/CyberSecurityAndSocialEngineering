@@ -320,14 +320,12 @@
     
     /* ===== Конец блока поля для кода ===== */
 
-    /* Легкая тень для основного контента (десктоп) */
     @media (min-width: 768px) {
         body {
-            /* box-shadow убран — тень теперь у main */
             padding: 40px;
-            border-radius: 4px;
-            background: #fff;
+            background: #fcfcfc;   /* фон страницы */
             margin: 40px auto;
+            border-radius: 4px;
         }
 
         header {
@@ -337,6 +335,10 @@
 
         main {
             box-shadow: 0 0 30px rgba(0,0,0,0.12);
+            background: #f5f5f5;   /* ← серый фон ПОД ТЕКСТОМ */
+            border-radius: 0 0 4px 4px;
+            padding: 40px;
+            margin: 0 -40px;
         }
     }
 

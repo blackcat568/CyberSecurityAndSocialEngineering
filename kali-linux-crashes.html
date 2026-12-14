@@ -17,7 +17,7 @@
     "isAccessibleForFree": true,
     "description": "Analysis of incidents on Kali Linux: diagnosing boot failures, restoring GRUB, rescuing data, analyzing logs, and methods for preventing recurring crashes.",
     "datePublished": "2026-12-07",
-    "dateModified": "<!-- DATE_START -->2026-12-13<!-- DATE_END -->",
+    "dateModified": "<!-- DATE_START -->2026-12-14<!-- DATE_END -->",
     "author": {
       "@type": "Person",
       "name": "blackcat568",
@@ -119,16 +119,169 @@
 	
 <article>
 
-<!-- TODO: что нужно сделать по статье «Аварии на Kali Linux: диагностика и восстановление» -->
-<div class="historical-fact">
-  <p><strong>Что нужно от автора:</strong></p>
-  <ul>
-    <li><strong>Заменить <code>og:image</code></strong> — сейчас стоит заглушка <code>kali-linux-crashes-og.png</code>. Положите реальную картинку в <code>pictures/</code> и обновите путь (или оставьте заглушку, если картинки пока нет).</li>
-    <li><strong>Заполнить <code>&lt;article&gt;</code></strong> — вместо <code>&lt;p&gt;Текст статьи&lt;/p&gt;</code> вставить реальный текст (главы, подглавы, TL;DR).</li>
-    <li><strong>Заполнить блок перекрёстных ссылок</strong> — вместо <code>&lt;li&gt;Ссылки на связанные страницы&lt;/li&gt;</code> вставить реальные ссылки (например, на «Технические задачи», «Хроники хардеринга системы» и т.д.).</li>
-  </ul>
+<h1>Kali Linux Crashes: Diagnostics and Recovery</h1>
+
+<!-- INTERACTIVE TABLE OF CONTENTS (start) -->
+<nav id="table-of-contents" aria-labelledby="section0">
+    <h2 id="section0">Contents</h2>
+    <ul>
+        <li><a href="#section1">1. Recovering Kali Linux boot (18–19.10.2026)</a></li>
+    </ul>
+</nav>
+<!-- INTERACTIVE TABLE OF CONTENTS (end) -->
+
+<hr>
+
+<!-- CHAPTER 1 (H2) -->
+<section id="kali-boot-recovery" aria-label="1. Recovering Kali Linux boot (18–19.10.2026)">
+<h2 id="section1">1. Recovering Kali Linux boot (18–19.10.2026)</h2>
+
+<p>This chapter is an analysis of a specific incident: after changes to kernel parameters, the system stopped booting in normal mode, only the console worked, and LightDM was in the <code>disabled / Active: failed</code> state. Below — the diagnostics, changes, and commands that restored the graphical login.</p>
+
+<hr>
+
+<p><strong><i><u>A. Problem</u></i></strong></p>
+
+<p>After changes to kernel parameters, the system stopped booting in normal mode. Only the console worked. LightDM was in the <code>disabled / Active: failed</code> status. Graphics did not start. YubiKey was not picked up on the login screen.</p>
+
+<hr>
+
+<p><strong><i><u>B. Diagnostics</u></i></strong></p>
+
+<p>First of all — checking the state of LightDM and its journal:</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+systemctl status lightdm
+journalctl -u lightdm -b --no-pager -n 50
+</code></pre>
 </div>
-<!-- /TODO -->
+
+<p>The output showed: <code>lightdm disabled</code>, <code>Active: failed</code>. That is, the service was not enabled in autostart and was crashing on startup.</p>
+
+<hr>
+
+<p><strong><i><u>C. Modified files</u></i></strong></p>
+
+<p><strong>C-1. Debug entry in <code>/etc/grub.d/40_custom</code></strong> — a boot entry specially created for debugging. Here is what was added to the end of the file (after the line <code>exec tail -n +3 $0</code> and the comment):</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+menuentry "Kali RW Shell (manual)" {
+    linux /boot/vmlinuz-7.1.5+kali-amd64 root=UUID=9cece6bc-916d-4e15-8a34-4d36796d3f71 rw quiet init=/bin/bash
+    initrd /boot/initrd.img-7.1.5+kali-amd64
+}
+</code></pre>
+</div>
+
+<p><strong>Specifics of the entry:</strong></p>
+
+<ul>
+<li><code>rw</code> — the root filesystem is mounted <strong>in read-write mode</strong> (unlike the standard <code>ro</code>), which allows making changes;</li>
+<li><code>init=/bin/bash</code> — instead of normal initialization (systemd), a <strong>shell</strong> (<code>/bin/bash</code>) is launched <strong>directly</strong>, without graphics or services;</li>
+<li><code>quiet</code> — suppresses most kernel messages during boot.</li>
+</ul>
+
+<p><strong>Why this is needed:</strong> when the system is damaged (LightDM failure, kernel boot problems, config edits), such an entry provides <strong>direct access to a shell</strong> with root privileges and write capability — one can diagnose and repair the system <strong>without</strong> booting into normal mode.</p>
+
+<p>After adding the entry to <code>/etc/grub.d/40_custom</code>, the <code>update-grub</code> command was executed, which <strong>included</strong> this entry in the generated <code>/boot/grub/grub.cfg</code>.</p>
+
+<p><strong>Boot options in the GRUB menu after the edit</strong> (output of <code>grep -E "^\s*linux\s" /boot/grub/grub.cfg</code>):</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+        linux   /boot/vmlinuz-7.1.5+kali-amd64 root=UUID=9cece6bc-916d-4e15-8a34-4d36796d3f71 ro  quiet splash
+                linux   /boot/vmlinuz-7.1.5+kali-amd64 root=UUID=9cece6bc-916d-4e15-8a34-4d36796d3f71 ro  quiet splash
+                linux   /boot/vmlinuz-7.1.5+kali-amd64 root=UUID=9cece6bc-916d-4e15-8a34-4d36796d3f71 ro single dis_ucode_ldr 
+                linux   /boot/vmlinuz-6.11.2-amd64 root=UUID=9cece6bc-916d-4e15-8a34-4d36796d3f71 ro  quiet splash
+                linux   /boot/vmlinuz-6.11.2-amd64 root=UUID=9cece6bc-916d-4e15-8a34-4d36796d3f71 ro single dis_ucode_ldr 
+    linux /boot/vmlinuz-7.1.5+kali-amd64 root=UUID=9cece6bc-916d-4e15-8a34-4d36796d3f71 rw quiet init=/bin/bash
+</code></pre>
+</div>
+
+<p>The last line is the <strong>debug entry</strong> from <code>/etc/grub.d/40_custom</code> (<code>rw quiet init=/bin/bash</code>). The remaining lines are standard entries: normal boot (<code>ro quiet splash</code>), single mode (<code>ro single dis_ucode_ldr</code>), and variants for the 6.11.2 kernel.</p>
+
+<p><strong>After debugging</strong> — <strong>comment out</strong> the debug entry in <code>/etc/grub.d/40_custom</code> (put <code>#</code> before each line of the <code>menuentry</code> and its contents) and run <code>update-grub</code> so that the entry disappears from the menu and does not create a risk of accidentally booting into a shell.</p>
+
+<p><strong>C-2. <code>/etc/lightdm/lightdm.conf</code></strong> — the following line was added:</p>
+
+<div class="code-block">
+<pre><code class="language-ini">
+logind-check-graphical=false
+</code></pre>
+</div>
+
+<p><strong>Reason:</strong> LightDM by default waits for confirmation from <code>systemd-logind</code> that the video driver is ready. On AMD GPUs, this wait caused LightDM to crash and the system to boot only to the console. Disabling the check forced LightDM to start graphics without waiting.</p>
+
+<p><strong>C-3. <code>/etc/default/grub</code></strong> — the following parameters were changed:</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+GRUB_TIMEOUT=60
+GRUB_CMDLINE_LINUX_DEFAULT="quiet"
+</code></pre>
+</div>
+
+<p>The problematic parameters <code>amdgpu.dcdebugmask</code> and <code>single</code> were removed.</p>
+
+<hr>
+
+<p><strong><i><u>D. Executed commands</u></i></strong></p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+systemctl enable lightdm
+update-initramfs -u -k all
+update-grub
+reboot -f
+</code></pre>
+</div>
+
+<p><strong>Explanation:</strong></p>
+
+<ul>
+<li><code>update-initramfs -u -k all</code> — rebuild of boot images for all kernels; resolved kernel boot problems after filesystem damage and parameter edits.</li>
+<li><code>update-grub</code> — applied the GRUB config changes.</li>
+<li><code>systemctl enable lightdm</code> — enabled LightDM in autostart (it was <code>disabled</code>).</li>
+</ul>
+
+<hr>
+
+<p><strong><i><u>E. Result</u></i></strong></p>
+
+<ul>
+<li>The graphical session boots normally.</li>
+<li>LightDM starts, the login screen appears.</li>
+<li>YubiKey is picked up on the login screen.</li>
+<li>No graphical artifacts.</li>
+<li>A brief console display at startup is a normal side effect of <code>logind-check-graphical=false</code>, not an error.</li>
+</ul>
+
+<hr>
+
+<p><strong><i><u>F. Conclusion</u></i></strong></p>
+
+<p>The main cause of the graphics not booting was LightDM crashing due to the <code>logind-check-graphical</code> check on AMD GPUs. Disabling the check restored graphical login. Rebuilding <code>initramfs</code> resolved the kernel boot problems. Both changes are left in the system as working ones.</p>
+
+<hr>
+
+<p>Also, <strong>when the graphical shell failed to start after a power outage</strong>, applying the following commands helped:</p>
+
+<div class="code-block">
+<pre><code class="language-bash">
+update-initramfs -u -k all
+update-grub
+reboot -f
+</code></pre>
+</div>
+
+<p>But it is still better to purchase an uninterruptible power supply (UPS) that compensates for a short-term loss of current for a few seconds and, in case of a complete loss, gives you a few minutes for a correct shutdown of the system.</p>
+
+<p style="text-align: center; margin-top: 2rem;">
+  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+</p>
+
+</section> <!-- /End of chapter 1 -->
 
 <!-- Start of cross-reference block for "Kali Linux Crashes: Diagnostics and Recovery" -->
 <hr>

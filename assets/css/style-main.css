@@ -176,6 +176,12 @@
         font-style: italic;
     }
     
+    /* ===== Семантические блоки =====
+    historical-note — историческая отсылка
+    evidence        — подтверждающий факт, доказательство
+    code-block      — блок машинного кода
+    ================================= */
+    
     /* ===== Historical note (старая газета) ===== */
     .historical-note {
         margin: 1.5rem 0 1.5rem -0.5rem;      /* сдвиг чуть влево */
@@ -244,7 +250,7 @@
     }
     /* ===== END Evidence / proof block ===== */
 
-    /* === Semantic content blocks === */
+    /* === Блок поля для кода === */
     .historical-fact,
     .code-block {
         margin: 1.8em 0;
@@ -310,12 +316,14 @@
         transform: translateY(-50%);
         font-size: 2em;
         opacity: 0.1;
-    }
+    } 
+    
+    /* ===== Конец блока поля для кода ===== */
 
     /* Легкая тень для основного контента (десктоп) */
     @media (min-width: 768px) {
         body {
-            box-shadow: 0 0 30px rgba(0,0,0,0.03);
+            box-shadow: 0 0 30px rgba(0,0,0,0.07);
             padding: 40px;
             border-radius: 4px;
             background: #fff;

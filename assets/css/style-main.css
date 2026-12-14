@@ -218,6 +218,31 @@
         pointer-events: none;
     }
     /* ===== END Historical note ===== */
+    
+    /* ===== Evidence / proof block ===== */
+    .evidence {
+        margin: 1rem 0;
+        padding: 0.8rem;
+        background: #f5f5f0;
+        border-left: 4px solid #8b0000;
+        border-radius: 4px;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        color: #222;
+    }
+
+    .evidence p {
+        margin: 0.3rem 0;
+    }
+
+    .evidence p:first-child {
+        margin-top: 0;
+    }
+
+    .evidence p:last-child {
+        margin-bottom: 0;
+    }
+    /* ===== END Evidence / proof block ===== */
 
     /* === Semantic content blocks === */
     .historical-fact,

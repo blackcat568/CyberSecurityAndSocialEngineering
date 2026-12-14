@@ -1,0 +1,547 @@
+./technical-tasks.html:1119:<div class="historical-fact">
+./technical-tasks.html-1120-<pre><code class="language-html">&lt;!doctype html&gt;
+--
+./technical-tasks.html:1327:<div class="historical-fact">
+./technical-tasks.html-1328-<pre><code class="language-bash">
+--
+./technical-tasks.html:1342:<div class="historical-fact">
+./technical-tasks.html-1343-<pre><code class="language-bash">
+--
+./technical-tasks.html:1365:<div class="historical-fact">
+./technical-tasks.html-1366-<pre><code class="language-bash">
+--
+./technical-tasks.html:1470:<div class="historical-fact">
+./technical-tasks.html-1471-<pre><code class="language-bash">
+--
+./technical-tasks.html-1475-
+./technical-tasks.html-1476-<p>The command recursively searches for the specified string (in the example — <code>&lt;/body&gt;</code>) in all <code>.html</code> files of the current folder and outputs the number of matches for each file, sorted in ascending order. If every file shows <code>1</code> — the anchor is unique on each page. If some file shows <code>0</code> — the anchor is absent (the file will not be processed by the script). If some file shows <code>2</code> or more — the anchor occurs multiple times, and the script may insert the block in the wrong place (needs manual checking).</p>
+./technical-tasks.html-1477-
+./technical-tasks.html-1478-<p><strong>Example 2. Checking a whole string.</strong> If the anchor is a whole string with attributes (for example, <code>&lt;div style="color:#444;font-size:0.95rem;"&gt;</code>):</p>
+--
+./technical-tasks.html:1480:<div class="historical-fact">
+./technical-tasks.html-1481-<pre><code class="language-bash">
+--
+./technical-tasks.html-1485-
+./technical-tasks.html-1486-<p>The command searches for the exact occurrence of the string in all <code>.html</code> files and outputs the number of matches for each file, sorted in ascending order. If every file shows <code>1</code> — the string is unique. If some file shows <code>2</code> or more — the string occurs multiple times, and the <code>insert-replace.py</code> script (or another) may replace the wrong block. Files with <code>0</code> — the string is absent, they will not be processed.</p>
+--
+./technical-tasks.html-1493-
+./technical-tasks.html-1494-<p><strong>Attention!</strong> The scripts contain a <code>CONFIG</code> block <br>(between the lines <br><code># ==================== CONFIG ====================</code><br> and<br> <code># ================================================</code>)<br> with the author's individual examples. When using the scripts, configure this block for your specific task.</p>
+--
+./technical-tasks.html:1500:<div class="historical-fact">
+./technical-tasks.html-1501-<pre><code class="language-python">
+--
+./technical-tasks.html:1621:<div class="historical-fact">
+./technical-tasks.html-1622-<pre><code class="language-python">
+--
+./technical-tasks.html:1717:<div class="historical-fact">
+./technical-tasks.html-1718-<pre><code class="language-python">
+--
+./technical-tasks.html:1906:<div class="historical-fact">
+./technical-tasks.html-1907-<pre><code class="language-html">
+--
+./technical-tasks.html-1916-
+./technical-tasks.html-1917-<p>If a section contains other chapters, they were likewise wrapped in a <code>&lt;section&gt;</code> tag inside the parent chapter's tag — and so on. As a result, the tags began to form a nesting structure with unique anchors corresponding to the content of the section and subsection.</p>
+./technical-tasks.html-1918-
+./technical-tasks.html-1919-<p>The table of contents was also wrapped in a <code>&lt;nav&gt;</code> tag, which made it easier for all types of search engines to recognize it.</p>
+./technical-tasks.html-1920-
+./technical-tasks.html-1921-<p>At the end of chapters, before the closing <code>&lt;/section&gt;</code> tag, TL;DR blocks were added, wrapped in <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code> tags, which makes the article easier to understand both for humans and for AI systems (including for indexing and answer generation).</p>
+--
+./technical-tasks.html:1925:<div class="historical-fact">
+./technical-tasks.html-1926-<pre><code class="language-html">&lt;details style="margin: 1.5rem 0; padding: 0.5rem; background: #f5f5f0; border-radius: 4px;"&gt;
+--
+./technical-tasks.html-1939-
+./technical-tasks.html-1940-<p>Diagram of the article's structure and tags (visually: <code>&lt;section&gt;</code> with a unique anchor → nested <code>&lt;section&gt;</code> → two more in each):</p>
+--
+./technical-tasks.html:1942:<div class="historical-fact">
+./technical-tasks.html-1943-<pre><code class="language-html">
+--
+./technical-tasks.html:2000:<div class="historical-fact">
+./technical-tasks.html-2001-<pre><code class="language-html">
+--
+./technical-tasks.html:2259:<div class="historical-fact">
+./technical-tasks.html-2260-<pre><code class="language-html">"dateModified": "&lt;!-- DATE_START --&gt;2026-11-28&lt;!-- DATE_END --&gt;",</code></pre>
+--
+./technical-tasks.html-2265-<ul>
+./technical-tasks.html-2266-<li><strong>Automation of routine work.</strong> The last-modified date is set without human involvement — it is enough to run <code>git push</code> (or the alias <code>gitcspush</code>).</li>
+./technical-tasks.html-2267-<li><strong>Idempotency.</strong> The script extracts the current date from the file and compares it with today's date. If the date is already up to date, the file is skipped — no unnecessary changes or "empty" diffs occur.</li>
+./technical-tasks.html-2268-<li><strong>Targeted impact.</strong> Only HTML files already added to the index (<code>git diff --cached</code>) are processed, and only those where both anchors <code>DATE_START</code> / <code>DATE_END</code> are present. Other files are not affected.</li>
+./technical-tasks.html-2269-<li><strong>Format safety.</strong> The <code>sed</code> regular expression replaces strictly the content between the anchors, without touching the surrounding JSON-LD markup and without breaking the syntax.</li>
+./technical-tasks.html-2270-<li><strong>Index preservation.</strong> After replacement, the file is re-added to the index (<code>git add</code>), so the updated date is guaranteed to be included in the same commit as the article edits.</li>
+./technical-tasks.html-2271-<li><strong>Locality.</strong> The script lives in <code>.git/hooks/pre-commit</code> of the working copy and is not versioned — it does not conflict with the remote repository and is not imposed on other participants.</li>
+--
+./technical-tasks.html:2277:<div class="historical-fact">
+./technical-tasks.html-2278-<pre><code class="language-plaintext">/home/user/Desktop/команды и настройки/GitHubRepArticles/CyberSecurityAndSocialEngineering-working/.git/hooks/pre-commit</code></pre>
+--
+./technical-tasks.html:2283:<div class="historical-fact">
+./technical-tasks.html-2284-<pre><code class="language-bash">#!/bin/bash
+--
+./technical-tasks.html:2317:<div class="historical-fact">
+./technical-tasks.html-2318-<pre><code class="language-plaintext">┌──(user㉿kali)-[~/Desktop/команды и настройки/GitHubRepArticles/CyberSecurityAndSocialEngineering-working]
+--
+./technical-tasks.html:2363:<div class="historical-fact">
+./technical-tasks.html-2364-<pre><code class="language-html">
+--
+./technical-tasks.html-2372-
+./technical-tasks.html-2373-<p>Next, the opening <code>&lt;main&gt;</code> tag was replaced with <code>&lt;main data-pagefind-body&gt;</code>, so that the search engine would create its database and perform searches based on the article material wrapped in the <code>&lt;main&gt;</code> tag, that is, the site's actual content, bypassing searches among the site's technical settings (meta tags, JSON-LD, service scripts) that could confuse the user.</p>
+./technical-tasks.html-2374-
+./technical-tasks.html-2375-<p>After that, at the end of the page, before the closing <code>&lt;/body&gt;</code> tag, two lines were added:</p>
+--
+./technical-tasks.html:2377:<div class="historical-fact">
+./technical-tasks.html-2378-<pre><code class="language-html">
+--
+./technical-tasks.html-2384-
+./technical-tasks.html-2385-<p>The <code>gitcspush</code> alias was applied to commit the page changes to the site repository.</p>
+./technical-tasks.html-2386-
+./technical-tasks.html-2387-<p>Next, in the repository root, the folders and the workflow <code>.github/workflows/deploy.yml</code> were created. The following script was saved in the workflow file <code>deploy.yml</code>:</p>
+--
+./technical-tasks.html:2389:<div class="historical-fact">
+./technical-tasks.html-2390-<pre><code class="language-yaml">
+--
+./technical-tasks.html:2504:<div class="historical-fact">
+./technical-tasks.html-2505-<pre><code class="language-yaml">
+--
+./android-system-hardening-chronicles-targeted-attack.html-484-    <strong>Tablet NetGuard configuration:</strong>
+./android-system-hardening-chronicles-targeted-attack.html-485-    <pre>
+./android-system-hardening-chronicles-targeted-attack.html-486-        <code class="language-ini">
+--
+./android-system-hardening-chronicles-targeted-attack.html-815-    <strong>Tablet RethinkDNS configuration:</strong>
+./android-system-hardening-chronicles-targeted-attack.html-816-    <pre>
+./android-system-hardening-chronicles-targeted-attack.html-817-        <code class="language-ini">
+--
+./android-system-hardening-chronicles-targeted-attack-rus.html-545-    <strong>Конфигурация NetGuard планшета:</strong>
+./android-system-hardening-chronicles-targeted-attack-rus.html-546-    <pre>
+./android-system-hardening-chronicles-targeted-attack-rus.html-547-        <code class="language-ini">
+--
+./android-system-hardening-chronicles-targeted-attack-rus.html-876-    <strong>Конфигурация RethinckDNS планшета:</strong>
+./android-system-hardening-chronicles-targeted-attack-rus.html-877-    <pre>
+./android-system-hardening-chronicles-targeted-attack-rus.html-878-        <code class="language-ini">
+--
+./technical-tasks-rus.html:1124:<div class="historical-fact">
+./technical-tasks-rus.html-1125-<pre><code class="language-html">&lt;!doctype html&gt;
+--
+./technical-tasks-rus.html:1332:<div class="historical-fact">
+./technical-tasks-rus.html-1333-<pre><code class="language-bash">
+--
+./technical-tasks-rus.html:1347:<div class="historical-fact">
+./technical-tasks-rus.html-1348-<pre><code class="language-bash">
+--
+./technical-tasks-rus.html:1370:<div class="historical-fact">
+./technical-tasks-rus.html-1371-<pre><code class="language-bash">
+--
+./technical-tasks-rus.html:1475:<div class="historical-fact">
+./technical-tasks-rus.html-1476-<pre><code class="language-bash">
+--
+./technical-tasks-rus.html-1480-
+./technical-tasks-rus.html-1481-<p>Команда рекурсивно ищет указанную строку (в примере — <code>&lt;/body&gt;</code>) во всех <code>.html</code>-файлах текущей папки и выводит количество совпадений для каждого файла, отсортированное по возрастанию. Если в выводе у каждого файла стоит <code>1</code> — якорь уникален на каждой странице. Если где-то <code>0</code> — якоря нет (файл не будет обработан скриптом). Если где-то <code>2</code> и больше — якорь встречается несколько раз, и скрипт может вставить блок не туда (нужно проверить вручную).</p>
+./technical-tasks-rus.html-1482-
+./technical-tasks-rus.html-1483-<p><strong>Пример 2. Проверка цельной строки.</strong> Если якорь — цельная строка с атрибутами (например, <code>&lt;div style="color:#444;font-size:0.95rem;"&gt;</code>):</p>
+--
+./technical-tasks-rus.html:1485:<div class="historical-fact">
+./technical-tasks-rus.html-1486-<pre><code class="language-bash">
+--
+./technical-tasks-rus.html-1490-
+./technical-tasks-rus.html-1491-<p>Команда ищет точное вхождение строки во всех <code>.html</code>-файлах и выводит количество совпадений для каждого файла, отсортированное по возрастанию. Если у каждого файла стоит <code>1</code> — строка уникальна. Если где-то <code>2</code> и больше — строка встречается несколько раз, и скрипт <code>insert-replace.py</code> (или другой) может заменить не тот блок. Файлы с <code>0</code> — строки нет, они не будут обработаны.</p>
+--
+./technical-tasks-rus.html-1498-
+./technical-tasks-rus.html-1499-<p><strong>Внимание!</strong> В скриптах указан блок <code>CONFIG</code> <br>(между строками <br><code># ==================== CONFIG ====================</code><br> и<br> <code># ================================================</code>)<br> с индивидуальными примерами автора. При применении скриптов настройте этот блок под вашу индивидуальную задачу.</p>
+--
+./technical-tasks-rus.html:1505:<div class="historical-fact">
+./technical-tasks-rus.html-1506-<pre><code class="language-python">
+--
+./technical-tasks-rus.html:1626:<div class="historical-fact">
+./technical-tasks-rus.html-1627-<pre><code class="language-python">
+--
+./technical-tasks-rus.html:1722:<div class="historical-fact">
+./technical-tasks-rus.html-1723-<pre><code class="language-python">
+--
+./technical-tasks-rus.html:1911:<div class="historical-fact">
+./technical-tasks-rus.html-1912-<pre><code class="language-html">
+--
+./technical-tasks-rus.html-1921-
+./technical-tasks-rus.html-1922-<p>Если в секции есть другие главы, они так же оборачивались тегом <code>&lt;section&gt;</code> внутри тега материнской главы — и так далее. В итоге теги стали формировать структуру вложений с уникальными, соответствующими содержанию секции и подсекции якорями.</p>
+./technical-tasks-rus.html-1923-
+./technical-tasks-rus.html-1924-<p>Также оглавление было обёрнуто в тег <code>&lt;nav&gt;</code>, что облегчило его распознавание всеми видами поисковых систем.</p>
+./technical-tasks-rus.html-1925-
+./technical-tasks-rus.html-1926-<p>В конце глав перед закрывающим тегом <code>&lt;/section&gt;</code> добавлены блоки TL;DR, обёрнутые в теги <code>&lt;details&gt;</code> и <code>&lt;summary&gt;</code>, что облегчает понимание статьи как для человека, так и для ИИ-систем (в том числе для индексации и генерации ответов).</p>
+--
+./technical-tasks-rus.html:1930:<div class="historical-fact">
+./technical-tasks-rus.html-1931-<pre><code class="language-html">&lt;details style="margin: 1.5rem 0; padding: 0.5rem; background: #f5f5f0; border-radius: 4px;"&gt;
+--
+./technical-tasks-rus.html-1944-
+./technical-tasks-rus.html-1945-<p>Схема структуры и тегов статьи (наглядно: <code>&lt;section&gt;</code> с уникальным якорем → вложенные <code>&lt;section&gt;</code> → ещё по две в каждой)</p>
+--
+./technical-tasks-rus.html:1947:<div class="historical-fact">
+./technical-tasks-rus.html-1948-<pre><code class="language-html">
+--
+./technical-tasks-rus.html:2005:<div class="historical-fact">
+./technical-tasks-rus.html-2006-<pre><code class="language-html">
+--
+./technical-tasks-rus.html:2264:<div class="historical-fact">
+./technical-tasks-rus.html-2265-<pre><code class="language-html">"dateModified": "&lt;!-- DATE_START --&gt;2026-11-28&lt;!-- DATE_END --&gt;",</code></pre>
+--
+./technical-tasks-rus.html-2270-<ul>
+./technical-tasks-rus.html-2271-<li><strong>Автоматизация рутины.</strong> Дата последней правки проставляется без участия человека — достаточно выполнить <code>git push</code> (или алиас <code>gitcspush</code>).</li>
+./technical-tasks-rus.html-2272-<li><strong>Идемпотентность.</strong> Скрипт извлекает текущую дату из файла и сравнивает её с сегодняшней. Если дата уже актуальна, файл пропускается — лишних изменений и «пустых» диффов не возникает.</li>
+./technical-tasks-rus.html-2273-<li><strong>Точечное воздействие.</strong> Обрабатываются только HTML-файлы, уже добавленные в индекс (<code>git diff --cached</code>), и только те, где присутствуют оба якоря <code>DATE_START</code> / <code>DATE_END</code>. Остальные файлы не затрагиваются.</li>
+./technical-tasks-rus.html-2274-<li><strong>Безопасность формата.</strong> Регулярное выражение <code>sed</code> заменяет строго содержимое между якорями, не трогая окружающую JSON-LD-разметку и не ломая синтаксис.</li>
+./technical-tasks-rus.html-2275-<li><strong>Сохранение в индексе.</strong> После замены файл повторно добавляется в индекс (<code>git add</code>), поэтому обновлённая дата гарантированно попадает в тот же коммит, что и правки статьи.</li>
+./technical-tasks-rus.html-2276-<li><strong>Локальность.</strong> Скрипт живёт в <code>.git/hooks/pre-commit</code> рабочей копии и не версионируется — он не конфликтует с удалённым репозиторием и не навязывается другим участникам.</li>
+--
+./technical-tasks-rus.html:2282:<div class="historical-fact">
+./technical-tasks-rus.html-2283-<pre><code class="language-plaintext">/home/user/Desktop/команды и настройки/GitHubRepArticles/CyberSecurityAndSocialEngineering-working/.git/hooks/pre-commit</code></pre>
+--
+./technical-tasks-rus.html:2288:<div class="historical-fact">
+./technical-tasks-rus.html-2289-<pre><code class="language-bash">#!/bin/bash
+--
+./technical-tasks-rus.html:2322:<div class="historical-fact">
+./technical-tasks-rus.html-2323-<pre><code class="language-plaintext">┌──(user㉿kali)-[~/Desktop/команды и настройки/GitHubRepArticles/CyberSecurityAndSocialEngineering-working]
+--
+./technical-tasks-rus.html:2368:<div class="historical-fact">
+./technical-tasks-rus.html-2369-<pre><code class="language-html">
+--
+./technical-tasks-rus.html-2377-
+./technical-tasks-rus.html-2378-<p>Далее открывающий тег <code>&lt;main&gt;</code> был заменён на <code>&lt;main data-pagefind-body&gt;</code>, чтобы поисковик создавал свою базу данных и производил поиск на основе материала статьи, обёрнутого тегом <code>&lt;main&gt;</code>, тто есть самого содержания сайта, минуя поиск между техническими настройками сайта (метатеги, JSON-LD, служебные скрипты), которые могут запутать пользователя.</p>
+./technical-tasks-rus.html-2379-
+./technical-tasks-rus.html-2380-<p>После этого в конце страницы перед закрывающим тегом <code>&lt;/body&gt;</code> было добавлено две строки:</p>
+--
+./technical-tasks-rus.html:2382:<div class="historical-fact">
+./technical-tasks-rus.html-2383-<pre><code class="language-html">
+--
+./technical-tasks-rus.html-2389-
+./technical-tasks-rus.html-2390-<p>Был применён алиас <code>gitcspush</code> для внесения изменений страницы в репозиторий сайта.</p>
+./technical-tasks-rus.html-2391-
+./technical-tasks-rus.html-2392-<p>Далее в корне репозитория были созданы папки и workflow <code>.github/workflows/deploy.yml</code>. В файле workflow <code>deploy.yml</code> был сохранён следующий скрипт:</p>
+--
+./technical-tasks-rus.html:2394:<div class="historical-fact">
+./technical-tasks-rus.html-2395-<pre><code class="language-yaml">
+--
+./technical-tasks-rus.html:2509:<div class="historical-fact">
+./technical-tasks-rus.html-2510-<pre><code class="language-yaml">
+--
+./protecting-against-targeted-attacks-rus.html:372:<div class="historical-fact">
+./protecting-against-targeted-attacks-rus.html-373-    <pre>
+./protecting-against-targeted-attacks-rus.html-374-        <code class="language-nftables">
+--
+./protecting-against-targeted-attacks-rus.html:472:<div class="historical-fact">
+./protecting-against-targeted-attacks-rus.html-473-    <pre>
+./protecting-against-targeted-attacks-rus.html-474-        <code class="language-nftables">
+--
+./protecting-against-targeted-attacks-rus.html:542:<div class="historical-fact">
+./protecting-against-targeted-attacks-rus.html-543-    <pre>
+./protecting-against-targeted-attacks-rus.html-544-        <code class="language-nftables">
+--
+./system-hardening-chronicles-targeted-attack-rus.html-642-    <strong>Файл правил nftables (13.04.2026):</strong>
+./system-hardening-chronicles-targeted-attack-rus.html-643-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-644-        <code class="language-nftables">
+--
+./system-hardening-chronicles-targeted-attack-rus.html-1061-    <strong>Конфигурация усиления защиты sysctl (2026-03-03):</strong>
+./system-hardening-chronicles-targeted-attack-rus.html-1062-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-1063-        <code class="language-sysctl">
+--
+./system-hardening-chronicles-targeted-attack-rus.html-1141-    <strong>Пользовательские настройки разрешений Flatpak-приложений (Flatseal overrides):</strong>
+./system-hardening-chronicles-targeted-attack-rus.html-1142-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-1143-        <code class="language-ini">
+--
+./system-hardening-chronicles-targeted-attack-rus.html-1202-    <strong>Пользовательские правила OpenSnitch (фрагмент):</strong>
+./system-hardening-chronicles-targeted-attack-rus.html-1203-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-1204-        <code class="language-json">
+--
+./system-hardening-chronicles-targeted-attack-rus.html:1653:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-1654-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-1655-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack-rus.html:1664:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-1665-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-1666-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack-rus.html-1674-    <strong>Конфиг nftables конфигурации 3 (22.06.2026  тестируется, предварительная версия):</strong>
+./system-hardening-chronicles-targeted-attack-rus.html-1675-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-1676-        <code class="language-nftables">
+--
+./system-hardening-chronicles-targeted-attack-rus.html:2095:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-2096-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-2097-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack-rus.html:2106:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-2107-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-2108-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack-rus.html:2138:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-2139-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-2140-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack-rus.html:2155:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-2156-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-2157-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack-rus.html-2166-
+./system-hardening-chronicles-targeted-attack-rus.html-2167-<p>для цепочек <code>input</code> и <code>forward</code>.</p>
+--
+./system-hardening-chronicles-targeted-attack-rus.html:2171:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-2172-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-2173-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack-rus.html-2182-
+./system-hardening-chronicles-targeted-attack-rus.html-2183-<p>для цепочки <code>output</code>.</p>
+--
+./system-hardening-chronicles-targeted-attack-rus.html-2188-
+./system-hardening-chronicles-targeted-attack-rus.html-2189-<p>Также перечень разрешений и запретов портов в цепочке <code>forward</code> и белый список IP в цепочке <code>output</code> вынесены в отдельные файлы с помощью функции <code>include</code>. Изменений в логике данных перечней запретов, представленных в предыдущем конфиге nftables конфигурации 3, нет.</p>
+--
+./system-hardening-chronicles-targeted-attack-rus.html:2193:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-2194-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-2195-        <code class="language-nftables">
+--
+./system-hardening-chronicles-targeted-attack-rus.html:2432:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-2433-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-2434-        <code class="language-nftables">
+--
+./system-hardening-chronicles-targeted-attack-rus.html:2662:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-2663-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-2664-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack-rus.html-2670-
+./system-hardening-chronicles-targeted-attack-rus.html-2671-<p>Эта команда особенно полезна для отладки правил nftables — вы будете видеть все срабатывания правил с префиксом <code>🔥</code> сразу после их появления в системе.</p>
+--
+./system-hardening-chronicles-targeted-attack-rus.html:2675:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-2676-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-2677-        <code class="language-nftables">
+--
+./system-hardening-chronicles-targeted-attack-rus.html:2854:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-2855-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-2856-        <code class="language-nftables">
+--
+./system-hardening-chronicles-targeted-attack-rus.html-3006-    <strong>Конфигурация усиления защиты sysctl (2026-07-04):</strong>
+./system-hardening-chronicles-targeted-attack-rus.html-3007-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-3008-        <code class="language-sysctl">
+--
+./system-hardening-chronicles-targeted-attack-rus.html:3247:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-3248-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-3249-        <code class="language-nftables">
+--
+./system-hardening-chronicles-targeted-attack-rus.html:3505:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-3506-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-3507-        <code class="language-nftables">
+--
+./system-hardening-chronicles-targeted-attack-rus.html:3576:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-3577-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-3578-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack-rus.html:3722:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-3723-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-3724-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack-rus.html:3760:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-3761-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-3762-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack-rus.html:3844:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-3845-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-3846-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack-rus.html-3861-
+./system-hardening-chronicles-targeted-attack-rus.html-3862-<p>Если вы захотите добавить новый домен, для которого также требуется использование <code>/16</code> (например, Google, YouTube или другие крупные сервисы с большим пулом IP-адресов), вам потребуется добавить соответствующее условие в скрипт. Например:</p>
+--
+./system-hardening-chronicles-targeted-attack-rus.html:3864:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-3865-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-3866-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack-rus.html-3879-
+./system-hardening-chronicles-targeted-attack-rus.html-3880-<p>В ходе эксперимента была предпринята попытка настроить интерактивное получение IP-адресов через <code>dnsmasq</code> с использованием механизма <code>nftset</code>. Однако данная конфигурация не была завершена успешно: причины ошибок в настройках остались невыясненными. Предположительно, это связано со специфическими особенностями взаимодействия <code>dnsmasq</code> и <code>nftables</code> в среде Debian 13 (Trixie), либо с ограничениями сборки пакета <code>dnsmasq</code> с поддержкой <code>nftset</code>.</p>
+./system-hardening-chronicles-targeted-attack-rus.html-3881-
+./system-hardening-chronicles-targeted-attack-rus.html-3882-<p>В связи с этим было принято решение отказаться от использования <code>dnsmasq</code> в пользу более простого, предсказуемого и отказоустойчивого метода — периодического обновления белого списка через скрипт, запускаемый по расписанию cron. Такой подход обеспечивает:</p>
+--
+./system-hardening-chronicles-targeted-attack-rus.html:3900:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-3901-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-3902-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack-rus.html:3972:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-3973-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-3974-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack-rus.html:4211:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-4212-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-4213-        <code class="language-python">
+--
+--
+./system-hardening-chronicles-targeted-attack-rus.html:4612:<div class="historical-fact"> <pre> <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack-rus.html-4626-
+./system-hardening-chronicles-targeted-attack-rus.html-4627-<p><strong>Что сделано и почему это работает</strong><br> Ключевое изменение — префикс <code>dbus-run-session --</code> в строке <code>Exec=</code>. Он запускает программу в <strong>отдельной, изолированной сессии D-Bus</strong> вместо общей сессии рабочего стола. Кейринг (GNOME Keyring) общается с приложениями именно через D-Bus: когда приложение запрашивает доступ к хранилищу секретов, оно обращается к сервису <code>org.freedesktop.secrets</code> на шине сессии. В изолированной шине этого сервиса нет, поэтому приложение не находит кейринг, не инициирует запрос на разблокировку — и навязчивое окно не появляется. Побочный эффект: программа в такой сессии не сможет пользоваться системным хранилищем секретов, но для приложений, которые его не используют (как Firestorm Viewer), это не имеет значения.</p>
+--
+./system-hardening-chronicles-targeted-attack-rus.html:5374:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-5375-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-5376-        <code class="language-nftables">
+--
+./system-hardening-chronicles-targeted-attack-rus.html:5655:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-5656-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-5657-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack-rus.html:5742:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-5743-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-5744-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack-rus.html:5775:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-5776-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-5777-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack-rus.html:5857:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack-rus.html-5858-    <pre>
+./system-hardening-chronicles-targeted-attack-rus.html-5859-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack.html-641-    <strong>nftables ruleset file (13.04.2026):</strong>
+./system-hardening-chronicles-targeted-attack.html-642-    <pre>
+./system-hardening-chronicles-targeted-attack.html-643-        <code class="language-nftables">
+--
+./system-hardening-chronicles-targeted-attack.html-1059-    <strong>sysctl hardening configuration (2026-03-03):</strong>
+./system-hardening-chronicles-targeted-attack.html-1060-    <pre>
+./system-hardening-chronicles-targeted-attack.html-1061-        <code class="language-sysctl">
+--
+./system-hardening-chronicles-targeted-attack.html-1139-    <strong>Flatpak application permission overrides (Flatseal):</strong>
+./system-hardening-chronicles-targeted-attack.html-1140-    <pre>
+./system-hardening-chronicles-targeted-attack.html-1141-        <code class="language-ini">
+--
+./system-hardening-chronicles-targeted-attack.html-1200-    <strong>OpenSnitch user rules (excerpt):</strong>
+./system-hardening-chronicles-targeted-attack.html-1201-    <pre>
+./system-hardening-chronicles-targeted-attack.html-1202-        <code class="language-json">
+--
+./system-hardening-chronicles-targeted-attack.html:1652:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-1653-    <pre>
+./system-hardening-chronicles-targeted-attack.html-1654-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack.html:1663:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-1664-    <pre>
+./system-hardening-chronicles-targeted-attack.html-1665-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack.html-1673-    <strong>nftables config for configuration 3 (22.06.2026  testing, preliminary version):</strong>
+./system-hardening-chronicles-targeted-attack.html-1674-    <pre>
+./system-hardening-chronicles-targeted-attack.html-1675-        <code class="language-nftables">
+--
+./system-hardening-chronicles-targeted-attack.html:2093:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-2094-    <pre>
+./system-hardening-chronicles-targeted-attack.html-2095-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack.html:2104:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-2105-    <pre>
+./system-hardening-chronicles-targeted-attack.html-2106-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack.html:2137:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-2138-    <pre>
+./system-hardening-chronicles-targeted-attack.html-2139-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack.html:2154:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-2155-    <pre>
+./system-hardening-chronicles-targeted-attack.html-2156-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack.html-2165-
+./system-hardening-chronicles-targeted-attack.html-2166-<p>for the <code>input</code> and <code>forward</code> chains.</p>
+--
+./system-hardening-chronicles-targeted-attack.html:2170:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-2171-    <pre>
+./system-hardening-chronicles-targeted-attack.html-2172-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack.html-2181-
+./system-hardening-chronicles-targeted-attack.html-2182-<p>for the <code>output</code> chain.</p>
+--
+./system-hardening-chronicles-targeted-attack.html-2187-
+./system-hardening-chronicles-targeted-attack.html-2188-<p>Additionally, the list of port permissions and restrictions in the <code>forward</code> chain and the IP whitelist in the <code>output</code> chain have been moved to separate files using the <code>include</code> function. There are no changes in the logic of these restriction lists compared to the previous nftables configuration of Configuration 3.</p>
+--
+./system-hardening-chronicles-targeted-attack.html:2192:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-2193-    <pre>
+./system-hardening-chronicles-targeted-attack.html-2194-        <code class="language-nftables">
+--
+./system-hardening-chronicles-targeted-attack.html:2430:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-2431-    <pre>
+./system-hardening-chronicles-targeted-attack.html-2432-        <code class="language-nftables">
+--
+./system-hardening-chronicles-targeted-attack.html:2659:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-2660-    <pre>
+./system-hardening-chronicles-targeted-attack.html-2661-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack.html-2667-
+./system-hardening-chronicles-targeted-attack.html-2668-<p>This command is particularly useful for debugging nftables rules — you will see all rule hits with the <code>🔥</code> prefix immediately as they occur in the system.</p>
+--
+./system-hardening-chronicles-targeted-attack.html:2672:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-2673-    <pre>
+./system-hardening-chronicles-targeted-attack.html-2674-        <code class="language-nftables">
+--
+./system-hardening-chronicles-targeted-attack.html:2851:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-2852-    <pre>
+./system-hardening-chronicles-targeted-attack.html-2853-        <code class="language-nftables">
+--
+./system-hardening-chronicles-targeted-attack.html-3003-    <strong>sysctl hardening configuration (2026-07-04):</strong>
+./system-hardening-chronicles-targeted-attack.html-3004-    <pre>
+./system-hardening-chronicles-targeted-attack.html-3005-        <code class="language-sysctl">
+--
+./system-hardening-chronicles-targeted-attack.html:3246:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-3247-    <pre>
+./system-hardening-chronicles-targeted-attack.html-3248-        <code class="language-nftables">
+--
+./system-hardening-chronicles-targeted-attack.html:3501:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-3502-    <pre>
+./system-hardening-chronicles-targeted-attack.html-3503-        <code class="language-nftables">
+--
+./system-hardening-chronicles-targeted-attack.html:3572:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-3573-    <pre>
+./system-hardening-chronicles-targeted-attack.html-3574-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack.html:3716:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-3717-    <pre>
+./system-hardening-chronicles-targeted-attack.html-3718-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack.html:3754:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-3755-    <pre>
+./system-hardening-chronicles-targeted-attack.html-3756-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack.html:3838:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-3839-    <pre>
+./system-hardening-chronicles-targeted-attack.html-3840-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack.html-3855-
+./system-hardening-chronicles-targeted-attack.html-3856-<p>If you wish to add a new domain that also requires the use of <code>/16</code> (for example, Google, YouTube, or other large services with a broad pool of IP addresses), you will need to add the corresponding condition to the script. For example:</p>
+--
+./system-hardening-chronicles-targeted-attack.html:3858:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-3859-    <pre>
+./system-hardening-chronicles-targeted-attack.html-3860-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack.html-3873-
+./system-hardening-chronicles-targeted-attack.html-3874-<p>During the experiment, an attempt was made to configure interactive IP address retrieval via <code>dnsmasq</code> using the <code>nftset</code> mechanism. However, this configuration was not successfully completed: the causes of the errors in the settings remained unresolved. It is assumed that this is due to specific peculiarities in the interaction between <code>dnsmasq</code> and <code>nftables</code> in the Debian 13 (Trixie) environment, or to limitations in the build of the <code>dnsmasq</code> package with <code>nftset</code> support.</p>
+./system-hardening-chronicles-targeted-attack.html-3875-
+./system-hardening-chronicles-targeted-attack.html-3876-<p>Consequently, it was decided to abandon <code>dnsmasq</code> in favor of a simpler, more predictable, and fault-tolerant method — periodically updating the whitelist via a script launched by cron. This approach provides:</p>
+--
+./system-hardening-chronicles-targeted-attack.html:3894:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-3895-    <pre>
+./system-hardening-chronicles-targeted-attack.html-3896-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack.html:3966:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-3967-    <pre>
+./system-hardening-chronicles-targeted-attack.html-3968-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack.html:4204:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-4205-    <pre>
+./system-hardening-chronicles-targeted-attack.html-4206-        <code class="language-python">
+--
+--
+./system-hardening-chronicles-targeted-attack.html:4605:<div class="historical-fact"> <pre> <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack.html-4619-
+./system-hardening-chronicles-targeted-attack.html-4620-<p><strong>What was done and why it works</strong><br> The key change is the <code>dbus-run-session --</code> prefix in the <code>Exec=</code> line. It launches the program in a <strong>separate, isolated D-Bus session</strong> instead of the shared desktop session. The keyring (GNOME Keyring) communicates with applications precisely via D-Bus: when an application requests access to the secret store, it contacts the <code>org.freedesktop.secrets</code> service on the session bus. In an isolated bus this service does not exist, so the application does not find the keyring, does not initiate an unlock request — and the intrusive window does not appear. Side effect: a program in such a session will not be able to use the system secret store, but for applications that do not use it (like Firestorm Viewer), this does not matter.</p>
+--
+./system-hardening-chronicles-targeted-attack.html:5364:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-5365-    <pre>
+./system-hardening-chronicles-targeted-attack.html-5366-        <code class="language-nftables">
+--
+./system-hardening-chronicles-targeted-attack.html:5645:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-5646-    <pre>
+./system-hardening-chronicles-targeted-attack.html-5647-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack.html:5732:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-5733-    <pre>
+./system-hardening-chronicles-targeted-attack.html-5734-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack.html:5765:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-5766-    <pre>
+./system-hardening-chronicles-targeted-attack.html-5767-        <code class="language-bash">
+--
+./system-hardening-chronicles-targeted-attack.html:5847:<div class="historical-fact">
+./system-hardening-chronicles-targeted-attack.html-5848-    <pre>
+./system-hardening-chronicles-targeted-attack.html-5849-        <code class="language-bash">

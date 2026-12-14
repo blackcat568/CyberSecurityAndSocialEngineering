@@ -17,7 +17,7 @@
     "isAccessibleForFree": true,
     "description": "Practical cases on configuring software and hardware: analyses of complex configuration tasks, non-standard situations, and solutions that fall outside the scope of the site's overview materials.",
     "datePublished": "2026-11-16",
-    "dateModified": "<!-- DATE_START -->2026-12-13<!-- DATE_END -->",
+    "dateModified": "<!-- DATE_START -->2026-12-14<!-- DATE_END -->",
     "author": {
       "@type": "Person",
       "name": "blackcat568",
@@ -1358,6 +1358,10 @@ alias gitcsbackup='/home/user/userscripts/systemservice/update-git-repos.sh'
 # ------------------------------------------------------------
 alias gitcscheck='java -jar ~/vnu.jar --skip-non-html --also-check-css --errors-only .'
 </code></pre>
+</div>
+
+<div class="note">
+    Before every <code>push</code>, validate your article formatting with the offline validator. This will prevent commits with errors from being sent to the site, since those would still have to be fixed later. GitHub is already overloaded with commits — the extra load of error-containing commits and their subsequent fixes does not benefit the development of the open-source community's infrastructure.
 </div>
 
 <p>The code of a simple script for updating the backup of the mirror copy of the repository (and the reserve working copy):</p>

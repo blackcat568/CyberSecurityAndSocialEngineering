@@ -338,7 +338,7 @@
         margin: 1rem 0;
         border-radius: 6px;
         color: #004085;              /* тёмно-синий текст */
-        font-size: 0.80rem;          /* ← чуть меньше основного */
+        font-size: 0.90rem;          /* ← чуть меньше основного */
     }
 
     .note::before {

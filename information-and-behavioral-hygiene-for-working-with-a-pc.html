@@ -17,7 +17,7 @@
     "isAccessibleForFree": true,
     "description": "A foundational practical guide to digital, behavioral, and informational hygiene for personal computer users. Covers cybersecurity basics, social engineering defense, mental health protection online, ethical AI use, free software advocacy, mobile device hardening, and psychological manipulation countermeasures. Detailed manual for conscious and safe PC and internet use. CC0 license - free to use and share.",
     "datePublished": "2026-05-01",
-    "dateModified": "<!-- DATE_START -->2026-12-14<!-- DATE_END -->",
+    "dateModified": "<!-- DATE_START -->2026-12-15<!-- DATE_END -->",
     "author": {
       "@type": "Person",
       "name": "blackcat568",
@@ -2301,7 +2301,9 @@ fi</code></pre>
 
 <p><strong>Timeshift</strong> is a utility for creating system snapshots that allows you to roll back changes if something goes wrong after an update or configuration change. It works on the same principle as "restore points" in Windows, but on Linux it uses <code>rsync</code> (file copying) or <code>BTRFS</code> (file system snapshots).</p>
 
-<p><strong>Important:</strong> by default, Timeshift <strong>does not save user files</strong> (your documents and photos in <code>/home</code>); it is intended specifically for system files and settings.</p>
+<div class="note">
+<strong>Important:</strong> by default, Timeshift <strong>does not save user files</strong> (your documents and photos in <code>/home</code>); it is intended specifically for system files and settings.
+</div>
 
 <p>In the context of this book, Timeshift serves as a fast alternative to <code>rsync</code> when you need to quickly save the changes made to the system with the ability to easily roll back to the previous snapshot, without performing a lengthy full-system copy using <code>rsync</code>.</p>
 

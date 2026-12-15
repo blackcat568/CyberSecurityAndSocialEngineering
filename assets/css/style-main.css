@@ -339,11 +339,6 @@
         border-radius: 6px;
         color: #004085;              /* тёмно-синий текст */
         font-size: 0.80rem;          /* ← чуть меньше основного */
-        text-align: left;           /* выравнивание по левому краю */
-        hyphens: auto;              /* переносы слов (если поддерживаются) */
-        word-wrap: break-word;      /* перенос длинных слов */
-        overflow-wrap: break-word;  /* современный аналог word-wrap */
-        line-height: 1.5;           /* межстрочный интервал */
     }
 
     .note::before {

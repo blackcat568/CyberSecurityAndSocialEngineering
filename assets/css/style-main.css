@@ -2,6 +2,11 @@
        ОБЪЕДИНЁННЫЕ СТИЛИ (образец 1 + добавления из образца 2)
        ============================================================ */
 
+    /* Учитываем padding внутри общей ширины блоков */
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
     /* Основные стили */
     body {
         font-family: "Segoe UI", Tahoma, Verdana, Arial, sans-serif;
@@ -358,38 +363,37 @@
     /* ===== Конец семантических блоков ===== */
 
 
-    /* ===== Серый фон текста страницы ===== */
-
-    @media (min-width: 768px) {
-        body {
-            background: #fcfcfc;   /* фон страницы */
-            margin: 40px auto;
-            border-radius: 4px;
-        }
-
-        header {
-            margin: -40px -40px 40px -40px;
-            border-radius: 4px 4px 0 0;
-        }
-
-        main {
-            /* убираем тень и фон у main */
-            background: transparent;
-            box-shadow: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        article {
-            max-width: 780px;              /* ширина текста */
-            margin: 0 auto;                /* центрирование */
-            padding: 40px;                 /* отступы текста */
-            background: #f5f5f5;           /* серый фон ПОД ТЕКСТОМ */
-            border-radius: 4px;
-            box-shadow: 0 0 30px rgba(0,0,0,0.07);  /* тень вокруг текста */
-        }
+/* ===== Серый фон текста страницы ===== */
+@media (min-width: 768px) {
+    body {
+        background: #fcfcfc;
+        max-width: 860px; /* Увеличиваем общую ширину с учётом отступов карточки */
+        margin: 40px auto;
+        padding: 0 20px;
     }
-    
+
+    header {
+        margin: 0 0 30px 0; /* Выравниваем шапку по ширине карточки */
+        border-radius: 4px;
+    }
+
+    main {
+        background: transparent;
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    article {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 40px;
+        background: #f5f5f5;
+        border-radius: 4px;
+        box-shadow: 0 0 30px rgba(0,0,0,0.07);
+    }
+}
     /* ===== Конец блока серого фона текста страницы ===== */
     
 

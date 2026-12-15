@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Targeted Cyber Attacks on Users — How to Protect Your Linux System</title>
+  
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <!-- JSON-LD structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "name": "Targeted Cyber Attacks on Users — How to Protect Your Linux System",
+    "url": "https://blackcat568.github.io/CyberSecurityAndSocialEngineering/protecting-against-targeted-attacks.html",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "isAccessibleForFree": true,
+    "description": "A practical guide to protecting Linux systems against targeted cyberattacks and advanced persistent threats (APT). Describes real attack scenarios, risks for private users, and methods for hardening Debian and other Linux distributions.",
+    "datePublished": "2026-05-01",
+    "dateModified": "<!-- DATE_START -->2026-12-15<!-- DATE_END -->",
+    "author": {
+      "@type": "Person",
+      "name": "blackcat568",
+      "url": "https://github.com/blackcat568"
+    }
+  }
+  </script>
+
+<!-- Meta tags for this page -->
+  <meta name="description" content="A practical guide to protecting Linux systems against targeted cyberattacks and advanced persistent threats (APT). Describes real attack scenarios, risks for private users, and methods for hardening Debian and other Linux distributions.">
+  <meta name="keywords" content="cybersecurity, targeted cyberattacks, APT, Linux security, Debian security, Linux hardening, surveillance, system compromise, SELinux, nftables, disk encryption, digital security, privacy">
+  <meta name="author" content="blackcat568">
+  <meta name="license" content="CC0 1.0 Universal (Public Domain Dedication)">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta property="og:title" content="Targeted Cyber Attacks on Users — How to Protect Your Linux System - CyberSecurity & Social Engineering">
+  <meta property="og:description" content="A practical guide to protecting Linux systems against targeted cyberattacks and advanced persistent threats (APT). Describes real attack scenarios, risks for private users, and methods for hardening Debian and other Linux distributions.">
+  <meta property="og:type" content="TechArticle">
+  <meta property="og:image" content="https://blackcat568.github.io/assets/images/og/tux-at-cyber-warfare.png">
+  <meta property="og:url" content="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/protecting-against-targeted-attacks.html">
+  <!-- ✅ CANONICAL ССЫЛКА (ставим сюда) -->
+  <link rel="canonical" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/protecting-against-targeted-attacks.html">
+
+  <!-- ✅ Hreflang (link between language versions) -->
+  <link rel="alternate" hreflang="en" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/protecting-against-targeted-attacks.html">
+  <link rel="alternate" hreflang="ru" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/protecting-against-targeted-attacks-rus.html">
+  <link rel="alternate" hreflang="x-default" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/protecting-against-targeted-attacks.html">
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+  
+  <!-- НАЧАЛО ПОДКЛЮЧЕНИЯ БИБЛИОТЕК ПОДСВЕТКИ КОДА -->
+
+    <!-- 1. Подключаем CSS-тему оформления (тёмная тема) -->
+    <link rel="stylesheet" href="assets/css/atom-one-dark.min.css">
+
+    <!-- 2. Подключаем саму библиотеку Highlight.js -->
+    <script src="assets/js/highlight.min.js" defer></script>
+    
+    <!-- 3. Регистрация языков и инициализация -->
+    <script src="assets/js/highlight-init.js" defer></script>
+    
+  <!-- КОНЕЦ ПОДКЛЮЧЕНИЯ БИБЛИОТЕК ПОДСВЕТКИ КОДА -->
+  
+
+<!-- подключение основных стилей страницы -->
+<link rel="stylesheet" href="assets/css/style-main.css">
+
+<!-- вставка стилей выпадающей панели -->
+<link rel="stylesheet" href="assets/css/panel.css">
+
+<!-- стили оглавления -->
+<link rel="stylesheet" href="assets/css/table-of-contents.css">
+
+
+<!-- Строка 1: Подключение стилей для компонентов Pagefind (кнопка, модальное окно, поле ввода) -->
+<link href="/CyberSecurityAndSocialEngineering/pagefind/pagefind-component-ui.css" rel="stylesheet">
+
+<!-- Строка 2: Подключение скрипта, который "оживляет" компоненты Pagefind -->
+<script src="/CyberSecurityAndSocialEngineering/pagefind/pagefind-component-ui.js" type="module"></script>
+</head>
+
+<body>
+	
+<!-- Кнопка слева, не перекрывает контент -->
+<button id="panel-toggle">📚 Articles</button>
+
+<!-- Панель выезжает слева -->
+<div id="article-panel"></div>
+
+
+<!-- подключение скриптов панели статей -->
+<script src="assets/js/articles-list.js"></script>
+<script src="assets/js/render-panel.js"></script>
+<script src="assets/js/panel-init.js"></script>
+
+<a id="top"></a>
+
+<header>
+  <!-- Главная навигация сайта -->
+  <nav aria-label="Main navigation" style="max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+    <a href="/CyberSecurityAndSocialEngineering/" rel="prev" style="font-weight:700;color:#0366d6;text-decoration:none;font-size:1rem;">
+      ← Back to main page
+    </a>
+    <div style="color:#444;font-size:0.95rem;">
+      CyberSecurity &amp; Social Engineering — main page
+    </div>
+    
+    <!-- Search button, aligned right -->
+    <pagefind-modal-trigger compact style="margin-left:auto;"></pagefind-modal-trigger>
+  </nav>
+  
+  <!-- Языковая навигация -->
+  <nav aria-label="Language alternation" style="max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px;">
+    <a href="/CyberSecurityAndSocialEngineering/protecting-against-targeted-attacks-rus.html" hreflang="ru" rel="alternate" style="font-weight:700;color:#0366d6;text-decoration:none;font-size:1rem;">
+      ← Русская версия
+    </a>
+  </nav>
+</header>
+
+<main data-pagefind-body>
+	
+<article>
+
+<h1>Targeted Cyber Attacks on Users — How to Protect Your Linux System</h1>
+
+<p><em>Cybersecurity Measures Against Targeted Attacks</em></p>
+
+<div class="note">
+  <ul>
+    <li>This guide is based on personal experience with targeted attacks originating from state-sponsored actors associated with a totalitarian regime.</li>
+    <li>The goal is to help users strengthen the security posture of Linux systems against advanced persistent threats.</li>
+    <li>This article is intended for private users, owners of laptops and desktop computers, as well as administrators of small private servers. Corporate network security topics are not covered here.</li>
+    <li>Likewise, this article does not address social engineering, psychological, legal, physical, or other important aspects of targeted attacks. It focuses <strong>exclusively on the cybersecurity aspects</strong> of Linux-based systems.</li>
+  </ul>
+</div>
+
+<p>Last updated: <!-- DATE_START -->2026-12-15<!-- DATE_END --></p>
+
+<!-- INTERACTIVE TABLE OF CONTENTS (start) -->
+<nav id="table-of-contents" aria-labelledby="section0">
+  <h2 id="section0">Contents</h2>
+  <ul>
+    <li><a href="#section1">Description of the Threat</a></li>
+    <li><a href="#section2">Countermeasures</a></li>
+    <li><a href="#section3">Practical Instructions</a></li>
+    <li><a href="#section4">Related Aspects of Internet Security</a></li>
+  </ul>
+</nav>
+<!-- INTERACTIVE TABLE OF CONTENTS (end) -->
+
+<details style="margin: 1.5rem 0; padding: 0.5rem; background: #f5f5f0; border-radius: 4px;">
+  <summary style="cursor: pointer; font-weight: bold; padding: 0.5rem;">📋 TL;DR — Article summary</summary>
+  <ul>
+    <li><strong>What this article is about:</strong> A practical guide to hardening Linux systems against targeted cyberattacks. Full-disk encryption, removing unnecessary services, long passwords, AppArmor, nftables, OpenSnitch, IDS/IPS, Wayland, system segmentation, and other measures.</li>
+  </ul>
+</details>
+
+<hr>
+
+<!-- MAJOR CHAPTER (H2) -->
+<section id="threat-description" aria-label="Description of the Threat">
+<h2 id="section1">Description of the Threat</h2>
+
+<p>Since 2011 (for over 14 years), the author has been targeted by a complex set of attacks that include system intrusions, surveillance, psychological pressure, and blackmail based on personal data obtained through such surveillance.</p>
+
+<p>Attackers can gain full control over a PC and steal personal information, often leaving almost no traces. Occasionally, such activity manifests as sudden cursor movements, system slowdowns, or unexplained network activity.</p>
+
+<p>They also monitor Internet traffic and can compromise passwords when those passwords are weak or when two-factor authentication is not enabled.</p>
+
+<p>Please note that such targeted attacks against individuals — both within and outside of authoritarian states — are a real and growing threat. What the author describes is not speculation, but the result of many years of firsthand experience resisting cyberattacks and attempted extortion.</p>
+
+<p>There is a widespread belief that targeted cyberattacks affect only a very small fraction of users — around 0.01% or even less — and that for the overwhelming majority of people such risks are not a real concern. However, events of recent years demonstrate that the level of cyber threats is significantly higher than commonly assumed and is often underestimated by both professionals and ordinary users.</p>
+
+<p>The author, as a citizen of a country that has become a zone of increased interest from external actors employing a wide range of means — from traditional instruments of influence to cyber technologies aimed at compromising and monitoring private devices and servers — considers it necessary to draw the attention of the international community to this issue.</p>
+
+<p>Raising awareness about cyber threats and improving the understanding of modern attack methods are essential steps toward strengthening digital security, protecting personal data, and maintaining trust in open-source infrastructure.</p>
+
+<p style="text-align: center; margin-top: 2rem;">
+  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+</p>
+
+<details style="margin: 1.5rem 0; padding: 0.5rem; background: #f5f5f0; border-radius: 4px;">
+  <summary style="cursor: pointer; font-weight: bold; padding: 0.5rem;">📋 TL;DR — Description of the Threat</summary>
+  <ul>
+    <li><strong>The essence of the threat:</strong> Targeted cyberattacks against individuals are a real and growing threat. Attackers can gain full control over a PC, steal data, and conduct surveillance. The threat level is often underestimated.</li>
+  </ul>
+</details>
+
+</section> <!-- /End of major chapter H2 -->
+
+<hr>
+
+<!-- MAJOR CHAPTER (H2) -->
+<section id="countermeasures" aria-label="Countermeasures">
+<h2 id="section2">Countermeasures</h2>
+
+<div class="note">
+  <p><strong>Tested environment:</strong> Debian 13 (Trixie), kernel 6.12.95+deb13-amd64 (2026-07-04 build).</p>
+</div>
+
+<p>Since early 2025, the author has fully switched to Linux, using the Debian distribution. The author is writing here because, among Linux users, it is possible to discuss real protective measures and digital independence.</p>
+
+<p>At the same time, please share this information with Windows users, explaining how vulnerable Windows systems are to hacking and why switching to Ubuntu or another Linux distribution is a much safer choice.</p>
+
+<p>Linux, due to its modular architecture and open-source nature, enables deeper and more flexible security configurations.</p>
+
+<p>Another significant risk factor is the practice of installing Windows, Microsoft Office, or other user applications from pirated sources. Such unofficial builds <strong>may contain embedded backdoors, trojans, rootkits, or other forms of malware</strong>, which substantially weaken the security of a Windows system and make various types of attacks easier for an adversary.</p>
+
+<p>Debian and most Linux distributions (Ubuntu, Linux Mint, Mageia, Fedora, etc.) are distributed free of charge and rely on official repositories for downloading and installing software. Packages in these repositories undergo strict verification, which greatly reduces the likelihood of malicious code and provides a more predictable and transparent security model.</p>
+
+<p>However, installing Debian or any other Linux distribution alone does not guarantee protection from surveillance — proper configuration is essential.</p>
+
+<p><strong>There is a myth that simply installing Linux itself provides a high level of security. This is not the case.</strong> When installing the Debian distribution and almost all other Linux distributions, they come with minimal security configurations. The full potential of Linux security settings is only unlocked through deep user interaction with the system.</p>
+
+<p>The adversary type described in this article <strong>is experienced and resourceful</strong>. Such actors develop software capable of bypassing default configurations of operating systems — both Linux and Windows. This is profitable: a successful "universal key" or exploit that works against many default deployments can grant stealthy access to a large number of machines.</p>
+
+<p>At the same time, creating such a universal key for systems with complex, individualized security configurations is substantially harder and often impractical: each machine will have a different set of rules, profiles and policies, and the exploit must be adapted per configuration. That significantly raises the attacker's cost.</p>
+
+<p>With a high degree of probability, prior to the development of highly specialized malware, attackers deploy an automated arsenal of ready-made exploits targeting the architecture of popular distributions and the upstream package base (in this case, Debian 13 Trixie). Such signature-based vectors, including 0-day/1-day logical flaws, are aimed at compromising standard OS interfaces before the need to customize code for a specific hardware revision arises.</p>
+
+<p>Debian is one of the most widely used distributions in both server and desktop environments, and also serves as the base platform for a significant number of derivative distributions (Ubuntu, Linux Mint, Astra Linux, and others). This makes it a high-priority target for attackers: exploit pools are regularly updated with attack vectors specifically targeting Debian's architecture, its system libraries, the APT package manager, and default kernel configurations. Consequently, if your system processes sensitive information or provides access to critical resources, relying solely on default security settings is not only unwise but also dangerous. Such a configuration is inherently vulnerable to automated scanners and signature-based attacks, making additional hardening.</p>
+
+<p><strong>Conclusion: do not leave a freshly installed system with default security settings. Apply deliberate, deep, and individualized hardening — least-privilege policies, properly configured access control mechanisms (AppArmor/SELinux), strict firewall rules, verified update policies and monitoring. This increases the attacker's cost and complexity and makes automated widespread exploitation much harder.</strong></p>
+
+<p>Carefully and conscientiously harden your system security settings. Prepare the system not only to withstand common, predictable attacks (for example, unauthorized access to a banking account), but also to detect and mitigate non-standard attacks (like those described in this article) <strong>so they do not catch you off guard</strong>.</p>
+
+<p>Apply the most secure configurations available, especially if you store sensitive personal or professional information.</p>
+
+<p>Below, the author shares methods for configuring Debian 12 (and other Linux systems) to strengthen protection against hacking and unauthorized access.</p>
+
+<p>This article is written both as a security recommendation and as a request for advice on improving system configuration.</p>
+
+<p>If you have suggestions for enhancing the existing configurations or additional cybersecurity recommendations that may not have been considered in this message, the author would greatly appreciate your expertise and feedback.</p>
+
+<p style="text-align: center; margin-top: 2rem;">
+  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+</p>
+
+<details style="margin: 1.5rem 0; padding: 0.5rem; background: #f5f5f0; border-radius: 4px;">
+  <summary style="cursor: pointer; font-weight: bold; padding: 0.5rem;">📋 TL;DR — Countermeasures</summary>
+  <ul>
+    <li><strong>Key principle:</strong> Do not leave the system with default settings. Apply deep, individualized configurations (least privilege, AppArmor/SELinux, strict firewall rules). This raises the cost of an attack for the attacker.</li>
+  </ul>
+</details>
+
+</section> <!-- /End of major chapter H2 -->
+
+<hr>
+
+<!-- MAJOR CHAPTER (H2) -->
+<section id="practical-guide" aria-label="Practical Instructions">
+<h2 id="section3">Practical Instructions</h2>
+
+<h3>Linux system hardening recommendations:</h3>
+
+<ol start="1">
+  <li>
+    <p>Use full-disk encryption.</p>
+    <p>If your PC or laptop is stolen, the attacker will face significant difficulties in gaining access to any private data stored on your hard drive.</p>
+  </li>
+</ol>
+
+<ol start="2">
+  <li>
+    <p>If the OS is installed on a desktop that does not serve as a server, disable and remove all unnecessary remote access services. First of all: SSH servers and equivalents, remote desktop / VNC / RDP, and other network services that can allow remote access but are not really needed. They should not merely be password-protected or disabled — completely remove them from the system.</p>
+
+    <p>If you do need a remote-access service, use strong passwords of at least 16–20 characters or longer. Do not leave any remote-access services <strong>without passwords</strong>.</p>
+
+    <p>Also, use complex passwords for both the regular user session and the superuser account — at least 16 characters for the user and at least 20 for the superuser or longer.</p>
+
+    <p><strong>Important:</strong> Do not hesitate to use long passwords. Apply them even if your PC or server is physically isolated. If access to the user or superuser session is not protected by strong, lengthy passwords, the entire Linux security architecture becomes meaningless.</p>
+  </li>
+</ol>
+
+<ol start="3">
+  <li>
+    <p>Use only official repositories of your distribution to install software.</p>
+    <p>Whenever possible, install packages via the package manager (<code>apt</code>/<code>apt-get</code> in Debian) from official repositories — this ensures automatic security updates and integrity verification of packages.</p>
+    <p>If you connect a third-party repository, make sure it is trustworthy: check who maintains it, whether packages are signed with a GPG key, if it is available via HTTPS, and whenever possible, import and verify trusted keys manually.</p>
+    <p>When installing software manually (downloading <code>.deb</code> packages, binaries, or source code), always verify the source: compare checksums (SHA256), verify digital signatures, and follow official installation instructions from the software provider.</p>
+  </li>
+</ol>
+
+<ol start="4">
+  <li>
+    <p>Avoid using the superuser account or <code>sudo</code> without a clear necessity — and never execute arbitrary scripts with <code>sudo</code>.</p>
+    <p>Always carefully review commands before running them in the terminal. The terminal is a powerful administrative tool, but in inexperienced hands it can cause serious system damage or compromise.</p>
+
+    <p>Practical recommendations:</p>
+    <ul>
+      <li>Always read a script fully before running it (<code>less script.sh</code>, <code>cat script.sh</code>).</li>
+      <li>Never paste commands from untrusted or unverified sources into the terminal.</li>
+      <li>Use <code>sudo</code> only when truly necessary; consider using <code>sudoedit</code> for editing configuration files.</li>
+      <li>Follow the principle of least privilege — create separate user accounts and limit access rights where possible.</li>
+    </ul>
+  </li>
+</ol>
+
+<div class="alert">
+  <p><strong>Important:</strong> Improper or careless use of <code>sudo</code> and manual installation of software from untrusted sources are common causes of data leaks, data loss, and system compromise. Always test any configuration changes in an isolated environment before applying them on a production machine.</p>
+</div>
+
+<ol start="5">
+  <li>
+    <p>Follow a server-style access model.</p>
+
+    <p>Do not add regular users to the <code>sudo</code> group. The <code>sudo</code> privilege should be reserved exclusively for the superuser (root). Regular users <strong>should not</strong> have the ability to execute commands as root via <code>sudo</code>.</p>
+
+    <p>Yes, this can introduce some inconvenience in system administration, but this model provides a more secure configuration and reduces the risk of accidental or intentional security breaches.</p>
+
+    <p><strong>Note:</strong> system users created by the kernel or services (e.g., <code>www-data</code>, <code>postgres</code>, <code>nobody</code>) <strong>do not have sudo access by default</strong>. Programs installed using <code>sudo</code> by the root user <strong>do not automatically grant sudo privileges to users created by those programs</strong>. Any virtual or service accounts remain unable to run commands with sudo unless explicitly added to the sudo-enabled group.</p>
+  </li>
+</ol>
+
+<ol start="6">
+  <li>
+    <p>Use application confinement tools such as AppArmor; do not leave profiles at their defaults — customize and harden profiles to match your actual workflows. If you have difficulty configuring AppArmor, seek help from specialists or use AI-based tools.</p>
+
+    <p>The use of mandatory access control mechanisms represents an important layer of system protection. Without proper configuration, even a system with a correctly configured firewall may remain vulnerable to various types of attacks.</p>
+
+    <div class="alert">
+      <p><strong>Warning:</strong> AppArmor, SELinux and other Mandatory Access Control (MAC) mechanisms may cause system malfunction if misconfigured. Errors in profiles or policies can result in service failures, boot issues, user session lockout, or restricted access to system resources. In some cases, system recovery may be difficult even when using recovery mode, a chroot environment, or booting from a Live/Rescue medium.</p>
+    </div>
+
+    <p>It is recommended to perform testing and development of complex and/or custom policies and profiles in an isolated environment (for example, in a virtual machine). It is advisable to retain change logs and terminal output for subsequent analysis.</p>
+
+    <p>Configuration changes should be applied to the host system <strong>only after confirming correct and stable operation in the test environment.</strong></p>
+
+    <p>Additional recommendations:</p>
+
+    <ul>
+      <li>When restricting potentially vulnerable system services and daemons, use AppArmor profiles with the minimum required permissions (principle of least privilege).</li>
+      <li>For potentially vulnerable user applications (browsers, messengers, database managers), prioritize isolation using sandboxing solutions (e.g., Flatpak, Firejail). Use AppArmor as an additional layer or in cases where sandboxing is not available.</li>
+      <li>This approach creates an architecture where applications are isolated from each other and from the system. In the event that a sandboxed application is compromised, its access to other applications and the system as a whole will be maximally restricted, which significantly hinders further actions by an attacker.</li>
+    </ul>
+  </li>
+</ol>
+
+<ol start="7">
+  <li>
+    <p>Use advanced network filtering settings: iptables or nftables, or a commercial firewall.</p>
+
+    <p>In addition to blocking all unnecessary incoming connections (on most home workstations, you can block all incoming traffic), be sure to also restrict outgoing connections — block all ports and ranges that are not required by the system and applications. This reduces the attack surface.</p>
+
+    <p><strong>Incoming traffic filtering (input chain):</strong></p>
+
+    <p>Incoming traffic is filtered according to the following principles:</p>
+    <ul>
+      <li><strong>Default policy drop</strong> — all incoming packets not explicitly allowed are blocked.</li>
+      <li><strong>Loopback allowed</strong> — internal traffic on the <code>lo</code> interface is fully permitted.</li>
+      <li><strong>Established sessions allowed</strong> — packets from already established and related connections are permitted (<code>ct state established,related accept</code>).</li>
+      <li><strong>Anti-DDoS protection</strong> — rate limiting of new connections from a single IP (<code>limit rate over 100/second burst 200 packets</code>). Exceeding the limit is logged and dropped.</li>
+      <li><strong>ICMP request limiting</strong> — only 1 ping per second is allowed, the rest are blocked.</li>
+      <li><strong>Local broadcast protocols blocked</strong> — SSDP (1900/UDP), mDNS (5353/UDP), NetBIOS (137-138/UDP), LLMNR (5355/UDP).</li>
+      <li><strong>Known botnets and proxies blocked</strong> — blacklist of subnets used by attackers.</li>
+      <li><strong>Suspicious TCP flags blocked</strong> — NULL, XMAS, SYN-ACK, and other scanner patterns.</li>
+      <li><strong>Fragmented packets blocked</strong> — often used to bypass filters.</li>
+      <li><strong>Anti-spoofing</strong> — blocking packets with spoofed IP addresses (localhost, private networks, multicast, reserved).</li>
+    </ul>
+
+    <p><strong>Outgoing traffic filtering (output chain):</strong></p>
+
+    <p>Outgoing traffic is filtered using the following mechanisms:</p>
+    <ul>
+      <li><strong>Default policy drop</strong> — all outgoing packets not explicitly allowed are blocked.</li>
+      <li><strong>Established sessions allowed</strong> — packets from already established and related connections are permitted (<code>ct state established,related accept</code>).</li>
+      <li><strong>Invalid packet filtering</strong> — packets marked as invalid by conntrack are immediately blocked with logging. This prevents suspicious or malformed packets from being sent.</li>
+      <li><strong>Connection hijacking protection</strong> — allowing established sessions to continue only for trusted UIDs (<code>user</code>, <code>_flatpak</code>, <code>_apt</code>, <code>root</code>, <code>systemd-timesync</code>). Any attempt by another process to hijack a session is logged and blocked.</li>
+      <li><strong>General protective shield for web traffic</strong> — rate limiting of new connections to ports 80 and 443 (<code>limit rate over 100/second burst 200 packets</code>). Exceeding the limit is logged and blocked.</li>
+      <li><strong>Strict DNS control</strong> — DNS queries are only allowed to whitelisted servers (<code>9.9.9.9</code> and ISP servers). UDP queries are subject to packet length restrictions (<code>meta length &lt;= 150</code>) to prevent DNS tunneling. UID verification ensures that only trusted processes have DNS access.</li>
+      <li><strong>UID-based filtering</strong> — each outgoing connection is checked by user ID. Even if the IP address and port are allowed, access is only granted to specific users (<code>user</code>, <code>_apt</code>, <code>root</code>, etc.).</li>
+      <li><strong>IP whitelist</strong> — connections are only allowed to trusted IP addresses and ranges (Cloudflare, AWS, Google, GitHub, Debian, etc.).</li>
+    </ul>
+
+    <p>My nftables config can be viewed <a href="https://wiki.debian.org/Security/ProtectingAgainstTargetedAttacks/SecurityConfigsAndLogs#nftables_config">here</a>.</p>
+  </li>
+</ol>
+
+<ol start="8">
+  <li>
+    <p>Configure kernel parameters for maximum security (sysctl hardening).</p>
+    <p>My 99-protect.conf config can be viewed <a href="https://wiki.debian.org/Security/ProtectingAgainstTargetedAttacks/SecurityConfigsAndLogs#sysctl_config">here</a>.</p>
+  </li>
+</ol>
+
+<div class="note">
+  <p>Master the syntax and policies of nftables, AppArmor, and sysctl. These are native Linux kernel mechanisms for traffic filtering, mandatory access control (MAC), and system parameter restrictions. Deep proficiency in configuring them is critically useful for building secure systems.</p>
+</div>
+
+<ol start="9">
+  <li>
+    <p>Use IDS/IPS systems — intrusion detection and prevention systems (examples: auditd, Falco, OSSES, Wazus, AIDE, Suricata).</p>
+    <p>These tools can detect and log attacker activity within your system or network, as well as block malicious actions (logging each blocking event).</p>
+    <p>My auditd config can be viewed <a href="https://wiki.debian.org/Security/ProtectingAgainstTargetedAttacks/SecurityConfigsAndLogs#auditd_rules_config">here</a>.</p>
+  </li>
+</ol>
+
+<ol start="10">
+  <li>
+    <p>Test the system for vulnerabilities using scanners (for example, lynis, OpenVAS, Nessus). Test results can be analyzed using tools and, if necessary, AI — provide the logs for review.</p>
+  </li>
+</ol>
+
+<ol start="11">
+  <li>
+    <p>If you suspect that you are being targeted by a focused or targeted attack, start periodically capturing network traffic using tools such as tcpdump, Wireshark, or Zeek. The collected logs can then be sent to security specialists or AI-based analysis tools for further investigation.</p>
+
+    <p>These measures will significantly complicate a hacker's task and make the unnoticed collection of personal data more difficult.</p>
+  </li>
+</ol>
+
+<ol start="12">
+  <li>
+    <p>Follow the principle of Attack Surface Reduction (or <a href="https://en.wikipedia.org/wiki/Occam's_razor">Occam's Razor</a>) — disable all unnecessary daemons, services, and processes that are not required for your workflow.</p>
+
+    <ul>
+      <li>If there is a possibility you might need a service, daemon, or process in the future, disable it and remove it from autostart.</li>
+      <li>If you are certain you will never use it, remove it completely from the system.</li>
+    </ul>
+
+    <div class="alert">
+      <p>Before removing unnecessary daemons, services, or applications, make sure that their removal will not break dependencies with other system components or applications.</p>
+      <p><strong>Always create a full system backup (<a href="https://en.wikipedia.org/wiki/Rsync">rsync</a>)</strong> before making any significant configuration changes or modifications.</p>
+    </div>
+
+    <ul>
+      <li>
+        <p>Always simulate the removal first to see what apt would remove without actually uninstalling. Example:</p>
+        <pre><code>sudo apt -s remove &lt;package&gt;</code></pre>
+        <p>or:</p>
+        <pre><code>sudo apt remove --simulate &lt;package&gt;</code></pre>
+      </li>
+      <li>
+        <p>Always check what other packages apt wants to remove.</p>
+      </li>
+    </ul>
+
+    <p>This practice reduces potential attack vectors and strengthens overall system security.</p>
+  </li>
+</ol>
+
+<ol start="13">
+  <li>
+    <p>Perform regular antivirus and anti-rootkit scans of the system.</p>
+    <p>In targeted attacks, adversaries typically rely on passive or covert methods — such as data interception, monitoring, traffic analysis, and minimal system interference that leaves few or no traces. Nevertheless, periodic antivirus and anti-rootkit scanning remains a valuable preventive measure, helping to detect known threats in time and maintain the overall security posture of the system.</p>
+  </li>
+</ol>
+
+<ol start="14">
+  <li>
+    <p>Always record every change you make in system and application configuration files. Add the note as a comment directly in the configuration file — either above the modified line or after it.</p>
+
+    <p>Format:</p>
+    <pre><code># YYYY-MM-DD HH:MM, short description of the change, reason</code></pre>
+
+    <p>Example:<br>Editing <code>sshd_config</code> to disable root login via SSH:</p>
+
+    <pre><code>PermitRootLogin no
+# 2025-11-09 14:35, root login via SSH disabled, system security enhancement</code></pre>
+
+    <p>Why it matters:</p>
+    <ul>
+      <li>Allows you to quickly understand when and why a change was made.</li>
+      <li>Helps troubleshoot future issues — you can easily identify which change may have caused a failure or conflict.</li>
+      <li>Simplifies system audits and security reviews.</li>
+    </ul>
+  </li>
+</ol>
+
+<ol start="15">
+  <li>
+    <p>Use desktop environments based on Wayland.</p>
+
+    <p>Wayland is a modern display server protocol that provides stronger application isolation. Unlike Xorg, where any client application can potentially intercept input (keyboard, mouse) and observe other windows, Wayland implements a model in which applications do not have direct access to each other or to global input; all input handling is mediated by the compositor.</p>
+
+    <p>This significantly reduces the impact of a single application compromise: even if an application is exploited, it cannot transparently monitor user activity in other programs.</p>
+
+    <p>Wayland is supported by modern desktop environments such as GNOME (the default in Debian 13), KDE Plasma, and others.</p>
+
+    <p>Xorg is considered outdated from a security perspective due to its architecture, which lacks proper client isolation.</p>
+
+    <p>It is recommended to verify that your desktop environment is actually running on Wayland rather than Xorg (for example, by checking the <code>XDG_SESSION_TYPE</code> environment variable).</p>
+
+    <p>If the GNOME interface feels unfamiliar, it can be extensively customized using extensions and system settings, allowing you to adapt window behavior and panels to your preferred workflow.</p>
+  </li>
+</ol>
+
+<ol start="16">
+  <li>
+    <p>System Segmentation</p>
+
+    <p>System segmentation is a strategy for isolating critical data and applications to reduce the risk of compromising the entire system during an attack on a single process or session. The idea is to divide the system's single space into separate segments, each operating autonomously or with restricted privileges, thereby denying an attacker the ability to "jump" between them.</p>
+
+    <p>Main Approaches:</p>
+
+    <ol>
+      <li>
+        <p>Protecting Critically Vulnerable System Applications with AppArmor Profiles</p>
+        <ul>
+          <li>User session components are divided into infrastructure services (e.g., <code>dbus-daemon</code>, <code>systemd --user</code>, <code>pipewire/pulseaudio</code>, <code>udisks2</code>) and client applications (e.g., GNOME extensions like <code>dash-to-panel</code>).</li>
+          <li>
+            For client applications, access must be restricted to:
+            <ul>
+              <li>Inter-process communications (<code>dbus</code>, <code>proc</code>, <code>sys</code>);</li>
+              <li>Filesystem (only necessary directories and configurations);</li>
+              <li>Unix sockets and temporary files (only strictly necessary).</li>
+            </ul>
+          </li>
+          <li>
+            For infrastructure services, the following should be restricted:
+            <ul>
+              <li>Filesystem access (excluding necessary service directories);</li>
+              <li>Access to extraneous IPC mechanisms and sockets not related to their function;</li>
+              <li>Access to <code>proc</code> and <code>sys</code> beyond the necessary minimum.</li>
+            </ul>
+          </li>
+          <li>All unnecessary capabilities must be blocked to ensure no component can become an entry point to other system segments.</li>
+          <li>(For details, see the AppArmor documentation)</li>
+        </ul>
+      </li>
+
+      <li>
+        <p>Isolating User Applications via Sandboxes</p>
+        <ul>
+          <li>
+            For applications handling sensitive data (browsers, note-taking apps, password generators), use Flatpak, Firejail, or similar technologies.
+            <ul>
+              <li>For fine-tuning Flatpak settings, use the Flatseal application, where you can restrict container access to the system. (Default Flatpak settings may be too permissive and may not provide the required level of protection in complex situations)</li>
+              <li>For fine-tuning Firejail settings, use custom profiles (similar to AppArmor profiles), where you can restrict container access to the system. (Default Firejail settings may also be too permissive and may not provide the required level of protection in complex situations)</li>
+              <li>Pay special attention to browser isolation — it is most often the browser that becomes the attack vector, the attacker's entry point into the system, or at least a crucial link in the compromise chain. Thorough browser isolation ensures that even in the event of a successful attack, the attacker remains locked within the browser environment and cannot gain control over the graphical interface as a whole, the file system, or other system components. At the very least, the damage from such an attack will be significantly reduced until it is detected.</li>
+            </ul>
+          </li>
+          <li>The sandbox restricts access to the filesystem, sockets, dbus, the audio system, and other processes, creating a separate "sandbox" for each application.</li>
+        </ul>
+      </li>
+
+      <li>
+        <p><strong>Creating restricted users (<code>user-restricted</code>)</strong></p>
+        <ul>
+          <li>For highly critical applications, it is recommended to create a separate user with minimal privileges.</li>
+          <li>Applications are launched under this user in a separate graphical session, ensuring isolation from the main user session and <code>root</code>. Linux provides effective isolation mechanisms between user sessions. When necessary, switching between sessions is done via the <strong>Switch User</strong> function.</li>
+          <li>This allows running individual processes with restricted rights and access only to specific directories within the home folder, reducing the risk of compromising other system segments.</li>
+          <li>You can also create a user with broader settings for tasks that require elevated privileges — for example, for working with multimedia content.</li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+</ol>
+
+<p style="text-align: center; margin-top: 2rem;">
+  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+</p>
+
+<details style="margin: 1.5rem 0; padding: 0.5rem; background: #f5f5f0; border-radius: 4px;">
+  <summary style="cursor: pointer; font-weight: bold; padding: 0.5rem;">📋 TL;DR — Practical Instructions</summary>
+  <ul>
+    <li><strong>16 key measures:</strong> Full-disk encryption, removing unnecessary services, long passwords, official repositories only, caution with sudo, AppArmor, nftables + OpenSnitch, sysctl tuning, IDS/IPS, vulnerability scanners, attack surface reduction, documenting changes, Wayland, system segmentation.</li>
+  </ul>
+</details>
+
+</section> <!-- /End of major chapter H2 -->
+
+<hr>
+
+<!-- MAJOR CHAPTER (H2) -->
+<section id="internet-security-aspects" aria-label="Related Aspects of Internet Security">
+<h2 id="section4">Related Aspects of Internet Security</h2>
+
+<p>There are aspects of Internet security which, if neglected, can significantly reduce or completely nullify all your efforts in configuring and securing your operating system.</p>
+
+<ol start="1">
+  <li>
+    <p>Store passwords in a reliable password manager.</p>
+
+    <p><strong>Outdated and insecure</strong> practices for storing passwords are still commonly encountered, including:</p>
+
+    <ul>
+      <li>relying on human memory, with the risk of forgetting or confusing credentials;</li>
+      <li>storing passwords on paper media, which can be damaged, lost, or stolen;</li>
+      <li>saving passwords in web browsers in unencrypted form;</li>
+      <li>keeping passwords in plain text files on the desktop or in other directories without encryption;</li>
+      <li>and similar approaches.</li>
+    </ul>
+
+    <p>Such outdated practices should be abandoned in favor of using a modern, reliable password manager that provides proper encryption and access control.</p>
+
+    <p>A password manager encrypts the password database, and access to it is possible only after entering a master password, which should be memorized.</p>
+
+    <p>Regularly create up-to-date backups of the <em>encrypted</em> password database.</p>
+
+    <p>Do not rely on memory to remember all passwords:<br>strong, attack-resistant passwords are difficult to memorize,<br>while passwords that are easy to remember are generally <em>not resistant to compromise</em>.</p>
+
+    <p><strong>Additional Practical Recommendations</strong></p>
+
+    <p>A password manager (for example, <a href="https://keepassxc.org/">KeePassXC</a>) can be configured to automatically enter the superuser password into a terminal window. It is strongly recommended to <strong>strictly bind this automatic input to a specific terminal window</strong> in order to prevent accidental password entry into another field or application. This approach makes it possible to safely use long, cryptographically strong passwords for privileged operations.</p>
+
+<figure style="margin: 1.5rem 0; text-align: center;">
+  <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/wiki/keepassxc-example.png"
+       alt="KeePassXC — Simple example of a password database"
+       width="650"
+       loading="lazy"
+       data-zoom
+       style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+  <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+    <strong>KeePassXC — Simple example of a password database.</strong> The group hierarchy allows passwords to be separated structurally, and for each account one can store login, password, URL, and notes.
+  </figcaption>
+</figure>
+
+    <p>In addition, individual account entries within a password manager can store attached encrypted data, such as text files containing access codes, GPG keys, or passphrases. All such information is stored in encrypted form within a single protected database.</p>
+
+    <p>It is essential to use a <strong>strong master password</strong> and never share it with others. The password database should not be kept unlocked continuously. After completing the required operations, the database should be closed, or automatic locking should be configured based on specific conditions (such as screen locking or laptop closure) and/or after a defined period of inactivity (for example, 15–30 minutes).</p>
+  </li>
+</ol>
+
+<ol start="2">
+  <li>
+    <p>Enable two-factor authentication (2FA) on all your online accounts (email, social networks, etc.) — this means confirming your login through a phone call, SMS, a one-time code in a mobile authenticator app (see <a href="https://en.wikipedia.org/wiki/Authenticator_app">Authenticator app</a>), or a hardware security key such as a <a href="https://en.wikipedia.org/wiki/YubiKey">YubiKey</a>.</p>
+
+    <p>Hardware authenticators (USB/NFC keys), including YubiKey and other similar devices, offer the following advantages:</p>
+    <ul>
+      <li>Hardware authenticator helps protect against phishing because the device verifies the website domain and will not work on fake or look-alike sites.</li>
+      <li>It is virtually impossible to hack remotely or over the network, unlike apps, if your phone or backup password is compromised.</li>
+      <li>Additionally, Hardware authenticator is not vulnerable to SIM-swap attacks like SMS-based 2FA, as it is not tied to a phone number.</li>
+    </ul>
+
+<figure style="margin: 1.5rem 0; text-align: center;">
+  <img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/wiki/hardware-tokens-types.png"
+       alt="Different types of hardware security tokens: USB keys (YubiKey), NFC tokens, smart cards, OTP/TOTP key fobs, and Bluetooth tokens"
+       width="650"
+       loading="lazy"
+       data-zoom
+       style="max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #d0d0d0;">
+  <figcaption style="margin-top: 0.5rem; font-size: 0.85rem; color: #4a4a40;">
+    Different types of hardware security tokens: USB keys (YubiKey), NFC tokens, smart cards, OTP/TOTP key fobs, and Bluetooth tokens.
+  </figcaption>
+</figure>
+
+    <p>For now, it is one of the most reliable hardware-based options for two-factor authentication.</p>
+  </li>
+</ol>
+
+<ol start="3">
+  <li>
+    <p>Actively study and apply artificial intelligence to improve security configurations in Debian and other Linux distributions, as well as to address related cybersecurity tasks. A lack of knowledge often becomes the weakest link; AI can provide accurate, structured recommendations interactively and help automate repetitive or complex operations.</p>
+
+    <div class="note">
+      <p>Always verify AI-generated recommendations before applying them in production environments. Test any changes in an isolated system, review generated commands or configurations, and ensure that suggestions align with your threat model and security architecture.</p>
+      <p>In practice, users who effectively leverage AI tools are significantly better prepared, and the adoption of such technologies makes malicious activity considerably more difficult for attackers.</p>
+    </div>
+  </li>
+</ol>
+
+<ol start="4">
+  <li>
+    <p>Use a Wi-Fi router that supports nftables or an equivalent modern packet-filtering framework.</p>
+
+    <p>It is not recommended to rely on the cheapest consumer-grade routers that lack built-in security mechanisms and fine-grained traffic filtering capabilities. A router should be treated as an integral part of the overall security architecture, not as an element that increases the attack surface.</p>
+
+    <p>Deploying an additional network filtering layer at the entry point of a home network significantly complicates an attacker's ability to build an effective attack configuration and increases the overall cost of an attack. Configure strict and well-defined filtering rules on the router's nftables firewall, including inbound connection restrictions, outbound traffic control, and network segmentation where appropriate.</p>
+
+    <p>Access to the router's administrative interface must be protected with a strong, unique password. Whenever possible, management access should be restricted to trusted networks or limited to wired interfaces only.</p>
+
+    <p>Such a configuration provides an additional layer of protection not only for the primary workstation, but also for other devices connected to the network (for example, Android-based mobile devices), which often lack the technical capability to use host-level packet filtering mechanisms such as iptables or nftables.</p>
+  </li>
+</ol>
+
+<ol start="5">
+  <li>
+    <p>Hardware Firewall</p>
+
+    <p>If you handle confidential information on your computer and are in a high-risk zone for cyberattacks, consider using an additional layer of protection such as a <strong>hardware firewall</strong>.</p>
+
+    <p><strong>Important note on cost:</strong> In addition to the one-time cost of the device (starting from approximately $55), an annual paid subscription is required for threat intelligence updates. Therefore, this solution is economically justified primarily in two cases:</p>
+
+    <ul>
+      <li>You work with critically important information whose leakage is unacceptable (e.g., trade secrets, client personal data, unique developments, or if your professional activities involve sensitive data in fields such as law enforcement, military, legal practice, journalism, healthcare, and so on).</li>
+      <li>You have well-founded suspicions that you or your organization could be the target of a directed attack.</li>
+    </ul>
+
+    <p>Attackers often rely on direct interaction with your devices. The presence of a dedicated, subscription-updated hardware firewall creates a significant obstacle for them. It acts as an independent filter, analyzing all incoming and outgoing traffic before it reaches your end devices. This substantially increases the cost and complexity of an attack for the malicious actor, reducing its effectiveness.</p>
+
+    <p>However, this should not be viewed as a panacea. <strong>It is an additional, not the sole, layer of defense.</strong> Its presence does not negate the necessity of:</p>
+
+    <ul>
+      <li>Configuring the basic security of your router.</li>
+      <li>Using a software firewall and antivirus on your PC.</li>
+      <li>Timely updating your operating system and applications.</li>
+      <li>Practicing good cyber hygiene (e.g., using a password manager, being cautious of phishing).</li>
+    </ul>
+
+    <p>A hardware firewall should be seamlessly integrated into your overall security architecture, forming a <strong>multi-layered (defense-in-depth) protection system.</strong> It is precisely such a system, where breaching one barrier does not lead to the compromise of the entire network, that poses the most serious challenge for attackers.</p>
+
+    <div class="note">
+      <p><em>Artificial intelligence tools, hardware authenticators, hardware firewalls and other tools not directly related to Debian/Linux are mentioned here as optional technical aids, not as an endorsement of any specific service, vendor, or product. The author does not engage in commercial promotion of any software, hardware, or services, but merely provides optional recommendations for measures that directly or indirectly enhance the security of operating system usage.</em></p>
+    </div>
+  </li>
+</ol>
+
+<ol start="6">
+  <li>
+    <p>It is also important to consider the possibility of hardware-level attacks.</p>
+
+    <p>Although such attacks are significantly less common and typically require more resources than software-based attacks, they remain a potential threat. In certain scenarios, an adversary may exploit vulnerabilities in device firmware or conduct a combined attack targeting both software and hardware layers. Examples include remote injection of malicious code into the firmware of a motherboard, router, optical modem, or other hardware components.</p>
+
+    <p>If, after a thorough software-level audit, a security issue remains unresolved, it is advisable <strong>to perform a hardware-level assessment</strong> as well, including verification of device firmware integrity and configuration.</p>
+  </li>
+</ol>
+
+<p><strong>And most importantly — give up the illusion of complete security. We live in conditions of a severe information war, and everyone must make efforts so that malicious actors cannot freely spy on desktops and servers.</strong></p>
+
+<p style="text-align: center; margin-top: 2rem;">
+  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+</p>
+
+<details style="margin: 1.5rem 0; padding: 0.5rem; background: #f5f5f0; border-radius: 4px;">
+  <summary style="cursor: pointer; font-weight: bold; padding: 0.5rem;">📋 TL;DR — Related Aspects of Internet Security</summary>
+  <ul>
+    <li><strong>7 additional measures:</strong> Password manager (KeePassXC), two-factor authentication (hardware keys), using AI for security, reducing dependence on Google, router protection (nftables), hardware firewall (for high risk), proxy server, hardware-level audit.</li>
+  </ul>
+</details>
+
+</section> <!-- /End of major chapter H2 -->
+
+<hr>
+
+<!-- External Resources -->
+<section id="external-resources" aria-label="External Resources">
+<h2 id="section6">External Resources</h2>
+
+<ul>
+  <li>
+    <a href="https://www.debian.org/doc/manuals/securing-debian-manual/index.en.html">Securing Debian Manual 3.19 — Javier Fernández-Sanguino Peña.</a><br>
+    This document describes security in the Debian project and in the Debian operating system. Starting with the process of securing and hardening the default Debian GNU/Linux distribution installation, it also covers some of the common tasks to set up a secure network environment using Debian GNU/Linux, gives additional information on the security tools available and talks about how security is enforced in Debian by the security and audit team.<br>
+    Read this document — it is <strong>essential reading</strong> for any Debian user concerned with system security.
+  </li>
+  <li>
+    <a href="https://medium.com/%40ihouelecaurcy/the-complete-nftables-guide-modern-linux-firewall-mastery-79fb86894d5c">The Complete nftables Guide: Modern Linux Firewall Mastery — Ihouele Caurcy</a><br>
+    The definitive guide to nftables — the modern replacement for iptables, ip6tables, arptables, and ebtables. From basic concepts to enterprise-level configurations.
+  </li>
+  <li>
+    <a href="https://notes.suhaib.in/docs/tech/utilities/iptables-nftables-and-you-a-friendly-guide-to-traffic-rules/">iptables, nftables, and You: A Friendly Guide to Traffic Rules</a><br>
+    A friendly guide to iptables and nftables in Linux: explains Netfilter architecture, tables, chains and rules, with configuration examples (SSH, IP blocking, port forwarding). Covers differences between iptables and nftables, migration, and compatibility with modern firewall tools. Useful for understanding the iptables→nftables transition and practical examples.
+  </li>
+  <li>
+    <a href="https://gitlab.com/apparmor/apparmor/-/wikis/home">AppArmor</a><br>
+    The official wiki for the AppArmor security project on Linux. Provides guidance for users and developers, instructions for creating and managing security profiles, example access policies for applications, and best practices to protect the operating system.
+  </li>
+  <li>
+    <a href="https://nallino.net/stockage/security/Linux_Mint_Security.pdf">Security, Privacy and Anonymity in Linux Mint — Michel Nallino.</a><br>
+    A good and comprehensive work on Linux Mint security that can also be useful for other Linux distributions.
+  </li>
+  <li>
+    <a href="https://www.cisa.gov/topics/cybersecurity-best-practices">CISA — Cybersecurity Best Practices</a><br>
+    CISA (Certified Information Systems Auditor) provides information on cybersecurity best practices to help individuals and organizations implement preventative measures and manage cyber risks.
+  </li>
+</ul>
+
+</section>
+
+<hr>
+
+<!-- Start of cross-reference block for "Targeted Cyber Attacks on Users — How to Protect Your Linux System" -->
+<hr>
+<aside aria-label="Related materials">
+<p>Related pages:</p>
+<ul>
+
+    <li>
+		<a href="targeted-attack-analysis.html">
+			Analysis of the Detected Targeted Complex Attack
+		</a> — Description of the detected complex targeted attack.
+	</li>
+	<li>
+		<a href="information-and-behavioral-hygiene-for-working-with-a-pc.html">
+			Information and Behavioral Hygiene for Working with a PC
+		</a> — A basic practical guide to digital, behavioral, and information hygiene for personal computer users.
+	</li>
+    <li>
+		<a href="psychological-suppression-by-security-forces.html">
+			Psychological Suppression via the Disbelief Effect
+		</a> — analysis of manipulation tactics and protective strategies.
+	</li>
+    <li>
+		<a href="system-hardening-chronicles-targeted-attack.html">
+			System Hardening Chronicles: In Search of a Configuration Resilient to Targeted Attacks
+		</a> A real-world chronicle of defending against a targeted attack: documenting vulnerabilities, configurations, responses, and system hardening. From zero security to the search for resilient configurations. A technical report covering hardware, OS, AppArmor, nftables, OpenSnitch, Flatpak. For cybersecurity and InfoSec professionals.
+	</li>
+
+    <li>
+		<a href="android-system-hardening-chronicles-targeted-attack.html">
+			Android System Hardening Chronicles: In Search of a Configuration Resilient to Targeted Attacks
+		</a> Analysis of targeted attacks on Android devices (smartphone, tablet). Attacker gains full remote access to microphone, camera, and network traffic. Partial tablet protection via NetGuard. Supplement to 'System Hardening Chronicles'.
+	</li>
+	
+</ul>
+
+</aside>
+
+<!-- End of block -->
+
+</article>
+
+  <footer>
+    <!-- Intent and safety manifesto -->
+    <section aria-label="Content purpose and safety disclaimer">
+      <p style="margin-bottom: 1rem;">The materials on this website are dedicated to the analysis of cyber, social, and psychological security issues, countering totalitarian regimes, destructive sects, and pseudoscientific cults, as well as resisting individual manipulation mechanisms. Special attention is given to psychology, philosophy, and the sustainable development of individuals capable of consciously and effectively confronting these threats.</p>
+      <p style="margin-bottom: 1rem;">The content is distributed freely and is intended exclusively for educational, defensive research, and conscious practical application. The author adheres to the principles of scientific integrity and critical thinking.</p>
+    </section>
+
+    <!-- Metadata and CC0 license -->
+    <p>Author: <strong>blackcat568</strong>. Date of creation: <time datetime="2026-11-16">16.11.2026</time>.</p>
+    <p>License: <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener external" target="_blank">CC0 1.0 Universal (Public Domain)</a></p>
+  </footer>
+  
+</main>
+
+<!-- Модальное окно поиска. Связывается с кнопкой автоматически, если у обоих не указан атрибут instance -->
+<pagefind-config bundle-path="/CyberSecurityAndSocialEngineering/pagefind/"></pagefind-config>
+<pagefind-modal></pagefind-modal>
+
+<!-- Увеличение изображений по клику (одна картинка за раз, Esc/клик вне — закрыть) -->
+<script src="assets/js/zoom.js" defer></script>
+
+<!-- Кнопка «Копировать» у блоков кода: добавляет кнопку и копирует содержимое <code> в буфер обмена -->
+<script src="assets/js/copy-code.js" defer></script>
+
+</body>
+
+</html>

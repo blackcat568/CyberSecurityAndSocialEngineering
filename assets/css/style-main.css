@@ -322,7 +322,38 @@
     
     /* ===== Конец блока поля для кода ===== */
     
+    /* ===== Alert (предупреждение) ===== */
+    .alert strong::before {
+        content: "⚠️ ";          /* значок предупреждения */
+        margin-right: 0.5rem;
+    }
+    /* ===== END Alert ===== */
 
+    /* ===== Note (заметка) ===== */
+    .note {
+        position: relative;
+        background-color: #f0f8ff;   /* светло-голубой фон */
+        border: 1px solid #cce5ff;
+        padding: 1rem 1rem 1rem 3.5rem;
+        margin: 1rem 0;
+        border-radius: 6px;
+        color: #004085;              /* тёмно-синий текст */
+        font-size: 0.90rem;          /* чуть меньше основного */
+        text-align: left;            /* выравнивание по левому краю (только для .note) */
+        hyphens: auto;               /* переносы слов */
+        word-wrap: break-word;       /* перенос длинных слов */
+        overflow-wrap: break-word;   /* современный аналог word-wrap */
+        line-height: 1.5;            /* межстрочный интервал */
+    }
+
+    .note::before {
+        content: "📁";              /* значок папки */
+        position: absolute;
+        left: 1rem;
+        top: 1rem;
+        font-size: 1.5rem;
+    }
+    /* ===== END Note ===== */
     
     /* ===== Конец семантических блоков ===== */
 

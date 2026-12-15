@@ -327,12 +327,46 @@
     
     /* ===== Конец блока поля для кода ===== */
     
-    /* ===== Alert (предупреждение) ===== */
-    .alert strong::before {
-        content: "⚠️ ";          /* значок предупреждения */
-        margin-right: 0.5rem;
-    }
-    /* ===== END Alert ===== */
+/* ===== Alert (предупреждение) ===== */
+.alert {
+    position: relative;
+    background-color: #fff5f5;      /* светлый красновато-розовый фон */
+    border: none;                   /* убираем обводку со всех сторон, как у .note */
+    border-left: 5px solid #d93025; /* толстая сигнальная красная полоса слева */
+    padding: 1.1rem 1.4rem;         /* обычные симметричные отступы без сдвига под большую иконку */
+    margin: 1.5rem 0;
+    border-radius: 0 6px 6px 0;     /* скругление только справа */
+    color: #5c1612;                 /* глубокий тёмно-бордовый текст */
+    font-size: 0.95rem;
+    line-height: 1.55;
+    box-shadow: 0 2px 6px rgba(217, 48, 37, 0.08);
+}
+
+/* Значок ставится аккуратно перед текстом/заголовком внутри блока */
+.alert::before {
+    content: "⚠️ ВНИМАНИЕ";
+    display: block;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    color: #d93025;
+    margin-bottom: 0.4rem;
+}
+
+.alert p {
+    margin: 0.4rem 0;
+    text-align: left;
+}
+
+.alert p:first-child {
+    margin-top: 0;
+}
+
+.alert p:last-child {
+    margin-bottom: 0;
+}
+/* ===== END Alert ===== */
+
 
     /* ===== Note (заметка) ===== */
     .note {

@@ -17,7 +17,7 @@
     "isAccessibleForFree": true,
     "description": "A practical guide to protecting Linux systems against targeted cyberattacks and advanced persistent threats (APT). Describes real attack scenarios, risks for private users, and methods for hardening Debian and other Linux distributions.",
     "datePublished": "2026-05-01",
-    "dateModified": "<!-- DATE_START -->2026-12-15<!-- DATE_END -->",
+    "dateModified": "<!-- DATE_START -->2026-12-16<!-- DATE_END -->",
     "author": {
       "@type": "Person",
       "name": "blackcat568",
@@ -134,7 +134,7 @@
   </ul>
 </div>
 
-<p>Last updated: <!-- DATE_START -->2026-12-15<!-- DATE_END --></p>
+<p>Last updated: <!-- DATE_START -->2026-12-16<!-- DATE_END --></p>
 
 <!-- INTERACTIVE TABLE OF CONTENTS (start) -->
 <nav id="table-of-contents" aria-labelledby="section0">
@@ -268,7 +268,10 @@
 
     <p>Also, use complex passwords for both the regular user session and the superuser account — at least 16 characters for the user and at least 20 for the superuser or longer.</p>
 
-    <p><strong>Important:</strong> Do not hesitate to use long passwords. Apply them even if your PC or server is physically isolated. If access to the user or superuser session is not protected by strong, lengthy passwords, the entire Linux security architecture becomes meaningless.</p>
+    <div class="alert">
+    <strong>Important:</strong> Do not ignore to use long passwords. Apply them even if your PC or server is physically isolated. If access to the user or superuser session is not protected by strong, lengthy passwords, the entire Linux security architecture becomes meaningless.
+    </div>
+    
   </li>
 </ol>
 
@@ -670,7 +673,11 @@
 
     <p>If you handle confidential information on your computer and are in a high-risk zone for cyberattacks, consider using an additional layer of protection such as a <strong>hardware firewall</strong>.</p>
 
-    <p><strong>Important note on cost:</strong> In addition to the one-time cost of the device (starting from approximately $55), an annual paid subscription is required for threat intelligence updates. Therefore, this solution is economically justified primarily in two cases:</p>
+    <div class="note">
+    <strong>Important note on cost:</strong> In addition to the one-time cost of the device (starting from approximately $55), an annual paid subscription is required for threat intelligence updates. 
+    </div>
+    
+    <p>Therefore, this solution is economically justified primarily in two cases:</p>
 
     <ul>
       <li>You work with critically important information whose leakage is unacceptable (e.g., trade secrets, client personal data, unique developments, or if your professional activities involve sensitive data in fields such as law enforcement, military, legal practice, journalism, healthcare, and so on).</li>
@@ -690,9 +697,6 @@
 
     <p>A hardware firewall should be seamlessly integrated into your overall security architecture, forming a <strong>multi-layered (defense-in-depth) protection system.</strong> It is precisely such a system, where breaching one barrier does not lead to the compromise of the entire network, that poses the most serious challenge for attackers.</p>
 
-    <div class="note">
-      <p><em>Artificial intelligence tools, hardware authenticators, hardware firewalls and other tools not directly related to Debian/Linux are mentioned here as optional technical aids, not as an endorsement of any specific service, vendor, or product. The author does not engage in commercial promotion of any software, hardware, or services, but merely provides optional recommendations for measures that directly or indirectly enhance the security of operating system usage.</em></p>
-    </div>
   </li>
 </ol>
 
@@ -707,6 +711,10 @@
 </ol>
 
 <p><strong>And most importantly — give up the illusion of complete security. We live in conditions of a severe information war, and everyone must make efforts so that malicious actors cannot freely spy on desktops and servers.</strong></p>
+
+<div class="note">
+    <p><em>Artificial intelligence tools, hardware authenticators, hardware firewalls and other tools not directly related to Debian/Linux are mentioned here as optional technical aids, not as an endorsement of any specific service, vendor, or product. The author does not engage in commercial promotion of any software, hardware, or services, but merely provides optional recommendations for measures that directly or indirectly enhance the security of operating system usage.</em></p>
+</div>
 
 <p style="text-align: center; margin-top: 2rem;">
   <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>

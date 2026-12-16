@@ -17,7 +17,7 @@
     "isAccessibleForFree": true,
     "description": "Practical cases on configuring software and hardware: analyses of complex configuration tasks, non-standard situations, and solutions that fall outside the scope of the site's overview materials.",
     "datePublished": "2026-11-16",
-    "dateModified": "<!-- DATE_START -->2026-12-14<!-- DATE_END -->",
+    "dateModified": "<!-- DATE_START -->2026-12-16<!-- DATE_END -->",
     "author": {
       "@type": "Person",
       "name": "blackcat568",
@@ -124,8 +124,9 @@
 
 <h1>Technical tasks</h1>
 
-<p class="author-note" style="font-style: italic; color: #666; margin-top: -0.5em; margin-bottom: 1.5em; padding: 0.5em; background-color: #f9f9f9; border-radius: 4px;">
-  <strong>Important:</strong> This article reflects the personal position and conclusions of the author, formed on the basis of his personal experience and the conclusions drawn from it.</p>
+<div class="note">
+  <strong>Important:</strong> This article reflects the personal position and conclusions of the author, formed on the basis of his personal experience and the conclusions drawn from it.
+</div>
 
 <!-- INTERACTIVE TABLE OF CONTENTS (start) -->
 
@@ -949,7 +950,9 @@ fastboot reboot</code></pre>
 
 <p>Recommendation: it is better to buy a small syringe of thermal paste separately, since the thermal paste supplied with the cooler may not be enough, especially if the first attempt to install the heatsink is unsuccessful and you have to wipe off the thermal paste and reapply it, repeating the attempt.</p>
 
-<p><strong>Attention!</strong> If you need to loosen the heatsink retention clip, do so with extreme care. It is important to strike a balance: the clip's eyelets must reach the tabs (lugs) on the mounting bracket, while the clip itself must retain enough tension to press the cooler base firmly against the CPU's integrated heat spreader (IHS). Before loosening the clip, do a thorough test-fit. It is possible that the clip will latch onto the bracket normally. Do not bend it unless strictly necessary.</p>
+<div class="alert">
+<strong>Attention!</strong> If you need to loosen the heatsink retention clip, do so with extreme care. It is important to strike a balance: the clip's eyelets must reach the tabs (lugs) on the mounting bracket, while the clip itself must retain enough tension to press the cooler base firmly against the CPU's integrated heat spreader (IHS). Before loosening the clip, do a thorough test-fit. It is possible that the clip will latch onto the bracket normally. Do not bend it unless strictly necessary.
+</div>
 
 <p>Next, the 4-pin connector was cleaned of dust with a fine brush, since the fourth contact, not used by the 3-pin fan connector of the old cooler, was heavily dusted, which could have prevented correct connection of the connector. After that, the 4-pin fan plug of the new cooler was connected to the connector.</p>
 
@@ -1320,7 +1323,9 @@ fastboot reboot</code></pre>
 <li><strong>push</strong> — the command or logical combination of commands being applied.</li>
 </ul>
 
-<p><strong>Note:</strong> this example uses the unique paths and names of the author's site and repository. When using it, replace them with your own names and paths.</p>
+<div class="note">
+<strong>Note:</strong> this example uses the unique paths and names of the author's site and repository. When using it, replace them with your own names and paths.
+</div>
 
 <p>Aliases:</p>
 
@@ -1495,8 +1500,9 @@ grep -rc '&lt;div style="color:#444;font-size:0.95rem;"&gt;' --include="*.html" 
 
 <p>Below are the script codes with comments.</p>
 
-<p><strong>Attention!</strong> The scripts contain a <code>CONFIG</code> block <br>(between the lines <br><code># ==================== CONFIG ====================</code><br> and<br> <code># ================================================</code>)<br> with the author's individual examples. When using the scripts, configure this block for your specific task.</p>
-
+<div class="note">
+<strong>Attention!</strong> The scripts contain a <code>CONFIG</code> block <br>(between the lines <br><code># ==================== CONFIG ====================</code><br> and<br> <code># ================================================</code>)<br> with the author's individual examples. When using the scripts, configure this block for your specific task.
+</div>
 
 
 <p><strong>Script "insert after"</strong></p>
@@ -2629,7 +2635,9 @@ jobs:
 
 <p>After that, the automation worked correctly. As can be seen from the screenshots, the script ran correctly: the IndexNow response — <code>HTTP status: 200</code>. The code <code>200</code> means that the request was accepted, the key was verified, and the URL was submitted to the search engines supporting IndexNow. (The code <code>202</code> would also be a success — it means "accepted, key is still being verified", but <code>200</code> is the best result.)</p>
 
-<p><strong>Attention!</strong> With such a switch, site deployment becomes fully dependent on the user script from chapter 3.6 — or another user workflow supporting the deployment function (for example, via <code>actions/deploy-pages</code>). Do not perform this switch if you do not have your own deployment script: without it, the site will stop updating.</p>
+<div class="alert">
+<strong>Attention!</strong> With such a switch, site deployment becomes fully dependent on the user script from chapter 3.6 — or another user workflow supporting the deployment function (for example, via <code>actions/deploy-pages</code>). Do not perform this switch if you do not have your own deployment script: without it, the site will stop updating.
+</div>
 
 <p style="text-align: center; margin-top: 2rem;">
   <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>

@@ -557,6 +557,17 @@
             width: 100%;
         }
     }
+    
+    /* ===== Site navigation (header) ===== */
+    .site-nav {
+        max-width: 860px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+    }
+    /* ===== END Site navigation ===== */
 
     /* Мобильная адаптация из образца 1 (до 480px) — дополняет блок выше */
     @media (max-width: 480px) {

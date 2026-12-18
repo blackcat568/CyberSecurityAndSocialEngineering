@@ -417,7 +417,12 @@
     /* ===== END Header styles ===== */
     
     
-    /* ===== Tables ===== */
+/* ===== Tables ===== */
+
+/* table-scroll — обёртка для горизонтальной прокрутки широких таблиц на узких экранах */
+/* table-tech — техническая таблица: фон #f5f5f0, рамки #c0c0b0, шапка #d0d0c0, отступы 0.75rem */
+/* table-history — историческая таблица: фон #f5f5f0, рамки #d0d0c0, шапка #e8e8e0, caption курсивом */
+/* table-console — консольная таблица: без рамок вокруг ячеек, горизонтальные линии, числа моноширинные */
 
 /* ===== Table scroll wrapper ===== */
 .table-scroll {
@@ -472,6 +477,41 @@
     color: #4a4a40;
 }
 /* ===== END Historical table ===== */
+
+/* ===== Console table ===== */
+.table-console {
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+    width: auto;
+    min-width: 400px;
+}
+.table-console thead tr {
+    background: #f0f0f0;
+    border-bottom: 2px solid #ccc;
+}
+.table-console th {
+    padding: 0.5rem 1rem;
+    text-align: left;
+    font-weight: 600;
+}
+.table-console th.num,
+.table-console td.num {
+    text-align: right;
+}
+.table-console tbody tr {
+    border-bottom: 1px solid #e0e0e0;
+}
+.table-console td {
+    padding: 0.5rem 1rem;
+}
+.table-console td.num {
+    font-family: monospace;
+}
+.table-console td.label {
+    font-weight: 500;
+}
+/* ===== END Console table ===== */
 
 /* ===== END Tables ===== */
 

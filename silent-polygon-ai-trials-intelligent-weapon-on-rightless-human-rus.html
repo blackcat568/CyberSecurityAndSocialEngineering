@@ -436,22 +436,22 @@
 <p>Оператор постепенно повышает психологическое давление, пока целевой объект не начинает совершать резкие, непредсказуемые действия, либо, наоборот, не начинает давать резкий отпор.</p>
 
 <p><strong>Ключевые характеристики:</strong></p>
-<table style="width: 100%; border-collapse: collapse; margin: 1rem 0; background: #f5f5f0;">
-  <tr style="background: #d0d0c0;">
-    <th style="padding: 0.75rem; border: 1px solid #c0c0b0; text-align: left;">Параметр</th>
-    <th style="padding: 0.75rem; border: 1px solid #c0c0b0; text-align: left;">Значение</th>
+<table class="table-tech">
+  <tr>
+    <th>Параметр</th>
+    <th>Значение</th>
   </tr>
   <tr>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Частота наблюдений</td>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Многократно, систематически</td>
+    <td>Частота наблюдений</td>
+    <td>Многократно, систематически</td>
   </tr>
   <tr>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Временной интервал</td>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">От нескольких часов до нескольких дней</td>
+    <td>Временной интервал</td>
+    <td>От нескольких часов до нескольких дней</td>
   </tr>
   <tr>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Условие прекращения эскалации</td>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Появление резкой, нестандартной реакции объекта</td>
+    <td>Условие прекращения эскалации</td>
+    <td>Появление резкой, нестандартной реакции объекта</td>
   </tr>
 </table>
 
@@ -556,27 +556,31 @@ f
 
 <p><strong><i>D. Связь с техниками тренировки ИИ</i></strong></p>
 
-<table style="width: 100%; border-collapse: collapse; margin: 1rem 0; background: #f5f5f0;">
-  <tr style="background: #d0d0c0;">
-    <th style="padding: 0.75rem; border: 1px solid #c0c0b0; text-align: left;">Техника</th>
-    <th style="padding: 0.75rem; border: 1px solid #c0c0b0; text-align: left;">Описание</th>
-  </tr>
-  <tr>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;"><strong>Reinforcement Learning with Human Feedback (RLHF) — Adversarial variant</strong></td>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">ИИ учится на реакции объекта:<br>чрезмерное давление → негативный исход (потеря контакта);<br>слабое давление → недостаток данных;<br>оптимальное давление → максимальная обратная связь.</td>
-  </tr>
-  <tr>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;"><strong>Exploration vs. Exploitation trade-off</strong></td>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Система «исследует» (explores) границы допустимого, а затем «эксплуатирует» (exploits) найденный оптимальный уровень давления.</td>
-  </tr>
-  <tr>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;"><strong>Threshold Detection (пороговая чувствительность)</strong></td>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">ИИ запоминает точку, где объект даёт отпор или ломается, и в будущих атаках удерживается чуть ниже этого порога.</td>
-  </tr>
-  <tr>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;"><strong>Emotional Regulation Training для ИИ</strong></td>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Алгоритм учится распознавать ранние признаки потери управления у жертвы и своевременно давать команду операторам на откат давления.</td>
-  </tr>
+<table class="table-tech">
+  <thead>
+    <tr>
+      <th>Техника</th>
+      <th>Описание</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Reinforcement Learning with Human Feedback (RLHF) — Adversarial variant</strong></td>
+      <td>ИИ учится на реакции объекта:<br>чрезмерное давление → негативный исход (потеря контакта);<br>слабое давление → недостаток данных;<br>оптимальное давление → максимальная обратная связь.</td>
+    </tr>
+    <tr>
+      <td><strong>Exploration vs. Exploitation trade-off</strong></td>
+      <td>Система «исследует» (explores) границы допустимого, а затем «эксплуатирует» (exploits) найденный оптимальный уровень давления.</td>
+    </tr>
+    <tr>
+      <td><strong>Threshold Detection (пороговая чувствительность)</strong></td>
+      <td>ИИ запоминает точку, где объект даёт отпор или ломается, и в будущих атаках удерживается чуть ниже этого порога.</td>
+    </tr>
+    <tr>
+      <td><strong>Emotional Regulation Training для ИИ</strong></td>
+      <td>Алгоритм учится распознавать ранние признаки потери управления у жертвы и своевременно давать команду операторам на откат давления.</td>
+    </tr>
+  </tbody>
 </table>
 
 <hr>
@@ -789,23 +793,28 @@ f
 <p>Этот паттерн выражается следующим образом: операторы 2-го порядка по указанию оператора 1-го порядка (координатора и нанимателя), который ранее потерпел неудачу с агрессивной атакой, внезапно резко меняют тон своих постов (<a href="#sudden-tone-shift">как уже описано в пункте «Внезапная резкая смена тона оператора»</a>) и переходят к обольщению целевого объекта. Они начинают чрезвычайно активно хвалить объект, воспевать его достижения и личные качества.</p>
 
 <p><strong>Ключевые характеристики:</strong></p>
-<table style="width: 100%; border-collapse: collapse; margin: 1rem 0; background: #f5f5f0;">
-  <tr style="background: #d0d0c0;">
-    <th style="padding: 0.75rem; border: 1px solid #c0c0b0; text-align: left;">Параметр</th>
-    <th style="padding: 0.75rem; border: 1px solid #c0c0b0; text-align: left;">Значение</th>
-  </tr>
-  <tr>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Тип атаки</td>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Неагрессивная, комплиментарная, «атака лояльностью»</td>
-  </tr>
-  <tr>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Условие применения</td>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Провал агрессивной атаки или заход системы в тупик</td>
-  </tr>
-  <tr>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Цель</td>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Расслабление объекта, потеря бдительности, создание ложной самоуверенности</td>
-  </tr>
+
+<table class="table-tech">
+  <thead>
+    <tr>
+      <th>Параметр</th>
+      <th>Значение</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Тип атаки</td>
+      <td>Неагрессивная, комплиментарная, «атака лояльностью»</td>
+    </tr>
+    <tr>
+      <td>Условие применения</td>
+      <td>Провал агрессивной атаки или заход системы в тупик</td>
+    </tr>
+    <tr>
+      <td>Цель</td>
+      <td>Расслабление объекта, потеря бдительности, создание ложной самоуверенности</td>
+    </tr>
+  </tbody>
 </table>
 
 <hr>
@@ -866,22 +875,26 @@ f
 
 <p>Данная двухфазная комбинированная атака направлена на <strong>подрыв у целевого объекта уверенности в себе</strong> (<a href="#countering-self-confidence-undermining">подробнее в главе «Противодействие подрыву уверенности в себе»</a>).</p>
 
-<table style="width: 100%; border-collapse: collapse; margin: 1rem 0; background: #f5f5f0;">
-  <tr style="background: #d0d0c0;">
-    <th style="padding: 0.75rem; border: 1px solid #c0c0b0; text-align: left;">Фаза</th>
-    <th style="padding: 0.75rem; border: 1px solid #c0c0b0; text-align: left;">Действие врага</th>
-    <th style="padding: 0.75rem; border: 1px solid #c0c0b0; text-align: left;">Ожидаемая реакция жертвы</th>
-  </tr>
-  <tr>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">1-я (обольщение)</td>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Чрезмерная похвала, воспевание достижений, лесть</td>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Расслабление, потеря бдительности, ложная самоуверенность</td>
-  </tr>
-  <tr>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">2-я (удар)</td>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Резкая критика, дискредитация, подавление</td>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Деморализация, подрыв уверенности в себе</td>
-  </tr>
+<table class="table-tech">
+  <thead>
+    <tr>
+      <th>Фаза</th>
+      <th>Действие врага</th>
+      <th>Ожидаемая реакция жертвы</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1-я (обольщение)</td>
+      <td>Чрезмерная похвала, воспевание достижений, лесть</td>
+      <td>Расслабление, потеря бдительности, ложная самоуверенность</td>
+    </tr>
+    <tr>
+      <td>2-я (удар)</td>
+      <td>Резкая критика, дискредитация, подавление</td>
+      <td>Деморализация, подрыв уверенности в себе</td>
+    </tr>
+  </tbody>
 </table>
 
 <hr>
@@ -1365,23 +1378,27 @@ f
 
 <p>Автор заметил следующий повторяющийся поведенческий паттерн операторов:</p>
 
-<table style="width: 100%; border-collapse: collapse; margin: 1rem 0; background: #f5f5f0;">
-  <tr style="background: #d0d0c0;">
-    <th style="padding: 0.75rem; border: 1px solid #c0c0b0; text-align: left;">Действие автора</th>
-    <th style="padding: 0.75rem; border: 1px solid #c0c0b0; text-align: left;">Реакция оператора</th>
-   </tr>
-   <tr>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Корректирует пост (удаляет часть, заменяет другой)</td>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Реагирует именно на <strong>удалённую/заменённую</strong> часть, а не на финальную версию</td>
-   </tr>
-   <tr>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Публикует черновик, затем удаляет и дорабатывает в чистовик</td>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Особенно остро реагирует на <strong>опубликованный, но затем удалённый/изменённый черновой материал</strong></td>
-   </tr>
-   <tr>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Удаляет часть поста / весь пост без замены / переработки в чистовик</td>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Реагирует на удалённый фрагмент / пост</td>
-   </tr>
+<table class="table-tech">
+  <thead>
+    <tr>
+      <th>Действие автора</th>
+      <th>Реакция оператора</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Корректирует пост (удаляет часть, заменяет другой)</td>
+      <td>Реагирует именно на <strong>удалённую/заменённую</strong> часть, а не на финальную версию</td>
+    </tr>
+    <tr>
+      <td>Публикует черновик, затем удаляет и дорабатывает в чистовик</td>
+      <td>Особенно остро реагирует на <strong>опубликованный, но затем удалённый/изменённый черновой материал</strong></td>
+    </tr>
+    <tr>
+      <td>Удаляет часть поста / весь пост без замены / переработки в чистовик</td>
+      <td>Реагирует на удалённый фрагмент / пост</td>
+    </tr>
+  </tbody>
 </table>
 
 <p><strong>Частота:</strong> Сотни повторений — один из наиболее часто повторяющихся паттернов.</p>
@@ -1408,27 +1425,31 @@ f
 
 <p><strong><i>C. Связь с техниками тренировки ИИ</i></strong></p>
 
-<table style="width: 100%; border-collapse: collapse; margin: 1rem 0; background: #f5f5f0;">
-  <tr style="background: #d0d0c0;">
-    <th style="padding: 0.75rem; border: 1px solid #c0c0b0; text-align: left;">Техника</th>
-    <th style="padding: 0.75rem; border: 1px solid #c0c0b0; text-align: left;">Описание</th>
-   </tr>
-   <tr>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;"><strong>Difference Learning / Delta Training</strong></td>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">ИИ обучается на разнице между двумя версиями одного текста (черновик → чистовик). Дельта — это «метка уязвимости».</td>
-   </tr>
-   <tr>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;"><strong>Latent Semantic Analysis (LSA) — Adversarial variant</strong></td>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Система извлекает скрытые смыслы из факта удаления/замены. Удалённый/заменённый текст рассматривается как «истинное намерение».</td>
-   </tr>
-   <tr>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;"><strong>Reinforcement Learning from Revisions</strong></td>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">ИИ получает «награду» за успешное предсказание, какой именно фрагмент будет удалён или изменён.</td>
-   </tr>
-   <tr>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;"><strong>Self-Censorship Detection</strong></td>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">Алгоритм учится распознавать моменты, когда автор сознательно ограничивает свою экспрессию — маркер страха или осознания уязвимости.</td>
-   </tr>
+<table class="table-tech">
+  <thead>
+    <tr>
+      <th>Техника</th>
+      <th>Описание</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Difference Learning / Delta Training</strong></td>
+      <td>ИИ обучается на разнице между двумя версиями одного текста (черновик → чистовик). Дельта — это «метка уязвимости».</td>
+    </tr>
+    <tr>
+      <td><strong>Latent Semantic Analysis (LSA) — Adversarial variant</strong></td>
+      <td>Система извлекает скрытые смыслы из факта удаления/замены. Удалённый/заменённый текст рассматривается как «истинное намерение».</td>
+    </tr>
+    <tr>
+      <td><strong>Reinforcement Learning from Revisions</strong></td>
+      <td>ИИ получает «награду» за успешное предсказание, какой именно фрагмент будет удалён или изменён.</td>
+    </tr>
+    <tr>
+      <td><strong>Self-Censorship Detection</strong></td>
+      <td>Алгоритм учится распознавать моменты, когда автор сознательно ограничивает свою экспрессию — маркер страха или осознания уязвимости.</td>
+    </tr>
+  </tbody>
 </table>
 
 <p><strong>Пример из жизни автора (реальный случай)</strong></p>
@@ -1609,23 +1630,27 @@ f
 
 <p>Описанная ситуация относится к следующим типам выделения сущностей и задачам машинного обучения:</p>
 
-<table style="width: 100%; border-collapse: collapse; margin: 1rem 0; background: #f5f5f0;">
-  <tr style="background: #d0d0c0;">
-    <th style="padding: 0.75rem; border: 1px solid #c0c0b0; text-align: left;">Тип выделения сущностей</th>
-    <th style="padding: 0.75rem; border: 1px solid #c0c0b0; text-align: left;">Описание</th>
-  </tr>
-  <tr>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;"><strong>Концептуальное выделение (Concept Extraction)</strong></td>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">ИИ выделяет не просто ключевые слова, а <strong>главный образ, тему, идею</strong> текста (деньги, война, смерть и т.д.). Это уровень абстракции, а не простой поиск именованных сущностей.</td>
-  </tr>
-  <tr>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;"><strong>Семантическое выделение (Semantic Extraction)</strong></td>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">ИИ анализирует <strong>смысловые связи</strong> между элементами текста, определяет, как именно главный образ связан с контекстом мышления автора.</td>
-  </tr>
-  <tr>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;"><strong>Мультимодальное выделение (Multimodal Extraction)</strong></td>
-    <td style="padding: 0.75rem; border: 1px solid #c0c0b0;">ИИ связывает текстовую информацию с визуальными элементами (кадры видео, стенограмма с таймкодами), что указывает на <strong>мультимодальное обучение</strong>.</td>
-  </tr>
+<table class="table-tech">
+  <thead>
+    <tr>
+      <th>Тип выделения сущностей</th>
+      <th>Описание</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Концептуальное выделение (Concept Extraction)</strong></td>
+      <td>ИИ выделяет не просто ключевые слова, а <strong>главный образ, тему, идею</strong> текста (деньги, война, смерть и т.д.). Это уровень абстракции, а не простой поиск именованных сущностей.</td>
+    </tr>
+    <tr>
+      <td><strong>Семантическое выделение (Semantic Extraction)</strong></td>
+      <td>ИИ анализирует <strong>смысловые связи</strong> между элементами текста, определяет, как именно главный образ связан с контекстом мышления автора.</td>
+    </tr>
+    <tr>
+      <td><strong>Мультимодальное выделение (Multimodal Extraction)</strong></td>
+      <td>ИИ связывает текстовую информацию с визуальными элементами (кадры видео, стенограмма с таймкодами), что указывает на <strong>мультимодальное обучение</strong>.</td>
+    </tr>
+  </tbody>
 </table>
 
 <hr>

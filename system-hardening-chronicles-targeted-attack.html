@@ -261,8 +261,8 @@
     </ul>
 </nav>
 
-<details style="margin: 1.5rem 0; padding: 0.5rem; background: #f5f5f0; border-radius: 4px;">
-  <summary style="cursor: pointer; font-weight: bold; padding: 0.5rem;">📋 TL;DR — Summary</summary>
+<details class="tldr-box">
+  <summary class="tldr-summary">📋 TL;DR — Summary</summary>
   <p><strong>What this article is about:</strong> A chronicle of system hardening in response to a targeted attack. Description of the initial configuration, the attack itself, and the enhanced configurations 2, 3 and 4 with detailed settings for nftables, sysctl, AppArmor, OpenSnitch, Flatpak, USBGuard, and Quad9 DNS. Status of configuration testing.</p>
 </details>
 
@@ -426,8 +426,8 @@ Achieve a configuration resilient to targeted attacks, followed by publication o
 
 <!-- Конец подсекции H3 1.5-->
 
-<details style="margin: 1.5rem 0; padding: 0.5rem; background: #f5f5f0; border-radius: 4px;">
-  <summary style="cursor: pointer; font-weight: bold; padding: 0.5rem;">📋 TL;DR — Introduction</summary>
+<details class="tldr-box">
+  <summary class="tldr-summary">📋 TL;DR — Introduction</summary>
   <ul>
     <li><strong>Key points:</strong> Adversary has ≥20 years of experience. Initial configuration was not secure. Attack combines metaphysical rhetoric with technical methods. Scientific-technical analysis is an effective countermeasure. Strategy: documentation and hardening.</li>
     <li><strong>Summary:</strong> Initial security posture is low. Attack began February–March 2011. Adversary experience ≥20 years. Countermeasure: scientific-technical analysis and hardening. Indicator of effectiveness: increase in attack intensity.</li>
@@ -1480,8 +1480,8 @@ Compiled with support for: Linux audit, Libcapng, Seccomp, Systemd, Umockdev</p>
 
 <!-- Конец подсекции H5 2.2.2-G -->
 
-<details style="margin: 1.5rem 0; padding: 0.5rem; background: #f5f5f0; border-radius: 4px;">
-  <summary style="cursor: pointer; font-weight: bold; padding: 0.5rem;">📋 TL;DR — 2.2.2 Configuration 2 Software</summary>
+<details class="tldr-box">
+  <summary class="tldr-summary">📋 TL;DR — 2.2.2 Configuration 2 Software</summary>
   <ul>
     <li><strong>2.2.2-A Main parameters:</strong> Debian 13 (Trixie), kernel 6.12.74, GNOME 48.7 / Wayland.</li>
     <li><strong>2.2.2-B nftables:</strong> Strict firewall configuration: INPUT and OUTPUT policies set to ACCEPT with limitations, FORWARD — ACCEPT. Blocking botnets, suspicious flags, spoofing. Only necessary ports allowed.</li>
@@ -4331,8 +4331,8 @@ if __name__ == "__main__":
 </section>
 <!-- End of subsection H5 2.3.2-H -->
 
-<details style="margin: 1.5rem 0; padding: 0.5rem; background: #f5f5f0; border-radius: 4px;">
-  <summary style="cursor: pointer; font-weight: bold; padding: 0.5rem;">📋 TL;DR — 2.3.2 Configuration 3 Software</summary>
+<details class="tldr-box">
+  <summary class="tldr-summary">📋 TL;DR — 2.3.2 Configuration 3 Software</summary>
   <ul>
     <li><strong>2.3.2-A Introduction:</strong> Dropped OpenSnitch due to conflicts with nftables (rule overwriting, priority conflicts, policy replacement). Focus on strengthening nftables as Debian 13's native mechanism.</li>
     <li><strong>2.3.2-B Strategic logic:</strong> Blocking the maximum number of attack vectors as a deterrence method. Shift from port-based filtering to IP-based filtering to counter firmware malware that masks its traffic as legitimate.</li>
@@ -5887,8 +5887,8 @@ shutdown_lifetime 5 seconds
 
 <!-- End of subsection H5 2.4.2-D -->
 
-<details style="margin: 1.5rem 0; padding: 0.5rem; background: #f5f5f0; border-radius: 4px;">
-  <summary style="cursor: pointer; font-weight: bold; padding: 0.5rem;">📋 TL;DR — 2.4.2 Configuration 4 Software</summary>
+<details class="tldr-box">
+  <summary class="tldr-summary">📋 TL;DR — 2.4.2 Configuration 4 Software</summary>
   <ul>
     <li></li>
   </ul>
@@ -5923,8 +5923,8 @@ shutdown_lifetime 5 seconds
 
 <!-- End of H4 subsection 2.4 -->
 
-<details style="margin: 1.5rem 0; padding: 0.5rem; background: #f5f5f0; border-radius: 4px;">
-  <summary style="cursor: pointer; font-weight: bold; padding: 0.5rem;">📋 TL;DR — Hardening Chronicle and Attacks</summary>
+<details class="tldr-box">
+  <summary class="tldr-summary">📋 TL;DR — Hardening Chronicle and Attacks</summary>
   <ul>
     <li><strong>CONFIGURATION 1 (Debian 12/MATE):</strong> Attack on 2026-12-25 — compromise confirmed (reading correspondence, KeePassXC, access to images). System wiped.</li>
     <li><strong>CONFIGURATION 2 (Debian 13/GNOME/Wayland):</strong> Hardening: Flatpak isolation, strict nftables, OpenSnitch with rules, AppArmor, USBGuard. Result: not all vulnerabilities closed.</li>

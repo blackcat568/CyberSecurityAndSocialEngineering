@@ -391,6 +391,89 @@
     /* ===== END Note ===== */
     
     /* ===== Конец семантических блоков ===== */
+    
+        /* ===== Header styles ===== */
+    
+    /* ===== Site navigation (header) ===== */
+    .site-nav {
+        max-width: 860px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+    }
+    /* ===== END Site navigation ===== */
+    
+    /* ===== Header navigation links ===== */
+    .nav-link {
+        font-weight: 700;
+        color: #0366d6;
+        text-decoration: none;
+        font-size: 1rem;
+    }
+    /* ===== END Header navigation links ===== */
+    
+    /* ===== END Header styles ===== */
+    
+    
+    /* ===== Tables ===== */
+
+/* ===== Table scroll wrapper ===== */
+.table-scroll {
+    margin: 1.5rem 0;
+    overflow-x: auto;
+}
+/* ===== END Table scroll wrapper ===== */
+
+/* ===== Technical table ===== */
+.table-tech {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    background: #f5f5f0;
+}
+.table-tech thead tr {
+    background: #d0d0c0;
+}
+.table-tech th,
+.table-tech td {
+    padding: 0.75rem;
+    border: 1px solid #c0c0b0;
+}
+.table-tech th {
+    text-align: left;
+}
+/* ===== END Technical table ===== */
+
+/* ===== Historical table ===== */
+.table-history {
+    width: 100%;
+    border-collapse: collapse;
+    background: #f5f5f0;
+    border: 1px solid #d0d0c0;
+    font-size: 0.85rem;
+    margin: 0 auto;
+}
+.table-history th {
+    padding: 10px;
+    border: 1px solid #d0d0c0;
+    background: #e8e8e0;
+    text-align: left;
+}
+.table-history td {
+    padding: 8px;
+    border: 1px solid #d0d0c0;
+}
+.table-history caption {
+    text-align: left;
+    margin-bottom: 0.5rem;
+    font-style: italic;
+    color: #4a4a40;
+}
+/* ===== END Historical table ===== */
+
+/* ===== END Tables ===== */
 
 
 /* ===== Серый фон текста страницы ===== */
@@ -558,29 +641,6 @@
         }
     }
     
-    /* ===== Header styles ===== */
-    
-    /* ===== Site navigation (header) ===== */
-    .site-nav {
-        max-width: 860px;
-        margin: 0 auto;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 8px;
-    }
-    /* ===== END Site navigation ===== */
-    
-    /* ===== Header navigation links ===== */
-    .nav-link {
-        font-weight: 700;
-        color: #0366d6;
-        text-decoration: none;
-        font-size: 1rem;
-    }
-    /* ===== END Header navigation links ===== */
-    
-    /* ===== END Header styles ===== */
 
     /* Мобильная адаптация из образца 1 (до 480px) — дополняет блок выше */
     @media (max-width: 480px) {

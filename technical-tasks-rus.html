@@ -216,8 +216,8 @@
 <p>В качестве целевой системы была выбрана LineageOS 18.1 на базе Android 11. Установка Google Apps (GApps) изначально не планировалась.</p>
 <p>Перед изменением системы было решено создать резервную копию внутреннего накопителя, проверить совместимость прошивки и использовать временную загрузку TWRP, не устанавливая кастомное recovery в постоянный раздел устройства.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Вернуться к содержанию</a>
 </p>
 
 </section> <!-- /Конец подглавы H4 -->
@@ -249,8 +249,8 @@ TB-8504X
 Lenovo TB-8504X</code></pre>
 <p>Устройство определялось компьютером как <code>HGAGWPMF</code>.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Вернуться к содержанию</a>
 </p>
 
 </section> <!-- /Конец подглавы H4 -->
@@ -283,8 +283,8 @@ No errors detected in compressed data.</code></pre>
 <p>По анализу установочного скрипта архив предназначен для устройств семейства TB-8504X/TB-8504F. Скрипт использует механизм <code>block_image_update</code> для записи системного раздела и также устанавливает образ загрузки. По изученному скрипту разделы recovery и data не должны форматироваться.</p>
 <p>Таким образом, на этапе проверки архива явных ошибок структуры ZIP или несовпадения идентификатора устройства обнаружено не было.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Вернуться к содержанию</a>
 </p>
 
 </section> <!-- /Конец подглавы H4 -->
@@ -318,8 +318,8 @@ fastboot: error: Command failed</code></pre>
 HGAGWPMF recovery</code></pre>
 <p>При первом запуске TWRP было выбрано разрешение модификации системных разделов — <em>Swipe to Allow Modifications</em>, а не режим только для чтения.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Вернуться к содержанию</a>
 </p>
 
 </section> <!-- /Конец подглавы H4 -->
@@ -344,8 +344,8 @@ HGAGWPMF recovery</code></pre>
 <p><strong>Ограничение резервной копии:</strong> побайтовое сравнение образа с исходным накопителем не выполнялось. Поэтому наличие файла полной копии подтверждено, но его абсолютная побайтовая достоверность не установлена. Образ не следует считать проверенным способом восстановления без дополнительных проверок.</p>
 <p>Файл резервной копии содержит не только пользовательские данные, но и системные разделы, загрузочные данные и разделы, связанные с модемом. Его нельзя бездумно записывать обратно на устройство целиком: восстановление полного образа требует отдельной проверки состояния накопителя и понимания последствий.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Вернуться к содержанию</a>
 </p>
 
 </section> <!-- /Конец подглавы H4 -->
@@ -399,8 +399,8 @@ HGAGWPMF recovery</code></pre>
 <pre><code>/dev/block/bootdevice/by-name/system</code></pre>
 <p>Она указывает на <code>/dev/block/mmcblk0p25</code>.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Вернуться к содержанию</a>
 </p>
 
 </section> <!-- /Конец подглавы H4 -->
@@ -434,8 +434,8 @@ writing 1024 blocks of new data</code></pre>
 <p>Прогресс установки прекращался. Полоса прогресса в TWRP не двигалась, а последняя строка журнала оставалась неизменной.</p>
 <p>Первоначально было необходимо установить, действительно ли установщик выполняет длительную операцию или полностью завис. Для этого были проверены состояние процесса, его системные счётчики и статистика блочного устройства.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Вернуться к содержанию</a>
 </p>
 
 </section> <!-- /Конец подглавы H4 -->
@@ -470,8 +470,8 @@ cancelled_write_bytes: 0</code></pre>
 <p>Это подтверждает, что процесс установщика непосредственно работал с системным разделом внутреннего накопителя.</p>
 <p>Значение <code>write_bytes: 4194304</code> указывает на учтённые 4 MiB записи процессом. Оно не доказывает, что все эти данные успешно записаны на физический носитель.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Вернуться к содержанию</a>
 </p>
 
 </section> <!-- /Конец подглавы H4 -->
@@ -492,8 +492,8 @@ root  994  338  ...  wait_on_page_bit  ...  D updater</code></pre>
 <p>Аналогичная ситуация наблюдалась ранее при диагностике файловой системы: процессы <code>e2fsck</code> также зависали в состоянии <code>D</code>.</p>
 <p>Автор не видит целесообразности описывать длительный процесс диагностики, так как это растянуло бы статью и снизило бы ее пригодность для анализа. Целесообразне перейти к описанию удачного решения проблемы.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Вернуться к содержанию</a>
 </p>
 
 </section> <!-- /Конец подглавы H4 -->
@@ -525,8 +525,8 @@ root  994  338  ...  wait_on_page_bit  ...  D updater</code></pre>
 <p><strong>Техническая причина сбоя:</strong></p>
 <p>На устройствах с небольшим объемом оперативной памяти (2 ГБ) при распаковке тяжелого образа system.new.dat.br (сжатие Brotli) внутри среды TWRP возникает нехватка ОЗУ (OOM) либо конфликт при монтировании раздела /system_root (ошибка: Failed to mount '/system_root' (Invalid argument)). В результате встроенный декодер TWRP уходит в бесконечный цикл.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Вернуться к содержанию</a>
 </p>
 
 </section> <!-- /Конец подглавы H4 -->
@@ -543,8 +543,8 @@ root  994  338  ...  wait_on_page_bit  ...  D updater</code></pre>
   <li>Готовые образы ядра (boot.img) и системы (system.img) были записаны напрямую в разделы внутренней флеш-памяти (eMMC) планшета через низкоуровневый протокол Fastboot.</li>
 </ol>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Вернуться к содержанию</a>
 </p>
 
 </section> <!-- /Конец подглавы H4 -->
@@ -709,8 +709,8 @@ fastboot reboot</code></pre>
   </figure>
 </div>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Вернуться к содержанию</a>
 </p>
 
 </section> <!-- /Конец подглавы H4 -->
@@ -723,8 +723,8 @@ fastboot reboot</code></pre>
 <h4 id="section1-3-4">1.3.4. Выводы и рекомендации на будущее</h4>
 <p>Для устройств серии Lenovo Tab 4 (TB-8504) при установке кастомных прошивок Android 10/11 метод прямой прошивки через <code>fastboot flash</code> является наиболее стабильным и безопасным.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Вернуться к содержанию</a>
 </p>
 
 </section> <!-- /Конец подглавы H4 -->
@@ -1083,8 +1083,8 @@ fastboot reboot</code></pre>
 
 <p>Таким образом, даже если у вас нет возможности купить новый системный блок, самостоятельный (либо силами сервисного центра) апгрейд вашего собственного старого или купленного б/у системного блока может помочь получить работающий ПК за гораздо меньшую сумму. В свою очередь, установка современного дистрибутива Linux с легковесным рабочим окружением (например, XFCE) в сочетании с апгрейдом аппаратной части обеспечивает плавную работу системы без задержек даже на устаревшей платформе.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Вернуться к содержанию</a>
 </p>
 
 <details style="margin: 1.5rem 0; padding: 0.5rem; background: #f5f5f0; border-radius: 4px;"> <summary style="cursor: pointer; font-weight: bold; padding: 0.5rem;">📋 TL;DR — Общий итог</summary> 
@@ -1310,8 +1310,8 @@ fastboot reboot</code></pre>
 
 <p>Поэтому — выносите стили, скрипты и прочие подобные элементы, не имеющие отношения к важной информации на самой странице, в отдельные файлы. Это, как показала практика, повышает шансы страницы на быструю индексацию.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Вернуться к содержанию</a>
 </p>
 
 </section> <!-- /Конец подсекции 3.1 -->
@@ -1459,8 +1459,8 @@ log_message "=== Готово ==="
 
 <p>То же самое происходит с резервной рабочей копией. Перед внесением новых правок в основную рабочую копию вы можете запустить скрипт для обновления зеркальной копии и резервной рабочей копии.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Вернуться к содержанию</a>
 </p>
 
 </section> <!-- /Конец подсекции 3.2 -->
@@ -1901,8 +1901,8 @@ if __name__ == "__main__":
 
 <p>При push скрипты будут скопированы в репозиторий, но это не причинит работе сайта никакого вреда: GitHub Pages не исполняет Python-скрипты, а сами скрипты не подключены к HTML-страницам.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Вернуться к содержанию</a>
 </p>
 
 </section> <!-- /Конец подсекции 3.3 -->
@@ -2258,8 +2258,8 @@ if __name__ == "__main__":
 </code></pre>
 </div>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Вернуться к содержанию</a>
 </p>
 
 </section> <!-- /Конец подсекции 3.4 -->
@@ -2362,8 +2362,8 @@ To https://github.com/blackcat568/CyberSecurityAndSocialEngineering.git
 
 <p>Таким образом, дата обновляется автоматически и не требует трудоёмкого ручного обновления.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Вернуться к содержанию</a>
 </p>
 
 </section> <!-- /Конец подсекции 3.5 -->
@@ -2647,8 +2647,8 @@ jobs:
 <strong>Внимание!</strong> При таком переключении деплой сайта становится полностью зависимым от пользовательского скрипта из главы 3.6 — или другого пользовательского workflow, поддерживающего функцию деплоя (например, через <code>actions/deploy-pages</code>). Не выполняйте это переключение, если у вас нет собственного скрипта деплоя: без него сайт перестанет обновляться.
 </div>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Вернуться к содержанию</a>
 </p>
 
 </section> <!-- /Конец подсекции 3.7 -->
@@ -3058,8 +3058,8 @@ table inet filter { # Открытие листа правил
 </code></pre>
 </div>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Вернуться к содержанию</a>
 </p>
 
 </section> <!-- /Конец подсекции 3.8 -->
@@ -3158,8 +3158,8 @@ ip saddr 0.0.0.0/0 ct state new limit rate over 150/second burst 300 packets log
 
 <p><strong>Вывод:</strong> тонкая настройка nftables (или другого файрвола) может служить не только средством защиты, но также и средством ускорения работы системы. Это — позитивный побочный эффект разумного подхода к настройкам безопасности системы.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Вернуться к содержанию</a>
 </p>
 
 </section> <!-- /Конец главы 4 -->
@@ -3435,8 +3435,8 @@ alias root='sudo whoami && sudo -i'
 
 <p><strong>Вывод:</strong> YubiKey в связке с <code>pam_u2f</code> даёт безпарольный вход и <code>sudo</code> по касанию, при этом пароль остаётся резервным методом. Это повышает безопасность (ключ нельзя подобрать или подсмотреть) и сохраняет доступность (потеря ключа не блокирует систему).</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Вернуться к содержанию</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Вернуться к содержанию</a>
 </p>
 
 </section> <!-- /Конец главы 5 -->

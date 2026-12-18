@@ -515,6 +515,24 @@
 
 /* ===== END Tables ===== */
 
+/* Универсальный класс ссылок возврата, русская и английская версии используют один и тот же */
+
+.center-mt2 {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.toc-back {
+  text-decoration: none;
+  font-weight: bold;
+  color: #2c5f2d;
+}
+.toc-back:hover {
+  text-decoration: underline;
+}
+
+/* Конец класса ссылок возврата */
+
 
 /* ===== Серый фон текста страницы ===== */
 @media (min-width: 768px) {

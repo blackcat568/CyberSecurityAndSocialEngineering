@@ -217,8 +217,8 @@
 <p>LineageOS 18.1 based on Android 11 was chosen as the target system. Installing Google Apps (GApps) was not planned from the outset.</p>
 <p>Before modifying the system, it was decided to create a backup of the internal storage, verify firmware compatibility, and use a temporary TWRP boot without installing a custom recovery into the device's permanent partition.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Back to contents</a>
 </p>
 
 </section> <!-- /End of subchapter H4 -->
@@ -250,8 +250,8 @@ TB-8504X
 Lenovo TB-8504X</code></pre>
 <p>The device was recognized by the computer as <code>HGAGWPMF</code>.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Back to contents</a>
 </p>
 
 </section> <!-- /End of subchapter H4 -->
@@ -284,8 +284,8 @@ No errors detected in compressed data.</code></pre>
 <p>Based on an analysis of the installation script, the archive is intended for devices of the TB-8504X/TB-8504F family. The script uses the <code>block_image_update</code> mechanism to write the system partition and also installs the boot image. According to the script examined, the recovery and data partitions should not be formatted.</p>
 <p>Thus, at the archive verification stage, no obvious ZIP structure errors or device identifier mismatches were found.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Back to contents</a>
 </p>
 
 </section> <!-- /End of subchapter H4 -->
@@ -319,8 +319,8 @@ fastboot: error: Command failed</code></pre>
 HGAGWPMF recovery</code></pre>
 <p>On the first TWRP launch, permission to modify system partitions was selected — <em>Swipe to Allow Modifications</em>, rather than read-only mode.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Back to contents</a>
 </p>
 
 </section> <!-- /End of subchapter H4 -->
@@ -344,8 +344,8 @@ HGAGWPMF recovery</code></pre>
 <p><strong>Backup limitation:</strong> a byte-for-byte comparison of the image with the source storage was not performed. Therefore, the existence of a full copy file is confirmed, but its absolute byte-for-byte accuracy has not been established. The image should not be considered a verified recovery method without additional checks.</p>
 <p>The backup file contains not only user data but also system partitions, boot data and modem-related partitions. It cannot be blindly written back to the device as a whole: restoring a full image requires a separate assessment of the storage state and an understanding of the consequences.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Back to contents</a>
 </p>
 
 </section> <!-- /End of subchapter H4 -->
@@ -399,8 +399,8 @@ HGAGWPMF recovery</code></pre>
 <pre><code>/dev/block/bootdevice/by-name/system</code></pre>
 <p>It points to <code>/dev/block/mmcblk0p25</code>.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Back to contents</a>
 </p>
 
 </section> <!-- /End of subchapter H4 -->
@@ -434,8 +434,8 @@ writing 1024 blocks of new data</code></pre>
 <p>Installation progress stopped. The progress bar in TWRP did not move, and the last line of the log remained unchanged.</p>
 <p>It was first necessary to establish whether the installer was actually performing a long operation or had hung completely. For this purpose, the state of the process, its system counters and the block device statistics were checked.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Back to contents</a>
 </p>
 
 </section> <!-- /End of subchapter H4 -->
@@ -470,8 +470,8 @@ cancelled_write_bytes: 0</code></pre>
 <p>This confirms that the installer process was directly working with the system partition of the internal storage.</p>
 <p>The value <code>write_bytes: 4194304</code> indicates 4 MiB of writes accounted for by the process. It does not prove that all of this data was successfully written to the physical medium.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Back to contents</a>
 </p>
 
 </section> <!-- /End of subchapter H4 -->
@@ -492,8 +492,8 @@ root  994  338  ...  wait_on_page_bit  ...  D updater</code></pre>
 <p>A similar situation had been observed earlier during file system diagnostics: <code>e2fsck</code> processes also hung in state <code>D</code>.</p>
 <p>The author does not see the point in describing the lengthy diagnostic process, as this would stretch out the article and reduce its suitability for analysis. It is more appropriate to move on to describing the successful solution to the problem.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Back to contents</a>
 </p>
 
 </section> <!-- /End of subchapter H4 -->
@@ -525,8 +525,8 @@ root  994  338  ...  wait_on_page_bit  ...  D updater</code></pre>
 <p><strong>Technical cause of the failure:</strong></p>
 <p>On devices with a small amount of RAM (2 GB), when unpacking a heavy system.new.dat.br image (Brotli compression) inside the TWRP environment, an out-of-memory (OOM) condition occurs or a conflict arises when mounting the /system_root partition (error: Failed to mount '/system_root' (Invalid argument)). As a result, the built-in TWRP decoder enters an infinite loop.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Back to contents</a>
 </p>
 
 </section> <!-- /End of subchapter H4 -->
@@ -543,8 +543,8 @@ root  994  338  ...  wait_on_page_bit  ...  D updater</code></pre>
   <li>The ready-made kernel (boot.img) and system (system.img) images were written directly into the tablet's internal flash memory (eMMC) partitions via the low-level Fastboot protocol.</li>
 </ol>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Back to contents</a>
 </p>
 
 </section> <!-- /End of subchapter H4 -->
@@ -709,8 +709,8 @@ fastboot reboot</code></pre>
   </figure>
 </div>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Back to contents</a>
 </p>
 
 </section> <!-- /End of subchapter H4 -->
@@ -723,8 +723,8 @@ fastboot reboot</code></pre>
 <h4 id="section1-3-4">1.3.4. Conclusions and recommendations for the future</h4>
 <p>For devices of the Lenovo Tab 4 series (TB-8504), when installing custom Android 10/11 firmware, the direct flashing method via <code>fastboot flash</code> is the most stable and safe.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Back to contents</a>
 </p>
 
 </section> <!-- /End of subchapter H4 -->
@@ -1079,8 +1079,8 @@ fastboot reboot</code></pre>
 
 <p>Thus, even if you do not have the opportunity to buy a new system unit, an independent upgrade (or one performed by a service centre) of your own old or purchased used system unit can help you get a working PC for a much lower cost. In turn, installing a modern Linux distribution with a lightweight desktop environment (e.g., XFCE) combined with a hardware upgrade ensures smooth operation without delays even on an outdated platform.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Back to contents</a>
 </p>
 
 <details style="margin: 1.5rem 0; padding: 0.5rem; background: #f5f5f0; border-radius: 4px;"> <summary style="cursor: pointer; font-weight: bold; padding: 0.5rem;">📋 TL;DR — Overall summary</summary> 
@@ -1305,8 +1305,8 @@ fastboot reboot</code></pre>
 
 <p>Therefore — move styles, scripts, and other similar elements that are not related to the important information on the page itself into separate files. This, as practice has shown, increases a page's chances of fast indexing.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Back to contents</a>
 </p>
 
 </section> <!-- /End of subsection 3.1 -->
@@ -1454,8 +1454,8 @@ log_message "=== Done ==="
 
 <p>The same applies to the reserve working copy. Before making new edits to the main working copy, you can run the script to update the mirror copy and the reserve working copy.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Back to contents</a>
 </p>
 
 </section> <!-- /End of subsection 3.2 -->
@@ -1897,8 +1897,8 @@ if __name__ == "__main__":
 
 <p>On push, the scripts will be copied to the repository, but this will not cause any harm to the site: GitHub Pages does not execute Python scripts, and the scripts themselves are not linked to HTML pages.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Back to contents</a>
 </p>
 
 </section> <!-- /End of subsection 3.3 -->
@@ -2254,8 +2254,8 @@ if __name__ == "__main__":
 </code></pre>
 </div>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Back to contents</a>
 </p>
 
 </section> <!-- /End of subsection 3.4 -->
@@ -2358,8 +2358,8 @@ To https://github.com/blackcat568/CyberSecurityAndSocialEngineering.git
 
 <p>Thus, the date is updated automatically and does not require laborious manual updating.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Back to contents</a>
 </p>
 
 </section> <!-- /End of subsection 3.5 -->
@@ -2643,8 +2643,8 @@ jobs:
 <strong>Attention!</strong> With such a switch, site deployment becomes fully dependent on the user script from chapter 3.6 — or another user workflow supporting the deployment function (for example, via <code>actions/deploy-pages</code>). Do not perform this switch if you do not have your own deployment script: without it, the site will stop updating.
 </div>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Back to contents</a>
 </p>
 
 </section> <!-- /End of subsection 3.7 -->
@@ -3054,8 +3054,8 @@ table inet filter { # Opening the ruleset
 </code></pre>
 </div>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Back to contents</a>
 </p>
 
 </section> <!-- /End of subsection 3.8 -->
@@ -3157,8 +3157,8 @@ ip saddr 0.0.0.0/0 ct state new limit rate over 150/second burst 300 packets log
 
 <p><strong>Conclusion:</strong> fine-tuning nftables (or another firewall) can serve not only as a means of protection, but also as a means of speeding up the system. This is a positive side effect of a reasonable approach to system security settings.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Back to contents</a>
 </p>
 
 </section> <!-- /End of chapter 4 -->
@@ -3434,8 +3434,8 @@ alias root='sudo whoami && sudo -i'
 
 <p><strong>Conclusion:</strong> YubiKey together with <code>pam_u2f</code> provides passwordless login and <code>sudo</code> by touch, while the password remains a fallback method. This increases security (the key cannot be guessed or spied on) and preserves accessibility (losing the key does not lock the system).</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="#section0" style="text-decoration: none; font-weight: bold;">↑ Back to contents</a>
+<p class="center-mt2">
+  <a href="#section0" class="toc-back">↑ Back to contents</a>
 </p>
 
 </section> <!-- /End of chapter 5 -->

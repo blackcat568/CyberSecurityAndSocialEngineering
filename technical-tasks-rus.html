@@ -826,7 +826,7 @@ fastboot reboot</code></pre>
 
 <h3>📊 Главные отличия в цифрах</h3>
 
-<table>
+<table class="table-tech">
   <thead>
     <tr>
       <th>Параметр</th>
@@ -987,85 +987,87 @@ fastboot reboot</code></pre>
   </ul>
 
   <p>1. Температуры и скорость вращения вентиляторов</p>
-  <table>
-    <thead>
-      <tr>
-        <th>Параметр</th>
-        <th>Показание</th>
-        <th>Оценка состояния</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>CPU Temperature</strong></td>
-        <td>30 °C</td>
-        <td>Отличный показатель для 95-ваттного Athlon II X4 645 в простое. Прижим кулера CIA-123W2C плотный, термопаста GD900 работает эффективно.</td>
-      </tr>
-      <tr>
-        <td><strong>SYS Temperature</strong></td>
-        <td>25 °C</td>
-        <td>Температура чипсета MCP61 в норме; сквозной продув корпуса (Arctic P9 Silent) справляется с теплоотводом.</td>
-      </tr>
-      <tr>
-        <td><strong>CPU Fan</strong></td>
-        <td>1771 RPM</td>
-        <td>Средний режим работы, ШИМ-регулировка (PWM) функционирует исправно.</td>
-      </tr>
-      <tr>
-        <td><strong>System 1 Fan</strong></td>
-        <td>2064 RPM</td>
-        <td>Корпусной вентилятор вращается близко к максимальным оборотам (создаёт умеренный шум, но не критично).</td>
-      </tr>
-    </tbody>
-  </table>
+  
+<table class="table-tech">
+  <thead>
+    <tr>
+      <th>Параметр</th>
+      <th>Показание</th>
+      <th>Оценка состояния</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>CPU Temperature</strong></td>
+      <td>30 °C</td>
+      <td>Отличный показатель для 95-ваттного Athlon II X4 645 в простое. Прижим кулера CIA-123W2C плотный, термопаста GD900 работает эффективно.</td>
+    </tr>
+    <tr>
+      <td><strong>SYS Temperature</strong></td>
+      <td>25 °C</td>
+      <td>Температура чипсета MCP61 в норме; сквозной продув корпуса (Arctic P9 Silent) справляется с теплоотводом.</td>
+    </tr>
+    <tr>
+      <td><strong>CPU Fan</strong></td>
+      <td>1771 RPM</td>
+      <td>Средний режим работы, ШИМ-регулировка (PWM) функционирует исправно.</td>
+    </tr>
+    <tr>
+      <td><strong>System 1 Fan</strong></td>
+      <td>2064 RPM</td>
+      <td>Корпусной вентилятор вращается близко к максимальным оборотам (создаёт умеренный шум, но не критично).</td>
+    </tr>
+  </tbody>
+</table>
 
   <p>2. Напряжения питания</p>
-  <table>
-    <thead>
-      <tr>
-        <th>Линия / узел</th>
-        <th>Показание</th>
-        <th>Соответствие норме</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>CPU Voltage</strong></td>
-        <td>1.320 V</td>
-        <td>Штатное значение для степпинга E0 в простое (номинал под нагрузкой — 1.35–1.40 В).</td>
-      </tr>
-      <tr>
-        <td><strong>Memory Voltage</strong></td>
-        <td>1.500 V</td>
-        <td>Точное соответствие стандарту DDR3-1333; модули Hyundai работают в паспортном режиме.</td>
-      </tr>
-      <tr>
-        <td><strong>+12.0 V</strong></td>
-        <td>12.424 V</td>
-        <td>Отклонение +3,5% укладывается в стандартный допуск ATX (±5%), просадок нет.</td>
-      </tr>
-      <tr>
-        <td><strong>+5.00 V</strong></td>
-        <td>5.077 V</td>
-        <td>Отличный показатель (отклонение +1,5% при допуске ±5%).</td>
-      </tr>
-      <tr>
-        <td><strong>Chipset Voltage</strong></td>
-        <td>1.200 V</td>
-        <td>Штатное напряжение чипсета NVIDIA MCP61.</td>
-      </tr>
-      <tr>
-        <td><strong>HT Voltage</strong></td>
-        <td>1.260 V</td>
-        <td>Штатное напряжение шины HyperTransport.</td>
-      </tr>
-      <tr>
-        <td><strong>NB Voltage</strong></td>
-        <td>1.248 V</td>
-        <td>Штатное напряжение северного моста (контроллера памяти).</td>
-      </tr>
-    </tbody>
-  </table>
+  
+<table class="table-tech">
+  <thead>
+    <tr>
+      <th>Линия / узел</th>
+      <th>Показание</th>
+      <th>Соответствие норме</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>CPU Voltage</strong></td>
+      <td>1.320 V</td>
+      <td>Штатное значение для степпинга E0 в простое (номинал под нагрузкой — 1.35–1.40 В).</td>
+    </tr>
+    <tr>
+      <td><strong>Memory Voltage</strong></td>
+      <td>1.500 V</td>
+      <td>Точное соответствие стандарту DDR3-1333; модули Hyundai работают в паспортном режиме.</td>
+    </tr>
+    <tr>
+      <td><strong>+12.0 V</strong></td>
+      <td>12.424 V</td>
+      <td>Отклонение +3,5% укладывается в стандартный допуск ATX (±5%), просадок нет.</td>
+    </tr>
+    <tr>
+      <td><strong>+5.00 V</strong></td>
+      <td>5.077 V</td>
+      <td>Отличный показатель (отклонение +1,5% при допуске ±5%).</td>
+    </tr>
+    <tr>
+      <td><strong>Chipset Voltage</strong></td>
+      <td>1.200 V</td>
+      <td>Штатное напряжение чипсета NVIDIA MCP61.</td>
+    </tr>
+    <tr>
+      <td><strong>HT Voltage</strong></td>
+      <td>1.260 V</td>
+      <td>Штатное напряжение шины HyperTransport.</td>
+    </tr>
+    <tr>
+      <td><strong>NB Voltage</strong></td>
+      <td>1.248 V</td>
+      <td>Штатное напряжение северного моста (контроллера памяти).</td>
+    </tr>
+  </tbody>
+</table>
 
   <p>3. Итоговые выводы</p>
   <ul>

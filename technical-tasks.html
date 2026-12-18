@@ -822,7 +822,7 @@ fastboot reboot</code></pre>
 
 <h3>📊 Key differences in numbers</h3>
 
-<table>
+<table class="table-tech">
   <thead>
     <tr>
       <th>Parameter</th>
@@ -983,85 +983,87 @@ fastboot reboot</code></pre>
   </ul>
 
   <p>1. Temperatures and fan speeds</p>
-  <table>
-    <thead>
-      <tr>
-        <th>Parameter</th>
-        <th>Reading</th>
-        <th>Status assessment</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>CPU Temperature</strong></td>
-        <td>30 °C</td>
-        <td>Excellent figure for a 95 W Athlon II X4 645 at idle. The CIA-123W2C cooler retention is tight, and the GD900 thermal paste works effectively.</td>
-      </tr>
-      <tr>
-        <td><strong>SYS Temperature</strong></td>
-        <td>25 °C</td>
-        <td>The MCP61 chipset temperature is normal; through-case airflow (Arctic P9 Silent) handles heat dissipation.</td>
-      </tr>
-      <tr>
-        <td><strong>CPU Fan</strong></td>
-        <td>1771 RPM</td>
-        <td>Medium operating mode, PWM regulation functioning properly.</td>
-      </tr>
-      <tr>
-        <td><strong>System 1 Fan</strong></td>
-        <td>2064 RPM</td>
-        <td>The case fan spins close to maximum speed (creates moderate noise, but not critical).</td>
-      </tr>
-    </tbody>
-  </table>
+  
+<table class="table-tech">
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Reading</th>
+      <th>Status assessment</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>CPU Temperature</strong></td>
+      <td>30 °C</td>
+      <td>Excellent figure for a 95 W Athlon II X4 645 at idle. The CIA-123W2C cooler retention is tight, and the GD900 thermal paste works effectively.</td>
+    </tr>
+    <tr>
+      <td><strong>SYS Temperature</strong></td>
+      <td>25 °C</td>
+      <td>The MCP61 chipset temperature is normal; through-case airflow (Arctic P9 Silent) handles heat dissipation.</td>
+    </tr>
+    <tr>
+      <td><strong>CPU Fan</strong></td>
+      <td>1771 RPM</td>
+      <td>Medium operating mode, PWM regulation functioning properly.</td>
+    </tr>
+    <tr>
+      <td><strong>System 1 Fan</strong></td>
+      <td>2064 RPM</td>
+      <td>The case fan spins close to maximum speed (creates moderate noise, but not critical).</td>
+    </tr>
+  </tbody>
+</table>
 
   <p>2. Power supply voltages</p>
-  <table>
-    <thead>
-      <tr>
-        <th>Rail / node</th>
-        <th>Reading</th>
-        <th>Compliance with norm</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>CPU Voltage</strong></td>
-        <td>1.320 V</td>
-        <td>Standard value for E0 stepping at idle (nominal under load — 1.35–1.40 V).</td>
-      </tr>
-      <tr>
-        <td><strong>Memory Voltage</strong></td>
-        <td>1.500 V</td>
-        <td>Exact compliance with the DDR3-1333 standard; Hyundai modules run in rated mode.</td>
-      </tr>
-      <tr>
-        <td><strong>+12.0 V</strong></td>
-        <td>12.424 V</td>
-        <td>Deviation of +3.5% falls within the standard ATX tolerance (±5%), no drops.</td>
-      </tr>
-      <tr>
-        <td><strong>+5.00 V</strong></td>
-        <td>5.077 V</td>
-        <td>Excellent figure (deviation +1.5% at ±5% tolerance).</td>
-      </tr>
-      <tr>
-        <td><strong>Chipset Voltage</strong></td>
-        <td>1.200 V</td>
-        <td>Standard voltage of the NVIDIA MCP61 chipset.</td>
-      </tr>
-      <tr>
-        <td><strong>HT Voltage</strong></td>
-        <td>1.260 V</td>
-        <td>Standard HyperTransport bus voltage.</td>
-      </tr>
-      <tr>
-        <td><strong>NB Voltage</strong></td>
-        <td>1.248 V</td>
-        <td>Standard north bridge (memory controller) voltage.</td>
-      </tr>
-    </tbody>
-  </table>
+  
+<table class="table-tech">
+  <thead>
+    <tr>
+      <th>Rail / node</th>
+      <th>Reading</th>
+      <th>Compliance with norm</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>CPU Voltage</strong></td>
+      <td>1.320 V</td>
+      <td>Standard value for E0 stepping at idle (nominal under load — 1.35–1.40 V).</td>
+    </tr>
+    <tr>
+      <td><strong>Memory Voltage</strong></td>
+      <td>1.500 V</td>
+      <td>Exact compliance with the DDR3-1333 standard; Hyundai modules run in rated mode.</td>
+    </tr>
+    <tr>
+      <td><strong>+12.0 V</strong></td>
+      <td>12.424 V</td>
+      <td>Deviation of +3.5% falls within the standard ATX tolerance (±5%), no drops.</td>
+    </tr>
+    <tr>
+      <td><strong>+5.00 V</strong></td>
+      <td>5.077 V</td>
+      <td>Excellent figure (deviation +1.5% at ±5% tolerance).</td>
+    </tr>
+    <tr>
+      <td><strong>Chipset Voltage</strong></td>
+      <td>1.200 V</td>
+      <td>Standard voltage of the NVIDIA MCP61 chipset.</td>
+    </tr>
+    <tr>
+      <td><strong>HT Voltage</strong></td>
+      <td>1.260 V</td>
+      <td>Standard HyperTransport bus voltage.</td>
+    </tr>
+    <tr>
+      <td><strong>NB Voltage</strong></td>
+      <td>1.248 V</td>
+      <td>Standard north bridge (memory controller) voltage.</td>
+    </tr>
+  </tbody>
+</table>
 
   <p>3. Final conclusions</p>
   <ul>

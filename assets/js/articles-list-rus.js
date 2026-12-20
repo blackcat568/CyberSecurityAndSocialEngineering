@@ -8,7 +8,6 @@ const articlesGroups = [
   {
     group: "Общие характеристики таргетированных атак",
     articles: [
-      { title: "Целевые кибератаки на пользователей — как защитить свою Linux-систему", url: "protecting-against-targeted-attacks-rus.html" },
       { title: "Анализ обнаруженной целевой комплексной атаки", url: "targeted-attack-analysis-rus.html" },
       { title: "Психологическое подавление человека силовыми структурами при помощи эффекта неверия", url: "psychological-suppression-by-security-forces-rus.html" },
       { title: "Ригидность ожиданий в анализе угроз", url: "rigidity-of-expectations-in-threat-analysis-rus.html" },
@@ -20,7 +19,8 @@ const articlesGroups = [
     group: "Хроники противодействия целевой атаке",
     articles: [
       { title: "Хроники хардеринга системы: поиск конфигурации, устойчивой к целевой атаке", url: "system-hardening-chronicles-targeted-attack-rus.html" },
-      { title: "Хроники хардеринга системы андроид: поиск конфигурации, устойчивой к целевой атаке", url: "android-system-hardening-chronicles-targeted-attack-rus.html" }
+      { title: "Хроники хардеринга системы андроид: поиск конфигурации, устойчивой к целевой атаке", url: "android-system-hardening-chronicles-targeted-attack-rus.html" },
+      { title: "Целевые кибератаки на пользователей — как защитить свою Linux-систему", url: "protecting-against-targeted-attacks-rus.html" }
     ]
   },
   {

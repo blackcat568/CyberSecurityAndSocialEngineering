@@ -20,7 +20,8 @@ const articlesGroups = [
     group: "Chronicles of Hardening Against a Targeted Attack",
     articles: [
       { title: "System Hardening Chronicles: In Search of a Configuration Resilient to Targeted Attacks", url: "system-hardening-chronicles-targeted-attack.html" },
-      { title: "Android System Hardening Chronicles: In Search of a Configuration Resilient to Targeted Attacks", url: "android-system-hardening-chronicles-targeted-attack.html" }
+      { title: "Android System Hardening Chronicles: In Search of a Configuration Resilient to Targeted Attacks", url: "android-system-hardening-chronicles-targeted-attack.html" },
+      { title: "Targeted Cyber Attacks on Users — How to Protect Your Linux System", url: "protecting-against-targeted-attacks-rus.html" }
     ]
   },
   {

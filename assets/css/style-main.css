@@ -532,6 +532,16 @@
   text-decoration: underline;
 }
 
+/* ===== Внутренние ссылки в тексте статьи (якоря на разделы) ===== */
+.internal-link {
+  text-decoration: none;
+  font-weight: bold;
+  color: #1f4420;   /* темнее, чем #2c5f2d */
+}
+.internal-link:hover {
+  text-decoration: underline;
+}
+/* ===== Конец внутренних ссылок ===== */
 
 /* ===== Обёртка ссылок возврата) ===== */
 /* ===== Применено в статье Информационная и поведенческая гигиена работы с ПК ===== */
@@ -544,6 +554,16 @@
 
 /* Конец классов ссылок возврата */
 
+/* ===== Спойлер ===== */
+.spoiler-summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #2c5f2d;
+}
+.spoiler-summary:hover {
+  text-decoration: underline;
+}
+/* ===== Конец спойлера ===== */
 
 /* Стили TL;DR */
 
@@ -563,6 +583,22 @@
 }
 
 /* Конец стилей TL;DR */
+
+
+/* ===== Кнопка «Вернуться в начало страницы» (#top) ===== */
+.back-to-top {
+  display: inline-block;
+  padding: 8px 16px;
+  background: #f5f5f0;
+  border: 1px solid #d0d0c0;
+  border-radius: 4px;
+  text-decoration: none;
+  color: #1a1a1a;
+}
+.back-to-top:hover {
+  background: #e8e8e0;
+}
+/* ===== Конец кнопки «наверх» ===== */
 
 
 /* ===== Адаптивные изображения ===== */

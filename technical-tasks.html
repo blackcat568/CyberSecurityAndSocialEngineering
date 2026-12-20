@@ -17,7 +17,7 @@
     "isAccessibleForFree": true,
     "description": "Practical cases on configuring software and hardware: analyses of complex configuration tasks, non-standard situations, and solutions that fall outside the scope of the site's overview materials.",
     "datePublished": "2026-11-16",
-    "dateModified": "<!-- DATE_START -->2026-12-19<!-- DATE_END -->",
+    "dateModified": "<!-- DATE_START -->2026-12-20<!-- DATE_END -->",
     "author": {
       "@type": "Person",
       "name": "blackcat568",
@@ -1900,7 +1900,7 @@ if __name__ == "__main__":
 <section id="rational-text-structure" aria-label="3.4. Rational structure of article text">
 <h3 id="section3-4">3.4. Rational structure of article text</h3>
 
-<p>Earlier, in subsection <a href="#google-indexing-architecture">3.1. Problems with page indexing in Google Search Console due to irrational page architecture</a>, we talked about rational page architecture — in particular, about moving styles and scripts into separate files. Now let's talk about the rational structure of text markup.</p>
+<p>Earlier, in subsection <a href="#google-indexing-architecture">Problems with page indexing in Google Search Console due to irrational page architecture</a>, we talked about rational page architecture — in particular, about moving styles and scripts into separate files. Now let's talk about the rational structure of text markup.</p>
 
 <p>The problem the author encountered was this: the text of a long article was not broken into sections. Because of this, for example, when the article was given to AI for analysis, the AI saw only the first few chapters, and then "saw nothing" — and wrote that the subsequent chapters simply did not exist.</p>
 
@@ -2317,7 +2317,7 @@ git diff --cached --name-only | grep '\.html$' | while read -r file; do
 done</code></pre>
 </div>
 
-<p>An example of the script's operation after applying the alias <code>gitcspush</code> (<code>git status &amp;&amp; git add . &amp;&amp; git commit -m "Update article" &amp;&amp; git push</code>) in the working copy root, which contains the command <code>git commit -m "Update article"</code> (for specific GitHub aliases, see <a href="#aliases-and-offline-validator">subsection 3.2</a>):</p>
+<p>An example of the script's operation after applying the alias <code>gitcspush</code> (<code>git status &amp;&amp; git add . &amp;&amp; git commit -m "Update article" &amp;&amp; git push</code>) in the working copy root, which contains the command <code>git commit -m "Update article"</code> (for specific GitHub aliases, see <a href="#aliases-and-offline-validator">Using aliases and an offline HTML and CSS validator</a>):</p>
 
 <div class="historical-fact">
 <pre><code class="language-plaintext">┌──(user㉿kali)-[~/Desktop/команды и настройки/GitHubRepArticles/CyberSecurityAndSocialEngineering-working]
@@ -2466,7 +2466,7 @@ jobs:
   </figure>
 </div>
 
-<p>After verifying that search worked correctly, the Pagefind connection lines were duplicated on all site pages — using the insertion scripts described in subsection <a href="#insertion-scripts">3.3. Using insertion scripts</a>.</p>
+<p>After verifying that search worked correctly, the Pagefind connection lines were duplicated on all site pages — using the insertion scripts described in subsection <a href="#insertion-scripts">Using insertion scripts</a>.</p>
 
 <p>As can be seen from the screenshot, search works correctly:</p>
 
@@ -2622,7 +2622,7 @@ jobs:
 
 <p>The <code>indexnow.yml</code> file was created similarly to <code>deploy.yml</code> from the previous chapter.</p>
 
-<p>Also, as already stated earlier, only after switching to <strong>GitHub Actions</strong> does GitHub start running your workflows (including <code>deploy.yml</code>) as part of the site publication process. More on this — in subsection <a href="#pagefind-local-search">3.6. Connecting the local Pagefind search engine</a>.</p>
+<p>Also, as already stated earlier, only after switching to <strong>GitHub Actions</strong> does GitHub start running your workflows (including <code>deploy.yml</code>) as part of the site publication process. More on this — in subsection <a href="#pagefind-local-search">Connecting the local Pagefind search engine</a>.</p>
 
 <p>After that, the automation worked correctly. As can be seen from the screenshots, the script ran correctly: the IndexNow response — <code>HTTP status: 200</code>. The code <code>200</code> means that the request was accepted, the key was verified, and the URL was submitted to the search engines supporting IndexNow. (The code <code>202</code> would also be a success — it means "accepted, key is still being verified", but <code>200</code> is the best result.)</p>
 

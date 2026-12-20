@@ -2424,7 +2424,7 @@ table inet filter { # Opening the ruleset
 
 <p>There is no such logic in nftables, but a somewhat different logic is applied: <strong>filtering by UID — username</strong>. This is what should be used.</p>
 
-<p>In addition to establishing outbound traffic filtering by IP and fixing the limit on allowed connections per second, made in sections <a href="#config3-software-nftables">"Changes in the nftables config"</a> and <a href="#config3-nftables-fixes">"Fixing the nftables configuration of Configuration 3"</a>, the following additional security features were added to the configuration and to the whitelist of allowed IPs for the <code>output</code> chain which was extracted from the main config:</p>
+<p>In addition to establishing outbound traffic filtering by IP and fixing the limit on allowed connections per second, made in sections <a href="#config3-software-nftables" class="internal-link">"Changes in the nftables config"</a> and <a href="#config3-nftables-fixes" class="internal-link">"Fixing the nftables configuration of Configuration 3"</a>, the following additional security features were added to the configuration and to the whitelist of allowed IPs for the <code>output</code> chain which was extracted from the main config:</p>
 
 <ul>
     <li><strong>Filtering access to IPs from the whitelist by user UID</strong> — even if an IP address is allowed, only specific users (e.g., <code>user</code>, <code>_apt</code>, <code>root</code>) are permitted to access it. This prevents malicious processes running under other UIDs from using allowed IP addresses.</li>

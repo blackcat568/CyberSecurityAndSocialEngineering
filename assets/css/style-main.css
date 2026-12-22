@@ -811,3 +811,11 @@
             border-radius: 0;
         }
     }
+    
+    /* Кнопка панели — всегда fixed в левом верхнем углу (на всех ширинах) */
+    #panel-toggle {
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        z-index: 10000;
+    }

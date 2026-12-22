@@ -27,3 +27,36 @@
   z-index: 9999;
   box-shadow: 2px 0 8px rgba(0,0,0,0.1);
 }
+
+#article-panel li {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+#article-panel li span {
+    flex-shrink: 0;
+    line-height: 1.4;
+}
+
+#article-panel li a {
+    display: inline;
+    padding: 2px 0;
+    line-height: 1.4;
+}
+#article-panel li {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+#article-panel li span {
+    flex-shrink: 0;
+    line-height: 1.4;
+}
+
+#article-panel li a {
+    display: inline;
+    padding: 2px 0;
+    line-height: 1.4;
+}

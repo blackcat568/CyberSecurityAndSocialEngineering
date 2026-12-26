@@ -17,7 +17,7 @@
     "isAccessibleForFree": true,
     "description": "Практические кейсы по настройке софта и железа: разбор сложных конфигурационных задач, нестандартных ситуаций и решений, выходящих за рамки обзорных материалов сайта.",
     "datePublished": "2026-11-16",
-    "dateModified": "<!-- DATE_START -->2026-12-20<!-- DATE_END -->",
+    "dateModified": "<!-- DATE_START -->2026-12-26<!-- DATE_END -->",
     "author": {
       "@type": "Person",
       "name": "blackcat568",
@@ -3051,6 +3051,276 @@ table inet filter { # Открытие листа правил
 
 </section> <!-- /Конец подсекции 3.8 -->
 
+<!-- Подсекция 3.9 -->
+<section id="rss-feed-automation" aria-label="3.9. Автоматическая генерация RSS-ленты для статического сайта на GitHub Pages">
+<h3 id="section3-9">3.9. Автоматическая генерация RSS-ленты для статического сайта на GitHub Pages</h3>
+
+<p>При публикации образовательного ресурса или технического блога на GitHub Pages без классических CMS и стандартной сборки Jekyll возникает практическая задача: как организовать RSS-ленту (<code>feed.xml</code>), чтобы сайт можно было добавлять в тематические каталоги, агрегаторы блогов (Feedly, Inoreader, Feedspot) и давать читателям возможность отслеживать новые публикации без привязки к соцсетям.</p>
+
+<p>Поскольку сайт состоит из статических HTML-страниц и собирается через кастомный пайплайн GitHub Actions, обновлять XML-файл вручную после каждой статьи нерационально. Проблема решается полной автоматизацией в три шага.</p>
+
+<p><strong>1. Скрипт-генератор на Python</strong> (<code>scripts/generate_rss.py</code>). При каждом запуске он сканирует директорию репозитория, отсеивает служебные и верификационные файлы, извлекает заголовки страниц из тегов <code>&lt;h1&gt;</code> и получает реальные даты последнего изменения каждого файла напрямую из истории коммитов (<code>git log</code>). На основе этих данных формируется валидный файл <code>feed.xml</code> с сортировкой материалов от свежих к более ранним.</p>
+
+<div class="historical-fact">
+<pre><code class="language-python">
+import os
+import re
+import subprocess
+from datetime import datetime, timezone
+from xml.sax.saxutils import escape
+
+BASE_URL = "https://blackcat568.github.io/CyberSecurityAndSocialEngineering"
+SITE_TITLE = "CyberSecurity &amp; Social Engineering"
+SITE_DESC = "Research on cybersecurity, social engineering, and countering psychological manipulation."
+OUTPUT_FILE = "feed.xml"
+
+EXCLUDED_FILES = {
+    "index.html",
+    "index-rus.html",
+    "license.html",
+    "license-rus.html",
+    "google5ad850875225292c.html",
+    "README.md",
+    "LICENSE.md",
+}
+
+def get_git_datetime(filepath):
+    try:
+        res = subprocess.check_output(
+            ["git", "log", "-1", "--format=%cI", filepath],
+            stderr=subprocess.DEVNULL
+        ).decode("utf-8").strip()
+        if res:
+            return datetime.fromisoformat(res)
+    except Exception:
+        pass
+    return datetime.now(timezone.utc)
+
+def extract_title(content, is_html):
+    if is_html:
+        match = re.search(r"&lt;h1[^&gt;]*&gt;(.*?)&lt;/h1&gt;", content, re.IGNORECASE | re.DOTALL)
+        if match:
+            return re.sub(r"&lt;[^&gt;]+&gt;", "", match.group(1)).strip()
+    else:
+        match = re.search(r"^#\s+(.+)$", content, re.MULTILINE)
+        if match:
+            return match.group(1).strip()
+    return None
+
+entries = {}
+for root, _, files in os.walk("."):
+    if any(skip in root for skip in [".git", ".github", "scripts", "assets", "books", "logotypes", "pictures", "tools", "pagefind", "_site"]):
+        continue
+    for file in files:
+        if file in EXCLUDED_FILES or file.startswith("google"):
+            continue
+        if file.endswith(".html"):
+            path = os.path.join(root, file)
+            rel_path = os.path.relpath(path, ".").replace("\\", "/")
+            if rel_path in entries:
+                continue
+
+            with open(path, "r", encoding="utf-8", errors="ignore") as f:
+                content = f.read()
+
+            title = extract_title(content, True) or file
+            dt = get_git_datetime(path)
+            url = f"{BASE_URL}/{rel_path}"
+
+            entries[rel_path] = (dt, f"""  &lt;item&gt;
+    &lt;title&gt;{escape(title)}&lt;/title&gt;
+    &lt;link&gt;{escape(url)}&lt;/link&gt;
+    &lt;guid&gt;{escape(url)}&lt;/guid&gt;
+    &lt;pubDate&gt;{dt.strftime("%a, %d %b %Y %H:%M:%S %z")}&lt;/pubDate&gt;
+  &lt;/item&gt;""")
+
+sorted_items = [item for _, item in sorted(entries.values(), key=lambda x: x[0], reverse=True)]
+
+rss = f"""&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"&gt;
+&lt;channel&gt;
+  &lt;title&gt;{escape(SITE_TITLE)}&lt;/title&gt;
+  &lt;link&gt;{BASE_URL}/&lt;/link&gt;
+  &lt;description&gt;{escape(SITE_DESC)}&lt;/description&gt;
+  &lt;language&gt;en&lt;/language&gt;
+  &lt;atom:link href="{BASE_URL}/feed.xml" rel="self" type="application/rss+xml" /&gt;
+{chr(10).join(sorted_items)}
+&lt;/channel&gt;
+&lt;/rss&gt;"""
+
+with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+    f.write(rss)
+</code></pre>
+</div>
+
+<p><strong>2. Интеграция в пайплайн деплоя</strong> (<code>.github/workflows/deploy.yml</code>). В шаг получения кода (<code>actions/checkout</code>) добавляется параметр <code>fetch-depth: 0</code> (чтобы скрипт видел полную историю коммитов, а не только последний срез), а перед загрузкой артефакта на хостинг запускается генерация ленты. Таким образом, <code>feed.xml</code> создаётся «на лету» при каждом <code>git push</code> и не засоряет историю самого репозитория.</p>
+
+<p>Скрипт <code>.github/workflows/deploy.yml</code> <strong>до правки</strong>:</p>
+
+<div class="historical-fact">
+<pre><code class="language-yaml">
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Generate Pagefind index
+        run: npx -y pagefind@latest --site .
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+</code></pre>
+</div>
+
+<p>Скрипт <code>.github/workflows/deploy.yml</code> <strong>после правки</strong> (добавлены шаг генерации RSS-ленты и параметр <code>fetch-depth: 0</code>):</p>
+
+<div class="historical-fact">
+<pre><code class="language-yaml">
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Generate RSS Feed
+        run: python3 scripts/generate_rss.py
+
+      - name: Generate Pagefind index
+        run: npx -y pagefind@latest --site .
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+</code></pre>
+</div>
+
+<p><strong>3. Автообнаружение для браузеров и агрегаторов.</strong> В блок <code>&lt;head&gt;</code> главных страниц (<code>index.html</code>) добавляется мета-ссылка <code>&lt;link rel="alternate" type="application/rss+xml" ...&gt;</code>, позволяющая внешним сервисам и RSS-клиентам автоматически находить ленту при сканировании основного домена.</p>
+
+<div class="historical-fact">
+<pre><code class="language-html">
+&lt;!-- Автоматическое обнаружение RSS-ленты сайта для агрегаторов (Feedly, Feedspot и др.) и браузеров --&gt;
+&lt;link rel="alternate" type="application/rss+xml" title="CyberSecurity &amp; Social Engineering RSS" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/feed.xml" /&gt;
+</code></pre>
+</div>
+
+<p><strong>Практический результат.</strong> Внедрение автоматической генерации <code>feed.xml</code> решает сразу три прикладные задачи без привлечения сторонних сервисов и ручного сопровождения:</p>
+
+<ul>
+  <li><strong>Доступ в каталоги и агрегаторы.</strong> Крупные тематические подборки и читалки (Feedspot, Feedly, Inoreader) требуют наличия валидного RSS-потока при модерации ресурса.</li>
+  <li><strong>Независимый канал дистрибуции.</strong> Читатели из сферы информационной безопасности и OSINT получают возможность отслеживать выход новых исследований напрямую через RSS-клиенты, минуя алгоритмические ленты соцсетей.</li>
+  <li><strong>Ускорение поисковой и ИИ-индексации.</strong> Поисковые боты и краулеры языковых моделей опрашивают RSS-ленты чаще, чем статические HTML-страницы, что сокращает время попадания новых статей в поисковую выдачу. Это является одной из главных стратегических задач проекта: сайт в том числе ориентирован на машинное чтение и анализ нейросетевыми системами, поскольку при текущих темпах развития ИИ пользователи всё чаще обращаются с вопросами напрямую к языковым моделям, а не переходят на отдельные сайты.</li>
+</ul>
+
+<p>Пример сгенерированного файла (фрагмент):</p>
+
+<div class="historical-fact">
+<pre><code class="language-xml">
+&lt;rss version="2.0"&gt;
+&lt;channel&gt;
+&lt;title&gt;CyberSecurity &amp; Social Engineering&lt;/title&gt;
+&lt;link&gt;
+https://blackcat568.github.io/CyberSecurityAndSocialEngineering/
+&lt;/link&gt;
+&lt;description&gt;
+Research on cybersecurity, social engineering, and countering psychological manipulation.
+&lt;/description&gt;
+&lt;language&gt;en&lt;/language&gt;
+&lt;atom:link href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/feed.xml" rel="self" type="application/rss+xml"/&gt;
+&lt;item&gt;
+&lt;title&gt;
+Информационная и поведенческая гигиена работы с персональным компьютером
+&lt;/title&gt;
+&lt;link&gt;
+https://blackcat568.github.io/CyberSecurityAndSocialEngineering/information-and-behavioral-hygiene-for-working-with-a-pc-rus.html
+&lt;/link&gt;
+&lt;guid&gt;
+https://blackcat568.github.io/CyberSecurityAndSocialEngineering/information-and-behavioral-hygiene-for-working-with-a-pc-rus.html
+&lt;/guid&gt;
+&lt;pubDate&gt;Tue, 22 Dec 2026 06:54:42 +0200&lt;/pubDate&gt;
+&lt;/item&gt;
+&lt;item&gt;
+&lt;title&gt;
+Information and Behavioral Hygiene for Working with a PC
+&lt;/title&gt;
+&lt;link&gt;
+https://blackcat568.github.io/CyberSecurityAndSocialEngineering/information-and-behavioral-hygiene-for-working-with-a-pc.html
+&lt;/link&gt;
+&lt;guid&gt;
+https://blackcat568.github.io/CyberSecurityAndSocialEngineering/information-and-behavioral-hygiene-for-working-with-a-pc.html
+&lt;/guid&gt;
+&lt;pubDate&gt;Tue, 22 Dec 2026 06:54:42 +0200&lt;/pubDate&gt;
+&lt;/item&gt;
+&lt;/channel&gt;
+&lt;/rss&gt;
+</code></pre>
+</div>
+
+<p class="toc-nav">
+  <a href="#section0" class="toc-back">↑ Вернуться к содержанию</a> |
+</p>
+
+</section> <!-- /Конец подсекции 3.9 -->
+
 <details class="tldr-box">
 <summary class="tldr-summary">📋 TL;DR — Общий итог главы 3</summary>
 <ul>
@@ -3062,6 +3332,7 @@ table inet filter { # Открытие листа правил
 <li><strong>3.6.</strong> Pagefind — локальный поисковик. Подключается двумя строками в <code>&lt;head&gt;</code> и двумя в <code>&lt;/body&gt;</code>; контент оборачивается в <code>&lt;main data-pagefind-body&gt;</code>. Индекс создаётся в <code>deploy.yml</code> через <code>npx pagefind</code>. Требует переключения Source на GitHub Actions.</li>
 <li><strong>3.7.</strong> IndexNow — протокол мгновенного уведомления поисковиков об изменениях. Workflow <code>indexnow.yml</code> при пуше HTML собирает изменённые URL и отправляет их в <code>api.indexnow.org</code>. Ответ <code>200</code> — успех. Поддерживают Bing, Yandex, Naver, Seznam, Yep, Internet Archive, Amazonbot.</li>
 <li><strong>3.8.</strong> highlight.js не поддерживает nftables «из коробки». Решение — регистрация языков (<code>nftables</code>, <code>bash</code>, <code>sysctl</code>) через <code>hljs.registerLanguage</code> в <code>highlight-init.js</code>. Библиотека и тема Atom One Dark подключены локально. Код оборачивается в <code>&lt;div class="code-block"&gt;</code>.</li>
+<li><strong>3.9.</strong> Автогенерация RSS-ленты (<code>feed.xml</code>): Python-скрипт <code>generate_rss.py</code> извлекает заголовки из <code>&lt;h1&gt;</code> и даты из <code>git log</code>, формирует валидный RSS. В <code>deploy.yml</code> — <code>fetch-depth: 0</code> и шаг генерации; в <code>&lt;head&gt;</code> — <code>&lt;link rel="alternate" type="application/rss+xml"&gt;</code>. Даёт доступ в агрегаторы (Feedly, Feedspot), независимый канал дистрибуции и ускорение поисковой/ИИ-индексации.</li>
 </ul>
 </details>
 

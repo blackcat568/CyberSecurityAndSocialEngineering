@@ -3,6 +3,10 @@
   const toggle = document.getElementById('panel-toggle');
   if (!panel || !toggle) return;
 
+  // Ширина экрана (в пикселях), до которой панель закрывается при клике снаружи.
+  // 1024px охватывает смартфоны и планшеты (включая горизонтальную ориентацию).
+  const MOBILE_BREAKPOINT = 1024;
+
   // Определяем язык: сначала <html lang="...">, затем fallback по URL
   function detectLang() {
     const htmlLang = (document.documentElement.lang || '').toLowerCase();
@@ -18,14 +22,41 @@
     en: { open: '📚 Articles', close: '📚 Collapse' }
   };
 
+  let isOpen = false;
+
+  // Единая функция управления состоянием панели
+  function setPanelState(open) {
+    isOpen = open;
+    panel.style.left = isOpen ? '0px' : '-320px';
+    toggle.textContent = isOpen ? labels[lang].close : labels[lang].open;
+  }
+
   // Ставим стартовый текст кнопки (на случай, если в HTML стоит не тот)
   toggle.textContent = labels[lang].open;
 
-  let isOpen = false;
-
+  // Клик по самой кнопке
   toggle.addEventListener('click', function() {
-    isOpen = !isOpen;
-    panel.style.left = isOpen ? '0px' : '-320px';
-    toggle.textContent = isOpen ? labels[lang].close : labels[lang].open;
+    setPanelState(!isOpen);
+  });
+
+  // Закрытие при клике вне панели на узких экранах
+  document.addEventListener('click', function(event) {
+    // 1. Если панель уже закрыта — ничего не делаем
+    if (!isOpen) return;
+
+    // 2. На широких экранах оставляем панель открытой
+    if (window.innerWidth > MOBILE_BREAKPOINT) return;
+
+    // 3. Не закрываем, если пользователь просто выделил текст в статье мышью
+    const selection = window.getSelection();
+    if (selection && selection.toString().length > 0) return;
+
+    // 4. Проверяем, что клик был НЕ внутри панели и НЕ по кнопке открытия
+    const isClickInsidePanel = panel.contains(event.target);
+    const isClickOnToggle = toggle.contains(event.target);
+
+    if (!isClickInsidePanel && !isClickOnToggle) {
+      setPanelState(false);
+    }
   });
 })();

@@ -72,7 +72,7 @@ for root, _, files in os.walk("."):
 sorted_items = [item for _, item in sorted(entries.values(), key=lambda x: x[0], reverse=True)]
 
 rss = f"""<?xml version="1.0" encoding="UTF-8" ?>
-<rss version="2.0" xmlns:atom="ATOM_NS">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <title>{escape(SITE_TITLE)}</title>
   <link>{BASE_URL}/</link>

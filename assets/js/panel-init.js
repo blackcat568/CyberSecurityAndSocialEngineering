@@ -59,4 +59,18 @@
       setPanelState(false);
     }
   });
+  
+  // Скрытие кнопки панели прри  прокрутке вниз
+  
+  let lastY = 0;
+  
+  window.addEventListener('scroll', function() {
+    if (window.innerWidth > MOBILE_BREAKPOINT || isOpen) return;
+
+    const currentY = window.scrollY;
+    // Прячем при скролле вниз (если ушли ниже 50px от верха), показываем при скролле вверх
+    const shouldHide = currentY > lastY && currentY > 50;
+    toggle.classList.toggle('is-hidden', shouldHide);
+    lastY = currentY;
+  }, { passive: true });
 })();

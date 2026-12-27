@@ -839,7 +839,16 @@ main {
     z-index: 10000;
     -webkit-transform: translate3d(0, 0, 0);
     transform: translate3d(0, 0, 0);
+    transition: transform 0.25s ease; 
 }
+
+#panel-toggle.is-hidden {
+    -webkit-transform: translate3d(0, -70px, 0);
+    transform: translate3d(0, -70px, 0);
+    opacity: 0;
+    pointer-events: none;
+}
+
 
 /* На планшетах и смартфонах опускаем содержимое шапки ниже фиксированной кнопки #panel-toggle */
 @media (max-width: 1180px) {

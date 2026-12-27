@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Website Statistics — CyberSecurity &amp; Social Engineering</title>
+
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <!-- JSON-LD structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Website Statistics — CyberSecurity & Social Engineering",
+    "url": "https://blackcat568.github.io/CyberSecurityAndSocialEngineering/website-statistics.html",
+    "isAccessibleForFree": true,
+    "description": "Website statistics: number of words, HTML schemes, SVG schemes, tables, and raster images per article.",
+    "datePublished": "2026-05-01",
+    "dateModified": "<!-- DATE_START -->2026-12-27<!-- DATE_END -->",
+    "author": {
+      "@type": "Person",
+      "name": "blackcat568",
+      "url": "https://github.com/blackcat568"
+    }
+  }
+  </script>
+
+<!-- Meta tags for this page -->
+  <meta name="description" content="Website statistics: number of words, HTML schemes, SVG schemes, tables, and raster images per article.">
+  <meta name="keywords" content="website statistics, word count, HTML schemes, SVG schemes, tables, images, article analytics">
+  <meta name="author" content="blackcat568">
+  <meta name="license" content="CC0 1.0 Universal (Public Domain Dedication)">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta property="og:title" content="Website Statistics — CyberSecurity & Social Engineering">
+  <meta property="og:description" content="Website statistics: number of words, HTML schemes, SVG schemes, tables, and raster images per article.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/website-statistics.html">
+
+  <!-- ✅ CANONICAL ССЫЛКА (ставим сюда) -->
+  <link rel="canonical" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/website-statistics.html">
+
+  <!-- ✅ Hreflang (связь между языковыми версиями) -->
+  <link rel="alternate" hreflang="en" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/website-statistics.html">
+  <link rel="alternate" hreflang="ru" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/website-statistics-rus.html">
+  <link rel="alternate" hreflang="x-default" href="https://blackcat568.github.io/CyberSecurityAndSocialEngineering/website-statistics.html">
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+
+<!-- подключение основных стилей страницы -->
+<link rel="stylesheet" href="assets/css/style-main.css">
+
+<!-- вставка стилей выпадающей панели -->
+<link rel="stylesheet" href="assets/css/panel.css">
+
+
+<!-- Строка 1: Подключение стилей для компонентов Pagefind (кнопка, модальное окно, поле ввода) -->
+<link href="/CyberSecurityAndSocialEngineering/pagefind/pagefind-component-ui.css" rel="stylesheet">
+
+<!-- Строка 2: Подключение скрипта, который "оживляет" компоненты Pagefind -->
+<script src="/CyberSecurityAndSocialEngineering/pagefind/pagefind-component-ui.js" type="module"></script>
+</head>
+
+<body>
+
+<header>
+  <!-- Главная навигация сайта -->
+  <nav aria-label="Main navigation" class="site-nav">
+    <a href="/CyberSecurityAndSocialEngineering/" rel="prev" class="nav-link">
+      ← Back to main page
+    </a>
+    <div style="color:#444;font-size:0.95rem;">
+      CyberSecurity &amp; Social Engineering — main page
+    </div>
+    
+    <!-- Search button, aligned right -->
+    <pagefind-modal-trigger compact style="margin-left:auto;"></pagefind-modal-trigger>
+  </nav>
+  
+  <!-- Языковая навигация -->
+  <nav id="lang-nav" aria-label="Language alternation" style="max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px;">
+    <a href="/CyberSecurityAndSocialEngineering/website-statistics-rus.html" hreflang="ru" rel="alternate" class="nav-link">
+      ← Русская версия
+    </a>
+  </nav>
+</header>
+
+<main data-pagefind-body>
+
+<article>
+<h1><strong>Website Statistics — CyberSecurity &amp; Social Engineering</strong></h1>
+
+<p>Statistics are generated automatically from the repository on each deploy. Below is the table of articles with the number of words, HTML schemes, SVG schemes, tables, and raster images.</p>
+
+<table id="stats-table" class="table-tech">
+  <thead>
+    <tr>
+      <th>Article</th>
+      <th>Words</th>
+      <th>HTML schemes</th>
+      <th>SVG schemes</th>
+      <th>Tables</th>
+      <th>Images</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+async function loadStats() {
+  const res = await fetch('statistics/statistics-data.json');
+  const rows = await res.json();
+  const tbody = document.querySelector('#stats-table tbody');
+  tbody.innerHTML = '';
+  for (const r of rows) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><a href="${r.file}" class="internal-cross-link">${r.file}</a></td>
+      <td>${r.words}</td>
+      <td>${r.html_schemes}</td>
+      <td>${r.svg_schemes}</td>
+      <td>${r.tables}</td>
+      <td>${r.images}</td>`;
+    tbody.appendChild(tr);
+  }
+}
+loadStats();
+</script>
+
+</article>
+</main>
+
+
+<!-- Модальное окно поиска. Связывается с кнопкой автоматически, если у обоих не указан атрибут instance -->
+<pagefind-config bundle-path="/CyberSecurityAndSocialEngineering/pagefind/"></pagefind-config>
+<pagefind-modal></pagefind-modal>
+</body>
+</html>

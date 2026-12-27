@@ -71,4 +71,11 @@ const articlesGroups = [
       { title: "Аварии на Kali Linux: диагностика и восстановление", url: "kali-linux-crashes-rus.html" }
     ]
   }
+  {
+    group: "Сервисные страницы",
+    articles: [
+      { title: "Лицензия CC0 1.0", url: "license-rus.html" },
+      { title: "Статистика сайта", url: "website-statistics-rus.html" }
+    ]
+  }
 ];

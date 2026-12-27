@@ -72,4 +72,11 @@ const articlesGroups = [
       { title: "Kali Linux Crashes: Diagnostics and Recovery", url: "kali-linux-crashes.html" }
     ]
   }
+  {
+    group: "Service pages",
+    articles: [
+      { title: "License CC0 1.0", url: "license.html" },
+      { title: "Website Statistics", url: "website-statistics.html" }
+    ]
+  }
 ];

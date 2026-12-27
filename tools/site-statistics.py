@@ -7,8 +7,9 @@
 - Исключены: index, license, google..., website-statistics*
 
 Метрики:
-- words: слова между <article>...</article> (без тегов)
-- html_schemes: HTML-схемы (max-width:860px;...display:flex;...gap:12px;)
+- words_text: слова текста (вне <code>/<pre>/<script>/<style>)
+- words_code: слова кода (внутри <code>/<pre>/<script>/<style>)
+- html_schemes: HTML-схемы (пока по max-width:860px;...)
 - svg_schemes: <svg>
 - tables: <table>
 - images: растровые <img> (png/jpg/jpeg/webp/gif)
@@ -32,6 +33,7 @@ EXCLUDED = {
 
 article_re = re.compile(r'<article\b[^>]*>(.*?)</article>', re.DOTALL)
 tag_re = re.compile(r'<[^>]+>')
+code_re = re.compile(r'<(code|pre|script|style)\b[^>]*>(.*?)</\1>', re.DOTALL | re.IGNORECASE)
 svg_re = re.compile(r'<svg\b', re.IGNORECASE)
 table_re = re.compile(r'<table\b', re.IGNORECASE)
 img_re = re.compile(r'<img\b[^>]*>', re.IGNORECASE)
@@ -42,10 +44,16 @@ def stats_for(path: Path):
     s = path.read_text(encoding="utf-8", errors="ignore")
     art = article_re.search(s)
     body = art.group(1) if art else ""
-    text = tag_re.sub(" ", body)
-    words = len(text.split())
+
+    code_text = " ".join(m.group(2) for m in code_re.finditer(body))
+    code_words = len(tag_re.sub(" ", code_text).split())
+
+    body_no_code = code_re.sub(" ", body)
+    text_words = len(tag_re.sub(" ", body_no_code).split())
+
     return {
-        "words": words,
+        "words_text": text_words,
+        "words_code": code_words,
         "html_schemes": len(html_scheme_re.findall(body)),
         "svg_schemes": len(svg_re.findall(body)),
         "tables": len(table_re.findall(body)),

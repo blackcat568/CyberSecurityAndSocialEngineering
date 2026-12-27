@@ -108,7 +108,8 @@
   <thead>
     <tr>
       <th>Статья</th>
-      <th>Количество слов</th>
+      <th>Слов текста</th>
+      <th>Слов кода</th>
       <th>HTML-схемы</th>
       <th>SVG-схемы</th>
       <th>Таблицы</th>
@@ -128,7 +129,8 @@ async function loadStats() {
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td><a href="${r.file}" class="internal-cross-link">${r.file}</a></td>
-      <td>${r.words}</td>
+      <td>${r.words_text}</td>
+      <td>${r.words_code}</td>
       <td>${r.html_schemes}</td>
       <td>${r.svg_schemes}</td>
       <td>${r.tables}</td>

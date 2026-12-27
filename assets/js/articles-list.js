@@ -71,7 +71,7 @@ const articlesGroups = [
       { title: "Technical tasks", url: "technical-tasks.html" },
       { title: "Kali Linux Crashes: Diagnostics and Recovery", url: "kali-linux-crashes.html" }
     ]
-  }
+  },
   {
     group: "Service pages",
     articles: [

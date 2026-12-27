@@ -60,29 +60,48 @@
     }
   });
   
-  // Скрытие кнопки при скролле вниз и возврат при прокрутке вверх (только на экранах <= 1024px)
+  // Оптимизированное скрытие кнопки при скролле (через requestAnimationFrame без тормозов на длинных статьях)
   let lastY = window.scrollY;
-  let upDistance = 0; // Дистанция непрерывного скролла вверх (в пикселях)
+  let upDistance = 0;
+  let isHidden = false; // Запоминаем текущее состояние кнопки, чтобы не дёргать DOM лишний раз
+  let ticking = false;  // Защита от запуска чаще 1 раза за кадр анимации
 
   window.addEventListener('scroll', function() {
-    if (window.innerWidth > MOBILE_BREAKPOINT || isOpen) return; // На ПК и при открытой панели не прячем
+    if (ticking) return;
+    ticking = true;
 
-    const currentY = window.scrollY;
-    const diff = currentY - lastY; // > 0 скролл вниз, < 0 скролл вверх
-
-    if (diff > 0 && currentY > 50) {
-      // Вниз (ниже 50px от верха): сбрасываем счётчик подъёма и прячем кнопку
-      upDistance = 0;
-      toggle.classList.add('is-hidden');
-    } else if (diff < 0) {
-      // Вверх: копим дистанцию; при сдвиге > 15px (чувствительность) или у верха страницы — показываем
-      upDistance += Math.abs(diff);
-      if (upDistance > 15 || currentY <= 50) {
-        toggle.classList.remove('is-hidden');
+    window.requestAnimationFrame(function() {
+      if (window.innerWidth > MOBILE_BREAKPOINT || isOpen) {
+        if (isHidden) {
+          toggle.classList.remove('is-hidden');
+          isHidden = false;
+        }
+        lastY = window.scrollY;
+        ticking = false;
+        return;
       }
-    }
 
-    lastY = currentY;
+      const currentY = window.scrollY;
+      const diff = currentY - lastY;
+
+      if (diff > 0 && currentY > 50) {
+        upDistance = 0;
+        if (!isHidden) {
+          toggle.classList.add('is-hidden');
+          isHidden = true;
+        }
+      } else if (diff < 0) {
+        upDistance += Math.abs(diff);
+        if ((upDistance > 15 || currentY <= 50) && isHidden) {
+          toggle.classList.remove('is-hidden');
+          isHidden = false;
+        }
+      }
+
+      lastY = currentY;
+      ticking = false;
+    });
   }, { passive: true });
+
 
 })();

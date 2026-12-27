@@ -60,17 +60,29 @@
     }
   });
   
-  // Скрытие кнопки панели прри  прокрутке вниз
-  
-  let lastY = 0;
-  
+  // Скрытие кнопки при скролле вниз и возврат при прокрутке вверх (только на экранах <= 1024px)
+  let lastY = window.scrollY;
+  let upDistance = 0; // Дистанция непрерывного скролла вверх (в пикселях)
+
   window.addEventListener('scroll', function() {
-    if (window.innerWidth > MOBILE_BREAKPOINT || isOpen) return;
+    if (window.innerWidth > MOBILE_BREAKPOINT || isOpen) return; // На ПК и при открытой панели не прячем
 
     const currentY = window.scrollY;
-    // Прячем при скролле вниз (если ушли ниже 50px от верха), показываем при скролле вверх
-    const shouldHide = currentY > lastY && currentY > 50;
-    toggle.classList.toggle('is-hidden', shouldHide);
+    const diff = currentY - lastY; // > 0 скролл вниз, < 0 скролл вверх
+
+    if (diff > 0 && currentY > 50) {
+      // Вниз (ниже 50px от верха): сбрасываем счётчик подъёма и прячем кнопку
+      upDistance = 0;
+      toggle.classList.add('is-hidden');
+    } else if (diff < 0) {
+      // Вверх: копим дистанцию; при сдвиге > 15px (чувствительность) или у верха страницы — показываем
+      upDistance += Math.abs(diff);
+      if (upDistance > 15 || currentY <= 50) {
+        toggle.classList.remove('is-hidden');
+      }
+    }
+
     lastY = currentY;
   }, { passive: true });
+
 })();

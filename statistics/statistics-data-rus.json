@@ -12,7 +12,7 @@
     "file": "antisymbolic-strategy-rus.html",
     "words_text": 2374,
     "words_code": 0,
-    "html_schemes": 0,
+    "html_schemes": 1,
     "svg_schemes": 0,
     "tables": 0,
     "images": 2
@@ -30,7 +30,7 @@
     "file": "dialectical-law-and-intuitive-insight-rus.html",
     "words_text": 883,
     "words_code": 0,
-    "html_schemes": 0,
+    "html_schemes": 1,
     "svg_schemes": 0,
     "tables": 0,
     "images": 0
@@ -66,7 +66,7 @@
     "file": "fraudulent-manipulations-romanticized-ancient-china-rus.html",
     "words_text": 6335,
     "words_code": 508,
-    "html_schemes": 0,
+    "html_schemes": 2,
     "svg_schemes": 0,
     "tables": 3,
     "images": 17
@@ -100,9 +100,9 @@
   },
   {
     "file": "information-and-behavioral-hygiene-for-working-with-a-pc-rus.html",
-    "words_text": 48615,
-    "words_code": 1005,
-    "html_schemes": 0,
+    "words_text": 47973,
+    "words_code": 1647,
+    "html_schemes": 3,
     "svg_schemes": 0,
     "tables": 0,
     "images": 64
@@ -208,9 +208,9 @@
   },
   {
     "file": "silent-polygon-ai-trials-intelligent-weapon-on-rightless-human-rus.html",
-    "words_text": 28485,
+    "words_text": 28484,
     "words_code": 0,
-    "html_schemes": 0,
+    "html_schemes": 5,
     "svg_schemes": 7,
     "tables": 8,
     "images": 8
@@ -228,7 +228,7 @@
     "file": "targeted-attack-analysis-rus.html",
     "words_text": 2478,
     "words_code": 0,
-    "html_schemes": 0,
+    "html_schemes": 1,
     "svg_schemes": 0,
     "tables": 0,
     "images": 1
@@ -237,7 +237,7 @@
     "file": "technical-tasks-rus.html",
     "words_text": 9046,
     "words_code": 8482,
-    "html_schemes": 1,
+    "html_schemes": 0,
     "svg_schemes": 0,
     "tables": 4,
     "images": 16
@@ -255,7 +255,7 @@
     "file": "three-types-of-intellect-rus.html",
     "words_text": 977,
     "words_code": 0,
-    "html_schemes": 0,
+    "html_schemes": 1,
     "svg_schemes": 0,
     "tables": 0,
     "images": 1

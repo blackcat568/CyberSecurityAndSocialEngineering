@@ -9,7 +9,7 @@
 Метрики:
 - words_text: слова текста (вне <code>/<pre>/<script>/<style>)
 - words_code: слова кода (внутри <code>/<pre>/<script>/<style>)
-- html_schemes: HTML-схемы (пока по max-width:860px;...)
+- html_schemes: HTML-схемы (по маркеру data-scheme="html")
 - svg_schemes: <svg>
 - tables: <table>
 - images: растровые <img> (png/jpg/jpeg/webp/gif)
@@ -38,7 +38,7 @@ svg_re = re.compile(r'<svg\b', re.IGNORECASE)
 table_re = re.compile(r'<table\b', re.IGNORECASE)
 img_re = re.compile(r'<img\b[^>]*>', re.IGNORECASE)
 raster_re = re.compile(r'src="[^"]*\.(?:png|jpg|jpeg|webp|gif)(?:\?[^"]*)?"', re.IGNORECASE)
-html_scheme_re = re.compile(r'max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px;')
+html_scheme_re = re.compile(r'data-scheme="html"')
 
 def stats_for(path: Path):
     s = path.read_text(encoding="utf-8", errors="ignore")

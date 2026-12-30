@@ -299,6 +299,20 @@
         background: none;
         padding: 0;
     }
+    
+ /* ===== Кликабельный короткий код (копирование в один клик) ===== */
+.copy-click {
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.copy-click:hover {
+  background: #e0e0d8;
+}
+.copy-click.copied {
+  background: #d4edda;
+  color: #155724;
+}
+/* ===== Конец кликабельного кода ===== */
 
     .final-thesis {
         background: linear-gradient(135deg, #f8f9fa 0%, #f1f3f5 100%);

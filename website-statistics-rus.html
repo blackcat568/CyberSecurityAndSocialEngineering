@@ -59,6 +59,10 @@
 
 <!-- Строка 2: Подключение скрипта, который "оживляет" компоненты Pagefind -->
 <script src="/CyberSecurityAndSocialEngineering/pagefind/pagefind-component-ui.js" type="module"></script>
+
+<!-- copy-click: копирование короткого кода в один клик -->
+<script src="assets/js/copy-click.js"></script>
+
 </head>
 
 <body>
@@ -162,70 +166,70 @@ loadStats();
 
 <h3>Семантические блоки</h3>
 <ul>
-  <li><code>historical-note</code> — историческая отсылка («старая газета»): желтоватый фон, текстура бумаги, коричневая полоса слева, газетная антиква</li>
-  <li><code>evidence</code> — подтверждающий факт / доказательство: светло-серый фон, красная полоса слева</li>
-  <li><code>historical-fact</code> / <code>code-block</code> — блок поля для кода: градиентный фон, тёмная полоса слева, внутри <code>&lt;pre&gt;</code> с тёмным фоном</li>
-  <li><code>final-thesis</code> — финальный тезис: градиентный фон, тёмная полоса слева, значок ⚡ (полупрозрачный)</li>
-  <li><code>alert</code> — предупреждение: светло-розовый фон, красная полоса слева, значок ⚠️ перед первым <code>&lt;strong&gt;</code></li>
-  <li><code>note</code> — заметка: светло-голубой фон, значок 📁 слева, тёмно-синий текст</li>
-  <li><code>book-quote-scroll</code> — цитата из книги с прокруткой: серо-бежевый фон, рамка, Georgia, max-height 325px, overflow-y auto</li>
+  <li><code class="copy-click">historical-note</code> — историческая отсылка («старая газета»): желтоватый фон, текстура бумаги, коричневая полоса слева, газетная антиква</li>
+  <li><code class="copy-click">evidence</code> — подтверждающий факт / доказательство: светло-серый фон, красная полоса слева</li>
+  <li><code class="copy-click">historical-fact</code> / <code class="copy-click">code-block</code> — блок поля для кода: градиентный фон, тёмная полоса слева, внутри <code>&lt;pre&gt;</code> с тёмным фоном</li>
+  <li><code class="copy-click">final-thesis</code> — финальный тезис: градиентный фон, тёмная полоса слева, значок ⚡ (полупрозрачный)</li>
+  <li><code class="copy-click">alert</code> — предупреждение: светло-розовый фон, красная полоса слева, значок ⚠️ перед первым <code>&lt;strong&gt;</code></li>
+  <li><code class="copy-click">note</code> — заметка: светло-голубой фон, значок 📁 слева, тёмно-синий текст</li>
+  <li><code class="copy-click">book-quote-scroll</code> — цитата из книги с прокруткой: серо-бежевый фон, рамка, Georgia, max-height 325px, overflow-y auto</li>
 </ul>
 
 <h3>Header / навигация</h3>
 <ul>
-  <li><code>site-nav</code> — навигация в шапке сайта: flex-строка, max-width 860px, gap 12px</li>
-  <li><code>nav-link</code> — ссылки в навигации шапки: жирный, синий #0366d6, без подчёркивания</li>
+  <li><code class="copy-click">site-nav</code> — навигация в шапке сайта: flex-строка, max-width 860px, gap 12px</li>
+  <li><code class="copy-click">nav-link</code> — ссылки в навигации шапки: жирный, синий #0366d6, без подчёркивания</li>
 </ul>
 
 <h3>Таблицы</h3>
 <ul>
-  <li><code>table-scroll</code> — обёртка для горизонтальной прокрутки широких таблиц на узких экранах</li>
-  <li><code>table-tech</code> — техническая таблица: фон #f5f5f0, рамки #c0c0b0, шапка #d0d0c0, отступы 0.75rem</li>
-  <li><code>table-history</code> — историческая таблица: фон #f5f5f0, рамки #d0d0c0, шапка #e8e8e0, caption курсивом</li>
-  <li><code>table-console</code> — консольная таблица: без рамок вокруг ячеек, горизонтальные линии, числа моноширинные</li>
+  <li><code class="copy-click">table-scroll</code> — обёртка для горизонтальной прокрутки широких таблиц на узких экранах</li>
+  <li><code class="copy-click">table-tech</code> — техническая таблица: фон #f5f5f0, рамки #c0c0b0, шапка #d0d0c0, отступы 0.75rem</li>
+  <li><code class="copy-click">table-history</code> — историческая таблица: фон #f5f5f0, рамки #d0d0c0, шапка #e8e8e0, caption курсивом</li>
+  <li><code class="copy-click">table-console</code> — консольная таблица: без рамок вокруг ячеек, горизонтальные линии, числа моноширинные</li>
 </ul>
 
 <h3>Ссылки</h3>
 <ul>
-  <li><code>center-mt2</code> — центрирование + отступ сверху 2rem (обёртка для ссылок возврата)</li>
-  <li><code>toc-back</code> — ссылка возврата (к оглавлению / началу главы): зелёная #2c5f2d, жирная, без подчёркивания, hover — подчёркивание</li>
-  <li><code>internal-link</code> — внутренняя ссылка в тексте (якорь на раздел): тёмно-зелёная #1f4420, жирная</li>
-  <li><code>internal-cross-link</code> — межстатейная ссылка (на другую статью сайта): тёмно-зелёная #1f4420, жирная</li>
-  <li><code>toc-nav</code> — обёртка ссылок возврата (в конце главы/подраздела): отступ сверху, по центру, 0.95rem</li>
-  <li><code>back-to-top</code> — кнопка «Вернуться в начало страницы» (#top): плашка с фоном, рамкой, скруглением</li>
+  <li><code class="copy-click">center-mt2</code> — центрирование + отступ сверху 2rem (обёртка для ссылок возврата)</li>
+  <li><code class="copy-click">toc-back</code> — ссылка возврата (к оглавлению / началу главы): зелёная #2c5f2d, жирная, без подчёркивания, hover — подчёркивание</li>
+  <li><code class="copy-click">internal-link</code> — внутренняя ссылка в тексте (якорь на раздел): тёмно-зелёная #1f4420, жирная</li>
+  <li><code class="copy-click">internal-cross-link</code> — межстатейная ссылка (на другую статью сайта): тёмно-зелёная #1f4420, жирная</li>
+  <li><code class="copy-click">toc-nav</code> — обёртка ссылок возврата (в конце главы/подраздела): отступ сверху, по центру, 0.95rem</li>
+  <li><code class="copy-click">back-to-top</code> — кнопка «Вернуться в начало страницы» (#top): плашка с фоном, рамкой, скруглением</li>
 </ul>
 
 <h3>Спойлер / TL;DR</h3>
 <ul>
-  <li><code>spoiler-summary</code> — заголовок-переключатель спойлера: курсор-рука, жирный, зелёный</li>
-  <li><code>tldr-box</code> — TL;DR-врезка (контейнер <code>&lt;details&gt;</code>): фон #f5f5f0, скругление, отступы</li>
-  <li><code>tldr-summary</code> — заголовок-переключатель TL;DR (<code>&lt;summary&gt;</code>): курсор-рука, жирный, отступы</li>
+  <li><code class="copy-click">spoiler-summary</code> — заголовок-переключатель спойлера: курсор-рука, жирный, зелёный</li>
+  <li><code class="copy-click">tldr-box</code> — TL;DR-врезка (контейнер <code>&lt;details&gt;</code>): фон #f5f5f0, скругление, отступы</li>
+  <li><code class="copy-click">tldr-summary</code> — заголовок-переключатель TL;DR (<code>&lt;summary&gt;</code>): курсор-рука, жирный, отступы</li>
 </ul>
 
 <h3>Изображения</h3>
 <ul>
-  <li><code>img-responsive</code> — адаптивное изображение: max-width 100%, height auto, скругление 4px, рамка #d0d0c0</li>
-  <li><code>zoomed</code> — увеличенное изображение (click-to-zoom): фиксированное по центру, 95vw/95vh, z-index 9999</li>
-  <li><code>figure-row</code> — горизонтальный ряд фигур (картинок с подписями): flex, gap 1.5rem, по центру</li>
+  <li><code class="copy-click">img-responsive</code> — адаптивное изображение: max-width 100%, height auto, скругление 4px, рамка #d0d0c0</li>
+  <li><code class="copy-click">zoomed</code> — увеличенное изображение (click-to-zoom): фиксированное по центру, 95vw/95vh, z-index 9999</li>
+  <li><code class="copy-click">figure-row</code> — горизонтальный ряд фигур (картинок с подписями): flex, gap 1.5rem, по центру</li>
 </ul>
 
 <h3>Кнопка копирования кода</h3>
 <ul>
-  <li><code>copy-code-btn</code> — кнопка копирования кода (внутри <code>historical-fact</code>/<code>code-block</code>): абсолютно позиционирована справа сверху, тёмная</li>
-  <li><code>copy-code-btn copied</code> — состояние «скопировано»: зелёный фон</li>
+  <li><code class="copy-click">copy-code-btn</code> — кнопка копирования кода (внутри <code>historical-fact</code>/<code>code-block</code>): абсолютно позиционирована справа сверху, тёмная</li>
+  <li><code class="copy-click">copy-code-btn copied</code> — состояние «скопировано»: зелёный фон</li>
 </ul>
 
 <h3>Разделители</h3>
 <ul>
-  <li><code>divider--major</code> — разделитель глав (h2) в длинных статьях: горизонтальная линия 3px с градиентом «прозрачный → чёрный → прозрачный», скругление 2px, отступы 50px сверху и снизу</li>
+  <li><code class="copy-click">divider--major</code> — разделитель глав (h2) в длинных статьях: горизонтальная линия 3px с градиентом «прозрачный → чёрный → прозрачный», скругление 2px, отступы 50px сверху и снизу</li>
 </ul>
 
 <h3>Прочее</h3>
 <ul>
-  <li><code>subtitle</code> — подзаголовок (подпись под заголовком): серый #666, курсив, 1.1rem, без отступа сверху, отступ снизу 1.5rem</li>
-  <li><code>code</code> (тег) — подсветка инлайн-кода: моноширинный, фон #f1f3f5, цвет #e34c26</li>
-  <li><code>img[data-zoom]</code> — курсор zoom-in для изображений с атрибутом data-zoom</li>
-  <li><code>img, video, iframe</code> — защита: max-width 100%, height auto</li>
+  <li><code class="copy-click">subtitle</code> — подзаголовок (подпись под заголовком): серый #666, курсив, 1.1rem, без отступа сверху, отступ снизу 1.5rem</li>
+  <li><code class="copy-click">code</code> (тег) — подсветка инлайн-кода: моноширинный, фон #f1f3f5, цвет #e34c26</li>
+  <li><code class="copy-click">img[data-zoom]</code> — курсор zoom-in для изображений с атрибутом data-zoom</li>
+  <li><code class="copy-click">img, video, iframe</code> — защита: max-width 100%, height auto</li>
 </ul>
 
 </article>

@@ -16,7 +16,7 @@
     "isAccessibleForFree": true,
     "description": "Статистика статей сайта: количество слов, HTML-схем, SVG-схем, таблиц и растровых изображений.",
     "datePublished": "2026-05-01",
-    "dateModified": "<!-- DATE_START -->2026-12-30<!-- DATE_END -->",
+    "dateModified": "<!-- DATE_START -->2027-01-01<!-- DATE_END -->",
     "author": {
       "@type": "Person",
       "name": "blackcat568",
@@ -233,6 +233,82 @@ loadStats();
   <li><code class="copy-click">code</code> (тег) — подсветка инлайн-кода: моноширинный, фон #f1f3f5, цвет #e34c26</li>
   <li><code class="copy-click">img[data-zoom]</code> — курсор zoom-in для изображений с атрибутом data-zoom</li>
   <li><code class="copy-click">img, video, iframe</code> — защита: max-width 100%, height auto</li>
+</ul>
+
+<hr>
+
+<h2>Подключаемые файлы: скрипты, стили, библиотеки</h2>
+
+<h3>Подключается перед закрывающим тегом &lt;/head&gt;</h3>
+<ul>
+  <li>
+    <code class="copy-click">&lt;link rel="stylesheet" href="assets/css/swiper-bundle.min.css"&gt;</code>
+    — стили Swiper (библиотека каруселей/слайдеров). <em>Подключается перед &lt;/head&gt;.</em>
+  </li>
+  <li>
+    <code class="copy-click">&lt;link rel="stylesheet" href="assets/css/style-main.css"&gt;</code>
+    — основные стили страницы. <em>Подключается перед &lt;/head&gt;.</em>
+  </li>
+  <li>
+    <code class="copy-click">&lt;link rel="stylesheet" href="assets/css/panel.css"&gt;</code>
+    — стили выпадающей панели статей. <em>Подключается перед &lt;/head&gt;.</em>
+  </li>
+  <li>
+    <code class="copy-click">&lt;link rel="stylesheet" href="assets/css/table-of-contents.css"&gt;</code>
+    — стили оглавления. <em>Подключается перед &lt;/head&gt;.</em>
+  </li>
+  <li>
+    <code class="copy-click">&lt;link href="/CyberSecurityAndSocialEngineering/pagefind/pagefind-component-ui.css" rel="stylesheet"&gt;</code>
+    — стили компонентов Pagefind (кнопка, модальное окно, поле ввода). <em>Подключается перед &lt;/head&gt;.</em>
+  </li>
+  <li>
+    <code class="copy-click">&lt;script src="/CyberSecurityAndSocialEngineering/pagefind/pagefind-component-ui.js" type="module"&gt;&lt;/script&gt;</code>
+    — скрипт, «оживляющий» компоненты Pagefind. <em>Подключается перед &lt;/head&gt;.</em>
+  </li>
+</ul>
+
+<h3>Подключается после открытия тега &lt;body&gt;</h3>
+<ul>
+  <li>
+    <code class="copy-click">&lt;button id="panel-toggle"&gt;📚 Статьи&lt;/button&gt;</code>
+    — кнопка слева, открывает панель статей (не перекрывает контент). <em>После &lt;body&gt;.</em>
+  </li>
+  <li>
+    <code class="copy-click">&lt;div id="article-panel"&gt;&lt;/div&gt;</code>
+    — контейнер выезжающей панели статей. <em>После &lt;body&gt;.</em>
+  </li>
+  <li>
+    <code class="copy-click">&lt;script src="assets/js/articles-list-rus.js"&gt;&lt;/script&gt;</code>
+    — список статей (рус.). <em>После &lt;body&gt;.</em>
+  </li>
+  <li>
+    <code class="copy-click">&lt;script src="assets/js/render-panel.js"&gt;&lt;/script&gt;</code>
+    — рендер панели статей. <em>После &lt;body&gt;.</em>
+  </li>
+  <li>
+    <code class="copy-click">&lt;script src="assets/js/panel-init.js"&gt;&lt;/script&gt;</code>
+    — инициализация панели статей. <em>После &lt;body&gt;.</em>
+  </li>
+</ul>
+
+<h3>Подключается перед закрывающим тегом &lt;/body&gt;</h3>
+<ul>
+  <li>
+    <code class="copy-click">&lt;pagefind-config bundle-path="/CyberSecurityAndSocialEngineering/pagefind/"&gt;&lt;/pagefind-config&gt;</code>
+    — конфигурация Pagefind (путь к бандлу). <em>Перед &lt;/body&gt;.</em>
+  </li>
+  <li>
+    <code class="copy-click">&lt;pagefind-modal&gt;&lt;/pagefind-modal&gt;</code>
+    — модальное окно поиска Pagefind. <em>Перед &lt;/body&gt;.</em>
+  </li>
+  <li>
+    <code class="copy-click">&lt;script src="assets/js/zoom.js" defer&gt;&lt;/script&gt;</code>
+    — увеличение изображений по клику (Esc/клик вне — закрыть). <em>Перед &lt;/body&gt;.</em>
+  </li>
+  <li>
+    <code class="copy-click">&lt;script src="assets/js/copy-code.js" defer&gt;&lt;/script&gt;</code>
+    — кнопка «Копировать» у блоков кода. <em>Перед &lt;/body&gt;.</em>
+  </li>
 </ul>
 
 </article>

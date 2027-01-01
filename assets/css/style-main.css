@@ -414,8 +414,8 @@
   background-image:
     repeating-linear-gradient(
       0deg,
-      rgba(0, 0, 0, 0.012) 0px,
-      rgba(0, 0, 0, 0.012) 1px,
+      rgba(0, 0, 0, 0.03) 0px,
+      rgba(0, 0, 0, 0.03) 1px,
       transparent 1px,
       transparent 3px
     );                                       /* лёгкая текстура — тонкие линии */

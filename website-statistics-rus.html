@@ -16,7 +16,7 @@
     "isAccessibleForFree": true,
     "description": "Статистика статей сайта: количество слов, HTML-схем, SVG-схем, таблиц и растровых изображений.",
     "datePublished": "2026-05-01",
-    "dateModified": "<!-- DATE_START -->2027-01-01<!-- DATE_END -->",
+    "dateModified": "<!-- DATE_START -->2027-01-02<!-- DATE_END -->",
     "author": {
       "@type": "Person",
       "name": "blackcat568",
@@ -235,6 +235,9 @@ loadStats();
 <ul>
   <li><code class="copy-click">subtitle</code> — подзаголовок (подпись под заголовком): серый #666, курсив, 1.1rem, без отступа сверху, отступ снизу 1.5rem</li>
   <li><code class="copy-click">code</code> (тег) — подсветка инлайн-кода: моноширинный, фон #f1f3f5, цвет #e34c26</li>
+  <li>
+  <code class="copy-click">code-block</code> — блок поля для кода: градиентный фон, тёмная полоса слева, внутри <code>&lt;pre&gt;</code> с тёмным фоном. <em>Раньше использовался <code>historical-fact</code>, сейчас заменяется на <code>code-block</code>. Работает со скриптами <code>copy-code.js</code> (кнопка «Копировать»), <code>highlight.min.js</code> (подсветка синтаксиса) и <code>highlight-init.js</code> (инициализация подсветки).</em>
+  </li>
   <li><code class="copy-click">img[data-zoom]</code> — курсор zoom-in для изображений с атрибутом data-zoom</li>
   <li><code class="copy-click">img, video, iframe</code> — защита: max-width 100%, height auto</li>
 </ul>
@@ -313,6 +316,154 @@ loadStats();
     <code class="copy-click">&lt;script src="assets/js/copy-code.js" defer&gt;&lt;/script&gt;</code>
     — кнопка «Копировать» у блоков кода. <em>Перед &lt;/body&gt;.</em>
   </li>
+</ul>
+
+<h2>Шаблоны для работы с картинками</h2>
+
+<h3>Карусель Swiper (галерея изображений)</h3>
+
+<p>Шаблон карусели изображений на базе библиотеки Swiper. Позволяет компактно разместить несколько картинок с подписями: пользователь перелистывает слайды (стрелки, пагинация, свайп). Подходит для статей с несколькими иллюстрациями (например, серия скриншотов, фотографии с мероприятий, сравнение «до/после»).</p>
+
+<div class="code-block">
+  <pre><code class="language-html">&lt;!-- ===== НАЧАЛО: Галерея Swiper ===== --&gt;
+
+&lt;div class="swiper"&gt;
+
+    &lt;div class="swiper-wrapper"&gt;
+
+        &lt;!-- ===== Слайд 1: Имя слайда ===== --&gt;
+
+        &lt;div class="swiper-slide"&gt;
+
+            &lt;figure style="margin:1.5rem 0; text-align:center;"&gt;
+
+                &lt;img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/picture-1.png"
+                     alt="Текст альтернативной подписи"
+                     width="550"
+                     loading="lazy" class="img-responsive"&gt;
+
+                &lt;figcaption class="caption"&gt;
+
+                    &lt;strong&gt;Подпись&lt;/strong&gt; — краткое пояснение.
+
+                &lt;/figcaption&gt;
+
+            &lt;/figure&gt;
+
+        &lt;/div&gt;
+
+        &lt;!-- ===== Слайд 2: Имя слайда ===== --&gt;
+
+        &lt;div class="swiper-slide"&gt;
+
+            &lt;figure style="margin:1.5rem 0; text-align:center;"&gt;
+
+                &lt;img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/picture-2.png"
+                     alt="Текст альтернативной подписи"
+                     width="550"
+                     loading="lazy" class="img-responsive"&gt;
+
+                &lt;figcaption class="caption"&gt;
+
+                    &lt;strong&gt;Подпись&lt;/strong&gt; — краткое пояснение.
+
+                &lt;/figcaption&gt;
+
+            &lt;/figure&gt;
+
+        &lt;/div&gt;
+
+    &lt;/div&gt;
+
+    &lt;div class="swiper-button-prev"&gt;&lt;/div&gt;
+    &lt;div class="swiper-button-next"&gt;&lt;/div&gt;
+    &lt;div class="swiper-pagination"&gt;&lt;/div&gt;
+
+&lt;/div&gt;
+&lt;!-- ===== КОНЕЦ: Галерея Swiper ===== --&gt;</code></pre>
+</div>
+
+<p><strong>Что нужно для работы шаблона:</strong></p>
+<ul>
+  <li>Подключить стили Swiper — <code>&lt;link rel="stylesheet" href="assets/css/swiper-bundle.min.css"&gt;</code> (перед <code>&lt;/head&gt;</code>).</li>
+  <li>Подключить скрипт Swiper и инициализацию (если ещё не подключены — см. раздел «Подключаемые файлы: скрипты, стили, библиотеки»).</li>
+  <li>Заменить <code>picture-1.png</code>, <code>picture-2.png</code> на реальные пути к изображениям, <code>alt</code> и подписи — на свои.</li>
+</ul>
+
+<h3>Парные картинки в ряд (figure-row)</h3>
+
+<p>Шаблон для размещения двух изображений рядом (в одной строке) с подписями. Используется, когда нужно показать пару связанных картинок (например, «до/после», два скриншота, две иллюстрации к одному тезису). На узких экранах картинки автоматически переносятся друг под другом.</p>
+
+<div class="code-block">
+  <pre><code class="language-html">&lt;!-- ===== НАЧАЛО: Парные картинки в ряд ===== --&gt;
+
+&lt;div class="figure-row"&gt;
+  &lt;figure style="text-align: center;"&gt;
+    &lt;img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/picture-1.png"
+         alt="Текст альтернативной подписи для первой картинки"
+         width="300"
+         loading="lazy"
+         data-zoom class="img-responsive"&gt;
+    &lt;figcaption class="caption"&gt;
+      &lt;strong&gt;Подпись первой картинки.&lt;/strong&gt;&lt;br&gt;
+      Краткое пояснение к первой картинке.
+    &lt;/figcaption&gt;
+  &lt;/figure&gt;
+
+  &lt;figure style="text-align: center;"&gt;
+    &lt;img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/picture-2.png"
+         alt="Текст альтернативной подписи для второй картинки"
+         width="300"
+         loading="lazy"
+         data-zoom class="img-responsive"&gt;
+    &lt;figcaption class="caption"&gt;
+      &lt;strong&gt;Подпись второй картинки.&lt;/strong&gt;&lt;br&gt;
+      Краткое пояснение ко второй картинке.
+    &lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;
+
+&lt;!-- ===== КОНЕЦ: Парные картинки в ряд ===== --&gt;</code></pre>
+</div>
+
+<p><strong>Что нужно для работы шаблона:</strong></p>
+<ul>
+  <li>Заменить <code>picture-1.png</code>, <code>picture-2.png</code> на реальные пути к изображениям.</li>
+  <li>Заменить <code>alt</code> и подписи (<code>&lt;strong&gt;…&lt;/strong&gt;</code>, пояснение) на свои.</li>
+  <li><code>width="300"</code> — рекомендуемая ширина для парных картинок (можно менять: 250–400).</li>
+  <li><code>data-zoom</code> — клик по картинке увеличивает её (см. <code>assets/js/zoom.js</code>); <code>class="img-responsive"</code> — адаптивность (max-width 100%, height auto, рамка, скругление).</li>
+  <li><code>class="caption"</code> — стиль подписи (мелкий серо-бежевый текст).</li>
+</ul>
+
+<h3>Одиночное кликабельное изображение</h3>
+
+<p>Шаблон для размещения одного изображения с подписью. Клик по картинке увеличивает её (класс <code>zoomed</code>); повторный клик — возвращает исходный размер. Подходит для одиночных иллюстраций, скриншотов, фотографий.</p>
+
+<div class="code-block">
+  <pre><code class="language-html">&lt;!-- ===== НАЧАЛО: Одиночное кликабельное изображение ===== --&gt;
+
+&lt;figure style="margin: 1rem 0 1.5rem 0; text-align: center;"&gt;
+  &lt;img src="https://raw.githubusercontent.com/blackcat568/CyberSecurityAndSocialEngineering/main/pictures/picture.png"
+       alt="Текст альтернативной подписи"
+       width="300"
+       loading="lazy"
+       onclick="this.classList.toggle('zoomed')" class="img-responsive"&gt;
+  &lt;figcaption class="caption"&gt;
+    &lt;strong&gt;Подпись&lt;/strong&gt; — краткое пояснение.
+  &lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;!-- ===== КОНЕЦ: Одиночное кликабельное изображение ===== --&gt;</code></pre>
+</div>
+
+<p><strong>Что нужно для работы шаблона:</strong></p>
+<ul>
+  <li>Заменить <code>picture.png</code> на реальный путь к изображению.</li>
+  <li>Заменить <code>alt</code> и подпись (<code>&lt;strong&gt;…&lt;/strong&gt;</code>, пояснение) на свои.</li>
+  <li><code>width="300"</code> — рекомендуемая ширина (можно менять: 250–500).</li>
+  <li><code>onclick="this.classList.toggle('zoomed')"</code> — клик увеличивает картинку (класс <code>zoomed</code>, стили в общем CSS); повторный клик — возвращает.</li>
+  <li><code>class="img-responsive"</code> — адаптивность (max-width 100%, height auto, рамка, скругление).</li>
+  <li><code>class="caption"</code> — стиль подписи.</li>
 </ul>
 
 </article>
